@@ -513,9 +513,11 @@ body.fb-open .spell-panel{padding-bottom:34px}
 .rd-line .rd-en{font-size:18px; font-weight:600; line-height:1.4}
 .rd-line .rd-ko{display:block; font-size:13.5px; color:var(--ink-soft); margin-top:3px; line-height:1.4}
 .rd-lines.ko-off .rd-ko{display:none}
-.rd-line.on{background:#FFE79A; box-shadow:inset 0 0 0 2px #F2C14E}
-.rd-line.on .rd-en{font-weight:800}
+.rd-line.on{background:#FFFDF4; box-shadow:inset 0 0 0 2px #F2C14E}
+.rd-line.on .rd-en{font-weight:700}
 .rd-line.on .rd-ko{color:#6B4E1E}
+.rd-w{display:inline; border-radius:7px; padding:1px 2px; margin:0 -1px}
+.rd-w.now{background:#FFD84D; box-shadow:0 0 0 2px #FFD84D; color:#3A2A00}
 .rd-line.done-line{background:#E3F7EE}
 .rd-line.done-line .rd-en{color:#0E7A54}
 
@@ -536,8 +538,19 @@ body.fb-open .spell-panel{padding-bottom:34px}
 .rd-bubble{display:none; margin-top:12px; background:#FFF6E4; border:2px dashed #F2C14E; border-radius:20px; padding:12px 14px; text-align:center}
 .rd-bubble.show{display:block}
 .rd-bubble .rd-bubble-txt{font-size:17px; font-weight:800; color:#8A5A0A}
-.rd-bubble .rd-count{display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 3px var(--warm); font-size:28px; font-weight:800; color:var(--warm); margin-top:6px}
 .rd-bubble .rd-now{font-size:15px; font-weight:700; color:#6B4E1E; margin-top:6px}
+.rd-mic-btn{display:block; width:100%; margin-top:10px; border:none; border-radius:22px; min-height:78px; padding:14px 12px; font-size:22px; font-weight:800; color:#fff; background:linear-gradient(135deg,#B05CE6,#7C3ACB); box-shadow:0 6px 0 #5E2AA0; animation:micPulse 1.6s ease-in-out infinite}
+.rd-mic-btn:active{transform:translateY(3px); box-shadow:none}
+.rd-mic-btn.listening{background:linear-gradient(135deg,#F28B30,#D96E12); box-shadow:0 6px 0 #A9540B; animation:micPulse .8s ease-in-out infinite}
+.rd-mic-btn:disabled{opacity:.9}
+@keyframes micPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.rd-mic-heard{margin-top:8px; font-size:16.5px; font-weight:800; color:#7C3ACB; min-height:22px}
+.rd-mic-msg{margin-top:4px; font-size:15.5px; font-weight:700; line-height:1.4}
+.rd-mic-msg.ok{color:#0E7A54}
+.rd-mic-msg.retry{color:#8A5A0A}
+.rd-mic-msg.listening{color:#A9540B}
+.rd-mic-note{margin-top:8px; font-size:14px; font-weight:700; color:var(--navy); background:#EEF3FF; border-radius:14px; padding:9px 10px; line-height:1.45}
+.rd-skip-link{display:block; margin:6px auto 0; border:none; background:none; font-size:13px; font-weight:700; color:#9AA6BC; text-decoration:underline; padding:8px 12px}
 .rd-done-note{margin-top:12px; background:var(--ok-soft); border-radius:18px; padding:12px 14px; text-align:center}
 .rd-done-note b{display:block; font-size:16.5px; color:#0E7A54; margin-bottom:8px}
 
@@ -557,7 +570,7 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
 .field input{font-size:20px}
 .keypad button, .block, .block-choice, .build-blk, .build-ans, .choice, .match-btn, .ox-btn, .trans-choice,
 .icon-btn, .mission-btn, .today-go, .menu-pill, .map-back, .sound-btn, .btn, .btn-go, .fb-go, .fb-replay, .p-say-btn, .chip, .toggle,
-.rd-item, .rd-btn, .rd-chip, .rd-schip{
+.rd-item, .rd-btn, .rd-chip, .rd-schip, .rd-mic-btn, .rd-skip-link{
   touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent}
 </style>
 </head>
@@ -682,7 +695,7 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
     <p>여준이에게 맞춰 만든 <b>여준이 전용 영어 예습·복습 열차</b>예요. 파닉스 규칙은 하나도 넣지 않았어요.</p>
     <h3>적용한 영어 학습 원리 6가지 (게임형 업그레이드)</h3>
     <ol>
-      <li><b>소리 먼저, 글자 나중 (Audio-First)</b> — 카드가 열리면 소리 버튼이 가장 커요. 모든 단어에 한글 소리 가이드(<i>happy → 해피</i>)가 있고, 1.0x 보통 / 0.7x 느린 소리로 듣고 “따라 말하기”를 해요. 파닉스 규칙 설명은 없어요.</li>
+      <li><b>소리 먼저, 글자 나중 (Audio-First)</b> — 카드가 열리면 소리 버튼이 가장 커요. 모든 단어에 한글 소리 가이드(<i>happy → 해피</i>)가 있고, 0.85x 보통 / 0.65x 느린 소리로 듣고 “따라 말하기”를 해요. 파닉스 규칙 설명은 없어요.</li>
       <li><b>문장 속 맥락 청킹 + 해석</b> — 단어만 외우지 않고 교과서 실제 문장 속에서 그 단어를 노란색으로 강조해 보여 주고, 예문 전체 듣기와 <b>예문 해석 게임</b>(듣고 해석 고르기 · 뜻 보고 문장 조립하기)으로 언어이해 강점을 살려요.</li>
       <li><b>작업기억·시공간·불안 보호 + 놓치면 못 넘어감</b> — 한 화면에 한 가지, 타이머 없음, 빨간 X·부저음 없음. 틀리면 “괜찮아요, 다시 들어 볼까요?” + 바로 소리 다시 듣기. 새 단어 맛보기는 <b>🔊 단어 듣기와 🔊 예문 듣기를 한 번씩 — 둘 다 눌러야</b> (<code>✓ 단어 듣기</code> · <code>○ 예문 듣기</code> 힌트가 둘 다 초록 ✓가 되면!) 출발 버튼이 열리고, 어떤 문제도 고르지 않으면 다음으로 넘어가지 않아요.</li>
       <li><b>듀오링고식 게임 리듬</b> — 새 단어 1개 맛보기(소리 필수) → 바로 그 단어가 나오는 미니게임 1~2판 → 다음 단어! 미니게임 6종(🎧 소리 듣고 뜻 고르기 · ⚡ O/X 스피드 퀴즈 · 🧩 예문 빈칸 블록 끼우기 · 🧠 3쌍 짝 맞추기 · 🎧 예문 듣고 해석 고르기 · 🧱 뜻 보고 문장 조립하기)이 섞여 나와요. 맞히면 위쪽 기차가 한 칸씩 달리고, 연속 정답은 <b>콤보</b>(2연속 좋아! · 3연속 3콤보! 🔥 · 5연속 퍼펙트! 🚀)로 칭찬해요. 틀린 문제는 줄 맨 뒤로 돌아가서 <b>모두 맞혀야 역에 도착</b>해요. 효과음은 ⚙️ 설정에서 끌 수 있어요.</li>
@@ -696,8 +709,8 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
     </ul>
     <h3>🏆 상원중 수행평가 대비 (2026학년도 1학기 공시 기준)</h3>
     <p>상원중 2026학년도 1학기 영어과 교수·학습 및 평가 운영계획(p.6)에 따르면 1학년은 <b>정기시험 0% · 수행평가 100%</b>이고, 영역별 배점은 듣기 20 · 쓰기 40 · 말하기 20 · 읽기 20이에요. 공시된 5개 평가를 교과서 Lesson 1~4 실제 문장으로 연습하는 미션은 홈 아래 <b>🏆 수행평가</b> 메뉴(완료 배지 N/5)에 있어요: 3월 말하기(자신에게 가장 소중한 대상 소개, L1) · 4월 쓰기(Be동사·일반동사, L1) · 5월 말하기(지난 주말에 했었던 일, L3) · 6월 쓰기(동명사 ~ing 포함, L4) · 7월 읽기(친숙한 주제 글 읽고 내용 이해, L1~4). <b>2027학년도 세부 주제는 조금 달라질 수 있어요.</b> 미션을 끝내면 별 도장(⭐)과 점수가 이 기기에 저장돼요.</p>
-    <h3>📖 본문 통읽기 (3단계 잠금 · v5)</h3>
-    <p>홈 아래 <b>📖 본문 통읽기</b>를 누르면 교과서 1~4과 Reading 본문 전체(<b>15개 본문 · 106문장</b>)를 세 단계로 통째로 읽어요: <b>① 🔁 흘려듣기</b>(노란 줄이 지금 문장을 따라가며 끝까지 연속 재생 · 1.0x/0.7x · 한글 해석 보기/숨기기) → <b>② 🗣️ 따라 읽기</b>(한 문장 듣고 3초 카운트다운 말풍선 “따라 읽어 봐요! 🗣️” 동안 따라 읽기 · “읽었어요! 다음 ▶”를 눌러도 돼요) → <b>③ 👤 섀도잉</b>(0.7x 느린 속도가 기본, 0.85x/1.0x 선택 · 노란 줄을 따라 소리와 동시에 읽기). <b>앞 단계를 끝내야 다음 단계가 열려요(🔒→🔓)</b>. 섀도잉 한 바퀴를 마치면 <b>🏅 본문 마스터 도장</b>과 +15 XP·연속일이 반영되고, 본문별 진도는 이 기기의 <code>eng_read_*</code>에, 백업/복원/초기화에도 함께 저장돼요. 소리가 안 들리는 상황(아이폰 무음·지하철)이나 이미 엄마와 책으로 읽은 본문은 <b>⚙️ 설정 → 📖 본문 통읽기 (엄마용) → ‘본문 단계 전체 열어두기 (엄마용)’</b>로만 잠금을 열 수 있어요(기본은 꺼짐). <b>5단어 미션(새 단어·복습·다시 타기)을 끝낸 도착 화면 맨 위의 <code>📖 이 단원 본문 통읽기 출발! →</code> 큰 버튼</b>을 누르면 방금 배운 과의 본문 3단계 화면으로 바로 이어져요.</p>
+    <h3>📖 본문 통읽기 (3단계 잠금 · v6)</h3>
+    <p>홈 아래 <b>📖 본문 통읽기</b>를 누르면 교과서 1~4과 Reading 본문 전체(<b>15개 본문 · 106문장</b>)를 세 단계로 통째로 읽어요: <b>① 🔁 흘려듣기</b>(지금 읽는 문장이 노란 테두리로 표시되고, 그 안의 <b>단어 하나씩 노란색</b>이 소리를 따라가며 끊김 없이 연속 재생 · 기본 0.7x, 0.85x/1.0x 선택 · 한글 해석 보기/숨기기) → <b>② 🗣️ 따라 읽기</b>(한 문장을 듣고 나면 <b>🎤 눌러서 따라 읽기!</b> 큰 버튼이 떠요. 버튼을 누르고 소리 내서 읽으면 갤럭시 크롬/사파리 음성 인식이 내가 읽은 말을 화면에 보여 주고, 문장 속 단어를 45% 이상 알아들으면 “잘 읽었어요! 🎤✨” + 띠링! 하고 다음 문장으로 넘어가요 · 기본 0.7x, 0.85x/1.0x 선택. 마이크를 못 쓰는 기기이거나 2번 넘게 못 알아들으면 “소리 내서 읽었어요! 다음 ▶” 버튼과 작은 ‘이번 문장 건너뛰기’가 열려 절대 갇히지 않아요) → <b>③ 👤 섀도잉</b>(0.7x 느린 속도가 기본, 0.85x/1.0x 선택 · 노란 단어 표시를 따라 소리와 동시에 읽기). <b>앞 단계를 끝내야 다음 단계가 열려요(🔒→🔓)</b>. 섀도잉 한 바퀴를 마치면 <b>🏅 본문 마스터 도장</b>과 +15 XP·연속일이 반영되고, 본문별 진도는 이 기기의 <code>eng_read_*</code>에, 백업/복원/초기화에도 함께 저장돼요. 소리가 안 들리는 상황(폰 무음·지하철)이나 이미 엄마와 책으로 읽은 본문은 <b>⚙️ 설정 → 📖 본문 통읽기 (엄마용) → ‘본문 단계 전체 열어두기 (엄마용)’</b>로만 잠금을 열 수 있어요(기본은 꺼짐). <b>5단어 미션(새 단어·복습·다시 타기)을 끝낸 도착 화면 맨 위의 <code>📖 이 단원 본문 통읽기 출발! →</code> 큰 버튼</b>을 누르면 방금 배운 과의 본문 3단계 화면으로 바로 이어져요. (갤럭시 크롬 기준으로 확인했어요. 홈 화면에 추가하면 앱처럼 열려요.)</p>
     <h3>단어 데이터</h3>
     <p>0단계(초등 기초 필수, 부록에 없는 기초 단어)와 1단계(교과서 부록 New Words)로 나뉘어 있고, 예문은 모두 교과서 본문·대화문에 실제로 인쇄된 문장이에요.</p>
     <button class="btn primary big close" id="guideClose">닫기</button>
@@ -762,7 +775,7 @@ function speak(text, opt){
   opt = opt || {};
   return new Promise(resolve=>{
     if(!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance){
-      toast('이 브라우저에서는 소리를 못 내요. 아이폰 사파리나 크롬에서 열어 주세요.');
+      toast('이 브라우저에서는 소리를 못 내요. 사파리나 크롬(갤럭시 크롬 포함)에서 열어 주세요.');
       resolve(false); return;
     }
     const lang = opt.lang || 'en-US';
@@ -778,13 +791,13 @@ function speak(text, opt){
     u.onerror = (e)=>{
       if(mySeq !== speakSeq) { fin(true); return; }
       fin(false);
-      if(opt.showError !== false) toast('소리를 못 들려줬어요. 다시 한 번 눌러 볼까요? (아이폰 사파리가 가장 잘 나와요)');
+      if(opt.showError !== false) toast('소리를 못 들려줬어요. 다시 한 번 눌러 볼까요? (갤럭시 크롬·사파리 모두 잘 나와요)');
     };
     try{ speechSynthesis.speak(u); }catch(e){ fin(false); }
     setTimeout(()=>fin(true), Math.max(6000, text.length*110/rate + 2500));
   });
 }
-function speakWord(w, slow){ return speak(w, {lang:'en-US', rate: slow?0.7:1}); }
+function speakWord(w, slow){ return speak(w, {lang:'en-US', rate: slow?0.65:0.85}); }
 function speakKo(text){ return speak(text, {lang:'ko-KR', rate:0.95, showError:false}); }
 
 /* ================= PIN ================= */
@@ -1098,7 +1111,7 @@ function renderMap(){
       <span class="hint">누르면 다시 타요</span>
     </div>
     <div class="line" id="stationLine"></div>
-    <div class="foot-note">전체 진행률은 ‘만나 본 단어’ 기준이에요 · 지금 저장된 곳: 이 아이폰/아이패드의 브라우저 저장소</div>`;
+    <div class="foot-note">전체 진행률은 ‘만나 본 단어’ 기준이에요 · 지금 저장된 곳: 이 기기(갤럭시·아이폰 등)의 브라우저 저장소</div>`;
   buildStationCards(document.getElementById('stationLine'));
   const mb = document.getElementById('mapBack');
   if(mb) mb.addEventListener('click', backHome);
@@ -1547,8 +1560,8 @@ function renderIntro(node){
       <div class="meaning-big">${esc(w.meaning)}</div>
       <div class="tip">💡 ${esc(w.tip)}</div>
       <div class="sound-row">
-        <button class="sound-btn" id="btnSayNorm">🔊 듣기 (1.0x)</button>
-        <button class="sound-btn slow" id="btnSaySlow">🐢 천천히 (0.7x)</button>
+        <button class="sound-btn" id="btnSayNorm">🔊 듣기 (0.85x)</button>
+        <button class="sound-btn slow" id="btnSaySlow">🐢 천천히 (0.65x)</button>
       </div>
       <div class="say-line ${heard ? '' : 'locked'}" id="sayLine">${lockSay}</div>
       ${w.example ? `
@@ -1600,8 +1613,8 @@ function renderIntro(node){
   };
   document.getElementById('btnSayNorm').addEventListener('click', ()=>{ speakWord(w.word, false); if(!node.wordHeard){ node.wordHeard = true; touch(); } });
   document.getElementById('btnSaySlow').addEventListener('click', ()=>{ speakWord(w.word, true); if(!node.wordHeard){ node.wordHeard = true; touch(); } });
-  const ex = document.getElementById('btnSayExNorm'); if(ex) ex.addEventListener('click', ()=>{ speak(w.example, {lang:'en-US', rate:0.95}); if(!node.exHeard){ node.exHeard = true; touch(); } });
-  const exs = document.getElementById('btnSayExSlow'); if(exs) exs.addEventListener('click', ()=>{ speak(w.example, {lang:'en-US', rate:0.72}); if(!node.exHeard){ node.exHeard = true; touch(); } });
+  const ex = document.getElementById('btnSayExNorm'); if(ex) ex.addEventListener('click', ()=>{ speak(w.example, {lang:'en-US', rate:0.8}); if(!node.exHeard){ node.exHeard = true; touch(); } });
+  const exs = document.getElementById('btnSayExSlow'); if(exs) exs.addEventListener('click', ()=>{ speak(w.example, {lang:'en-US', rate:0.65}); if(!node.exHeard){ node.exHeard = true; touch(); } });
   document.getElementById('btnStart').addEventListener('click', ()=>{
     if(!node.heard){ toast(!node.wordHeard ? '먼저 🔊 단어 듣기 버튼을 눌러 소리를 들어 봐요!' : '예문 듣기 버튼도 한 번 눌러 봐요! 🔊'); return; }
     advance();
@@ -1620,8 +1633,8 @@ function renderMeaning(node){
       <div class="q-emoji">${w.emoji || '🔤'}</div>
       <div class="q-hint">소리를 듣고, 이 단어의 뜻을 골라 봐!</div>
       <div class="sound-row">
-        <button class="sound-btn" id="btnPlayQ">🔊 다시 듣기 (1.0x)</button>
-        <button class="sound-btn slow" id="btnPlayQSlow">🐢 천천히 (0.7x)</button>
+        <button class="sound-btn" id="btnPlayQ">🔊 다시 듣기 (0.85x)</button>
+        <button class="sound-btn slow" id="btnPlayQSlow">🐢 천천히 (0.65x)</button>
       </div>
       <div class="choices" id="choiceBox">
         ${choices.map(c=>`<button class="choice" data-id="${c.id}">${c.emoji || ''} ${esc(c.meaning)}</button>`).join('')}
@@ -1739,8 +1752,8 @@ function renderCloze(node){
     </div>
     ${feedbackBarHTML()}`;
   bindSessBack(); bindFeedbackBar();
-  document.getElementById('btnSayCloze').addEventListener('click', ()=>speak(ex, {lang:'en-US', rate:0.9}));
-  setTimeout(()=>{ if(S && S.node === node) speak(ex, {lang:'en-US', rate:0.9}); }, 250);
+  document.getElementById('btnSayCloze').addEventListener('click', ()=>speak(ex, {lang:'en-US', rate:0.8}));
+  setTimeout(()=>{ if(S && S.node === node) speak(ex, {lang:'en-US', rate:0.8}); }, 250);
   document.querySelectorAll('#choiceBox .block-choice').forEach(b=>{
     b.addEventListener('click', ()=>{
       if(node.locked) return;
@@ -1752,15 +1765,15 @@ function renderCloze(node){
         if(bl){ bl.textContent = t; bl.classList.add('filled'); }
         S.right.add(w.id);
         awardCorrect(node);
-        speak(ex, {lang:'en-US', rate:0.92});
+        speak(ex, {lang:'en-US', rate:0.8});
         showFeedback('ok', '문장 완성! 👏', '“' + ex + '”', {onContinue: advance});
       } else {
         b.classList.add('warmwrong');
         comboDown();
         S.missed.add(w.id);
         SFX.wrong();
-        speak(ex, {lang:'en-US', rate:0.78});
-        showFeedback('retry', '괜찮아요, 다시 들어 볼까요?', '빈칸에는 “' + t + '”가 들어가요! (' + w.exampleKo + ')', {replay: ()=>speak(ex, {lang:'en-US', rate:0.78}), onContinue: requeueCurrent});
+        speak(ex, {lang:'en-US', rate:0.65});
+        showFeedback('retry', '괜찮아요, 다시 들어 볼까요?', '빈칸에는 “' + t + '”가 들어가요! (' + w.exampleKo + ')', {replay: ()=>speak(ex, {lang:'en-US', rate:0.65}), onContinue: requeueCurrent});
       }
     });
   });
@@ -1794,8 +1807,8 @@ function renderTrans(node){
       <div class="trans-en" style="margin-top:12px">${highlightExample(w)}</div>
       <div class="trans-src">교과서 p.${w.page} ${flagNote(w.flag)}</div>
       <div class="sound-row">
-        <button class="sound-btn" id="btnSayTrans">🔊 듣기 (1.0x)</button>
-        <button class="sound-btn slow" id="btnSayTransSlow">🐢 천천히 (0.7x)</button>
+        <button class="sound-btn" id="btnSayTrans">🔊 듣기 (0.8x)</button>
+        <button class="sound-btn slow" id="btnSayTransSlow">🐢 천천히 (0.65x)</button>
       </div>
       <div class="trans-choices" id="choiceBox">
         ${choices.map(c=>`<button class="trans-choice" data-id="${c.id}">${esc(c.exampleKo)}</button>`).join('')}
@@ -1803,9 +1816,9 @@ function renderTrans(node){
     </div>
     ${feedbackBarHTML()}`;
   bindSessBack(); bindFeedbackBar();
-  document.getElementById('btnSayTrans').addEventListener('click', ()=>speak(w.example, {lang:'en-US', rate:0.92}));
-  document.getElementById('btnSayTransSlow').addEventListener('click', ()=>speak(w.example, {lang:'en-US', rate:0.7}));
-  setTimeout(()=>{ if(S && S.node === node) speak(w.example, {lang:'en-US', rate:0.92}); }, 250);
+  document.getElementById('btnSayTrans').addEventListener('click', ()=>speak(w.example, {lang:'en-US', rate:0.8}));
+  document.getElementById('btnSayTransSlow').addEventListener('click', ()=>speak(w.example, {lang:'en-US', rate:0.65}));
+  setTimeout(()=>{ if(S && S.node === node) speak(w.example, {lang:'en-US', rate:0.8}); }, 250);
   document.querySelectorAll('#choiceBox .trans-choice').forEach(b=>{
     b.addEventListener('click', ()=>{
       if(node.locked) return;
@@ -1815,15 +1828,15 @@ function renderTrans(node){
         b.classList.add('ok');
         S.right.add(w.id);
         awardCorrect(node);
-        speak(w.example, {lang:'en-US', rate:0.92});
+        speak(w.example, {lang:'en-US', rate:0.8});
         showFeedback('ok', '정답! 🎉', '“' + w.example + '” = ' + w.exampleKo, {onContinue: advance});
       } else {
         b.classList.add('warmwrong');
         comboDown();
         S.missed.add(w.id);
         SFX.wrong();
-        speak(w.example, {lang:'en-US', rate:0.72});
-        showFeedback('retry', '괜찮아요, 다시 들어 볼까요?', '“' + w.example + '”는 ‘' + w.exampleKo + '’라는 뜻이에요. 조금 있다가 다시 만나요!', {replay: ()=>speak(w.example, {lang:'en-US', rate:0.72}), onContinue: requeueCurrent});
+        speak(w.example, {lang:'en-US', rate:0.65});
+        showFeedback('retry', '괜찮아요, 다시 들어 볼까요?', '“' + w.example + '”는 ‘' + w.exampleKo + '’라는 뜻이에요. 조금 있다가 다시 만나요!', {replay: ()=>speak(w.example, {lang:'en-US', rate:0.65}), onContinue: requeueCurrent});
       }
     });
   });
@@ -1880,7 +1893,7 @@ function renderBuild(node){
       node.locked = true;
       S.right.add(w.id);
       awardCorrect(node);
-      speak(w.example, {lang:'en-US', rate:0.92});
+      speak(w.example, {lang:'en-US', rate:0.8});
       showFeedback('ok', '문장 완성! 👏', '“' + w.example + '” — ' + w.exampleKo, {onContinue: advance});
     } else {
       node.tries = (node.tries || 0) + 1;
@@ -2409,7 +2422,7 @@ function renderPerfChoice(node){
     ${feedbackBarHTML()}`;
   bindSessBack(); bindFeedbackBar();
   if(node.ctx){
-    const be = document.getElementById('btnCtxEn'); if(be) be.addEventListener('click', ()=> speak(node.ctx.en, {lang:'en-US', rate:0.92}));
+    const be = document.getElementById('btnCtxEn'); if(be) be.addEventListener('click', ()=> speak(node.ctx.en, {lang:'en-US', rate:0.8}));
     const bk = document.getElementById('btnCtxKo'); if(bk) bk.addEventListener('click', ()=> speak(node.ctx.ko, {lang:'ko-KR', rate:0.95}));
   }
   document.querySelectorAll('#choiceBox .choice').forEach(b=>{
@@ -2424,8 +2437,8 @@ function renderPerfChoice(node){
         awardCorrect(node);
         if(isFill){
           const full = (st.before || '') + st.blank + (st.after || '');
-          speak(full, {lang:'en-US', rate:0.92});
-          showFeedback('ok', '정답! 🎉', '“' + full + '” — ' + (st.explain || st.ko || ''), {replay: ()=> speak(full, {lang:'en-US', rate:0.92}), onContinue: advance});
+          speak(full, {lang:'en-US', rate:0.8});
+          showFeedback('ok', '정답! 🎉', '“' + full + '” — ' + (st.explain || st.ko || ''), {replay: ()=> speak(full, {lang:'en-US', rate:0.8}), onContinue: advance});
         } else {
           showFeedback('ok', '정답! 🎉', (st.explain || ''), {onContinue: advance});
         }
@@ -2459,8 +2472,8 @@ function renderPerfSpeak(node){
     </div>
     ${feedbackBarHTML()}`;
   bindSessBack(); bindFeedbackBar();
-  document.getElementById('btnPSay').addEventListener('click', ()=> speak(node.sentence, {lang:'en-US', rate:0.95}));
-  document.getElementById('btnPSaySlow').addEventListener('click', ()=> speak(node.sentence, {lang:'en-US', rate:0.72}));
+  document.getElementById('btnPSay').addEventListener('click', ()=> speak(node.sentence, {lang:'en-US', rate:0.8}));
+  document.getElementById('btnPSaySlow').addEventListener('click', ()=> speak(node.sentence, {lang:'en-US', rate:0.65}));
   document.getElementById('btnPSpoke').addEventListener('click', ()=>{
     if(node.locked) return;
     node.locked = true;
@@ -2469,10 +2482,10 @@ function renderPerfSpeak(node){
     const h = document.getElementById('pspokeHint'); if(h) h.textContent = '딸깍! 잘했어요. 별 하나 획득 ⭐';
     S.right.add(node.step);
     awardCorrect(node);
-    speak(node.sentence, {lang:'en-US', rate:0.95});
-    showFeedback('ok', '따라 말하기 완료! ⭐', '“' + node.sentence + '”', {replay: ()=> speak(node.sentence, {lang:'en-US', rate:0.95}), onContinue: advance});
+    speak(node.sentence, {lang:'en-US', rate:0.8});
+    showFeedback('ok', '따라 말하기 완료! ⭐', '“' + node.sentence + '”', {replay: ()=> speak(node.sentence, {lang:'en-US', rate:0.8}), onContinue: advance});
   });
-  if(!node._spoke){ node._spoke = true; setTimeout(()=>{ if(S && S.node === node) speak(node.sentence, {lang:'en-US', rate:0.95}); }, 250); }
+  if(!node._spoke){ node._spoke = true; setTimeout(()=>{ if(S && S.node === node) speak(node.sentence, {lang:'en-US', rate:0.8}); }, 250); }
 }
 
 /* ---- 수행평가 문제: 현재형 ↔ 과거형 3쌍 짝 맞추기 ---- */
@@ -2601,8 +2614,8 @@ function renderPerfBuild(node){
       node.locked = true;
       S.right.add(node.step);
       awardCorrect(node);
-      speak(node.full, {lang:'en-US', rate:0.92});
-      showFeedback('ok', '문장 완성! 👏', '“' + node.full + '” — ' + (node.explain || node.ko || ''), {replay: ()=> speak(node.full, {lang:'en-US', rate:0.92}), onContinue: advance});
+      speak(node.full, {lang:'en-US', rate:0.8});
+      showFeedback('ok', '문장 완성! 👏', '“' + node.full + '” — ' + (node.explain || node.ko || ''), {replay: ()=> speak(node.full, {lang:'en-US', rate:0.8}), onContinue: advance});
     } else {
       node.tries = (node.tries || 0) + 1;
       if(node.tries === 1){ comboDown(); S.missed.add(node.step); SFX.wrong(); }
@@ -2641,8 +2654,8 @@ function renderPerfRead(node){
       </div>
     </div>`;
   bindSessBack();
-  document.getElementById('btnReadEn').addEventListener('click', ()=> speak(node.en, {lang:'en-US', rate:0.92}));
-  document.getElementById('btnReadEnSlow').addEventListener('click', ()=> speak(node.en, {lang:'en-US', rate:0.72}));
+  document.getElementById('btnReadEn').addEventListener('click', ()=> speak(node.en, {lang:'en-US', rate:0.8}));
+  document.getElementById('btnReadEnSlow').addEventListener('click', ()=> speak(node.en, {lang:'en-US', rate:0.65}));
   document.getElementById('btnReadKo').addEventListener('click', ()=> speak(node.ko, {lang:'ko-KR', rate:0.95}));
   document.getElementById('btnReadDone').addEventListener('click', ()=> advance());
 }
@@ -2766,11 +2779,11 @@ function radioStart(){
     if(radio.idx >= q2.length) radio.idx = 0;
     const w = q2[radio.idx];
     radioShow(w);
-    await speak(w.word, {lang:'en-US', rate: radio.slow?0.7:1});
+    await speak(w.word, {lang:'en-US', rate: radio.slow?0.65:0.85});
     if(!radio.playing || my !== radio.seq) return;
     await wait(700);
     if(!radio.playing || my !== radio.seq) return;
-    if(w.example){ await speak(w.example, {lang:'en-US', rate: radio.slow?0.7:0.92}); }
+    if(w.example){ await speak(w.example, {lang:'en-US', rate: radio.slow?0.65:0.8}); }
     if(!radio.playing || my !== radio.seq) return;
     await wait(1100);
     if(!radio.playing || my !== radio.seq) return;
@@ -2829,37 +2842,288 @@ function readMasteredCount(){ return READINGS.filter(p=> getRead(p.id).shadowDon
 
 let RS = null;   // 본문 재생 화면 상태
 let rdSpeakSeq = 0;
-/* 재생 전용 말하기: onEnd 콜백으로 다음 문장을 이어 가요. 중간에 멈추면 rdSpeakSeq가 달라져 옛 콜백은 무시돼요. */
-function rdSpeak(text, rate, onEnd){
+
+/* ---- 단어별 노란 하이라이트 (Word-by-word karaoke) ----
+   화면 문장은 단어마다 <span class="rd-w" data-wi="i">로 나뉘어 있고,
+   재생 중에는 지금 읽는 단어 하나에만 .now(노란색)가 붙어요.
+   ① Android Chrome/Safari TTS의 onboundary(e.name==='word' 또는 e.charIndex 숫자)를 우선 쓰고,
+   ② onboundary를 안 보내는 기기는 재생 시작 후 400ms 뒤부터 단어 길이·속도 비례 추정 타이머로 넘겨 줘요.
+      (실제 onboundary가 도착하면 추정 타이머는 즉시 끄고 실제 이벤트만 따라가요.) */
+function rdWordSpans(en){
+  const parts = String(en || '').split(/(\s+)/);
+  let wi = 0, out = '';
+  parts.forEach(tok=>{
+    if(!tok) return;
+    if(/^\s+$/.test(tok)){ out += tok; return; }
+    out += `<span class="rd-w" data-wi="${wi}">${esc(tok)}</span>`;
+    wi++;
+  });
+  return out;
+}
+function rdWordRanges(text){
+  const out = [];
+  const re = /\S+/g; let m;
+  while((m = re.exec(String(text || '')))) out.push({ start: m.index, end: m.index + m[0].length });
+  return out;
+}
+function rdWordIndexAt(ranges, charIndex){
+  let idx = 0;
+  for(let i = 0; i < ranges.length; i++){
+    if(charIndex >= ranges[i].start) idx = i; else break;
+  }
+  return idx;
+}
+function rdKillWordTimer(){ if(RS && RS.wtimer){ clearTimeout(RS.wtimer); RS.wtimer = null; } }
+function rdPaintWord(){
+  if(!RS) return;
+  const olds = viewReading.querySelectorAll('#rdLines .rd-line .rd-w.now');
+  for(let i = 0; i < olds.length; i++) olds[i].classList.remove('now');
+  if(RS.widx === undefined || RS.widx < 0) return;
+  const line = viewReading.querySelector('#rdLines .rd-line.on');
+  if(!line) return;
+  const w = line.querySelector('.rd-w[data-wi="' + RS.widx + '"]');
+  if(w) w.classList.add('now');
+}
+function rdSetWord(wi){
+  if(!RS) return;
+  RS.widx = (typeof wi === 'number' && wi >= 0) ? wi : -1;
+  rdPaintWord();
+}
+function rdEstimateWords(text, ranges, rate, my, onWord){
+  if(!RS || my !== rdSpeakSeq || !ranges.length) return;
+  const weights = ranges.map(r=> Math.max(2, (r.end - r.start) + 1));
+  const total = weights.reduce((a, b)=> a + b, 0) || 1;
+  const estMs = Math.max(1400, (String(text).length * 90) / (rate || 1));
+  let i = 1;
+  const step = ()=>{
+    if(!RS || my !== rdSpeakSeq) return;
+    if(i >= ranges.length) return;
+    if(onWord) onWord(i, ranges[i].start);
+    const d = Math.max(180, (weights[i] / total) * estMs);
+    i++;
+    if(i < ranges.length && RS) RS.wtimer = setTimeout(step, d);
+  };
+  const d0 = Math.max(180, (weights[0] / total) * estMs);
+  RS.wtimer = setTimeout(step, d0);
+}
+
+/* 재생 전용 말하기: onEnd 콜백으로 다음 문장을 이어 가요. 중간에 멈추면 rdSpeakSeq가 달라져 옛 콜백은 무시돼요.
+   onWord(단어 인덱스 | -1, charIndex)로 단어별 하이라이트를 함께 갱신해요. */
+function rdSpeak(text, rate, onEnd, onWord){
   const my = ++rdSpeakSeq;
+  if(!onWord && RS) onWord = (wi)=> rdSetWord(wi);
+  rdKillWordTimer();
+  if(RS) RS.widx = -1;
   if(!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance){ onEnd(false); return my; }
   try{ speechSynthesis.cancel(); }catch(e){}
   let u;
   try{ u = new SpeechSynthesisUtterance(text); }catch(e){ onEnd(false); return my; }
-  u.lang = 'en-US'; u.rate = rate || 1; u.pitch = 1;
+  const r = rate || 1;
+  u.lang = 'en-US'; u.rate = r; u.pitch = 1;
   const v = pickVoice('en-US'); if(v) u.voice = v;
-  let done = false, tm = null;
-  const fin = ok =>{ if(done || my !== rdSpeakSeq) return; done = true; if(tm){ clearTimeout(tm); tm = null; } onEnd(ok); };
+  const ranges = rdWordRanges(text);
+  let done = false, tm = null, gotBoundary = false;
+  const fin = ok =>{
+    if(done || my !== rdSpeakSeq) return;
+    done = true;
+    if(tm){ clearTimeout(tm); tm = null; }
+    rdKillWordTimer();
+    if(onWord) onWord(-1, -1);
+    onEnd(ok);
+  };
   u.onend = ()=> fin(true);
   u.onerror = ()=> fin(false);
-  tm = setTimeout(()=> fin(true), Math.max(2500, (text.length * 110) / (rate || 1) + 2000));
+  u.onboundary = (e)=>{
+    if(done || my !== rdSpeakSeq || !e) return;
+    if(typeof e.name === 'string' && e.name && e.name !== 'word') return;
+    if(typeof e.charIndex !== 'number') return;
+    gotBoundary = true;
+    rdKillWordTimer();
+    if(onWord) onWord(rdWordIndexAt(ranges, e.charIndex), e.charIndex);
+  };
+  tm = setTimeout(()=> fin(true), Math.max(2500, (text.length * 110) / r + 2000));
+  if(onWord && ranges.length){
+    onWord(0, 0);
+    if(RS){
+      RS.wtimer = setTimeout(()=>{
+        RS.wtimer = null;
+        if(done || my !== rdSpeakSeq || gotBoundary) return;
+        rdEstimateWords(text, ranges, r, my, onWord);
+      }, 400);
+    }
+  }
   try{ speechSynthesis.speak(u); }catch(e){ fin(false); }
   return my;
 }
 function rdKillTimer(){ if(RS && RS.timer){ clearTimeout(RS.timer); RS.timer = null; } }
 function rdStopSoundOnly(){
   rdSpeakSeq++;
+  rdKillWordTimer();
   try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
 }
 function rdStopAll(){
   rdStopSoundOnly();
-  if(RS){ rdKillTimer(); RS.playing = false; RS.waiting = false; RS.idx = 0; RS.count = 0; }
+  rdMicAbort();
+  if(RS){ rdKillTimer(); RS.playing = false; RS.waiting = false; RS.idx = 0; RS.count = 0; RS.widx = -1; }
 }
 function rdStopPlayback(){
   if(!RS) return;
-  rdKillTimer(); rdStopSoundOnly();
-  RS.playing = false; RS.waiting = false; RS.count = 0;
+  rdKillTimer(); rdStopSoundOnly(); rdMicAbort();
+  RS.playing = false; RS.waiting = false; RS.count = 0; RS.widx = -1;
   rdPaint();
+}
+
+/* ---- 2단계 따라 읽기: 마이크 음성 인식 (SpeechRecognition / webkitSpeechRecognition) ----
+   갤럭시 크롬(Android) · 사파리(iOS) 모두에서 동작해요.
+   권한 거부(not-allowed) · 네트워크 오류 · 미지원 기기 · 2회 연속 실패 시에는
+   “소리 내서 읽었어요! 다음 ▶” 버튼이 열려 절대 갇히지 않아요. */
+function rdMicSupported(){
+  return (typeof window !== 'undefined') && !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+function rdMicNew(){ return { state:'idle', heard:'', interim:'', finalText:'', attempts:0, ok:false, fallback:false, rec:null }; }
+function rdMicAbort(){
+  if(!RS || !RS.mic || !RS.mic.rec) return;
+  const rec = RS.mic.rec;
+  RS.mic.rec = null;
+  try{ rec.onresult = null; rec.onerror = null; rec.onend = null; }catch(e){}
+  try{ if(rec.abort) rec.abort(); }catch(e){}
+  if(RS.mic.state === 'listening'){ RS.mic.state = 'ready'; }
+}
+function rdMicFallback(){
+  if(!RS) return;
+  const m = RS.mic || (RS.mic = rdMicNew());
+  m.state = 'fallback'; m.fallback = true; m.ok = false;
+  m.attempts = Math.max(2, m.attempts);
+  rdPaint();
+}
+function rdNormWords(text){
+  return String(text || '').toLowerCase().replace(/[’']/g, '').split(/[^a-z]+/).filter(Boolean);
+}
+function rdLev(a, b){
+  const n = a.length, m = b.length;
+  if(!n) return m;
+  if(!m) return n;
+  let prev = [], cur = [];
+  for(let j = 0; j <= m; j++) prev[j] = j;
+  for(let i = 1; i <= n; i++){
+    cur[0] = i;
+    for(let j = 1; j <= m; j++){
+      const cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+    }
+    for(let j = 0; j <= m; j++) prev[j] = cur[j];
+  }
+  return prev[m];
+}
+function rdSim(a, b){
+  if(a === b) return 1;
+  const L = Math.max(a.length, b.length);
+  return L ? (1 - rdLev(a, b) / L) : 0;
+}
+/* 관대한 통과 기준: 2글자 이상 단어의 45% 이상 일치 · 1~2단어짜리 짧은 문장은 1개 이상 · 전체 문자열 유사도 0.5 이상 */
+function rdSpeechMatches(sentence, heard){
+  const hw = rdNormWords(heard);
+  if(!hw.length) return false;
+  const set = {};
+  hw.forEach(w=>{ set[w] = 1; });
+  const sw = rdNormWords(sentence);
+  const uniq = [];
+  sw.forEach(w=>{ if(w.length >= 2 && uniq.indexOf(w) < 0) uniq.push(w); });
+  const allH = hw.join(''), allS = sw.join('');
+  if(rdSim(allH, allS) >= 0.5) return true;
+  if(!uniq.length) return true;
+  let matched = 0;
+  uniq.forEach(w=>{
+    if(set[w]){ matched++; return; }
+    for(let i = 0; i < hw.length; i++){
+      const h = hw[i];
+      const sim = rdSim(w, h);
+      if(sim >= 0.7 || (Math.abs(w.length - h.length) <= 1 && sim >= 0.6)){ matched++; return; }
+    }
+  });
+  const ratio = matched / uniq.length;
+  if(uniq.length <= 2) return matched >= 1;
+  return ratio >= 0.45;
+}
+function rdMicError(code){
+  if(!RS || !RS.mic) return;
+  const m = RS.mic;
+  const c = String(code || 'error');
+  if(c === 'aborted'){ if(m.state === 'listening'){ m.state = 'ready'; rdPaint(); } return; }
+  if(c === 'not-allowed' || c === 'service-not-allowed' || c === 'audio-capture' || c === 'network' || c === 'language-not-supported'){
+    RS.micDown = true;
+    rdMicFallback();
+    return;
+  }
+  m.attempts++;
+  m.state = 'mismatch';
+  if(m.attempts >= 2){ m.fallback = true; m.attempts = 2; }
+  rdPaint();
+}
+function rdMicEvaluate(heard){
+  if(!RS || !RS.mic) return;
+  const m = RS.mic;
+  m.heard = String(heard || '').trim();
+  const sentence = RS.p.sentences[RS.idx].en;
+  if(rdSpeechMatches(sentence, m.heard)){
+    m.state = 'success'; m.ok = true; m.fallback = false; m.attempts = 0;
+    rdPaint();
+    try{ SFX.correct(); }catch(e){}
+    return;
+  }
+  m.attempts++;
+  m.state = 'mismatch'; m.ok = false;
+  if(m.attempts >= 2){ m.fallback = true; m.attempts = 2; }
+  rdPaint();
+}
+function rdMicStart(){
+  if(!RS || RS.stage !== 2 || !RS.waiting) return;
+  const m = RS.mic;
+  if(!m || m.state === 'listening' || m.state === 'success') return;
+  if(m.state === 'fallback') return;
+  if(!rdMicSupported() || RS.micDown){ rdMicFallback(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec;
+  try{ rec = new SR(); }catch(e){ rdMicError('start-failed'); return; }
+  m.rec = rec;
+  m.state = 'listening'; m.heard = ''; m.interim = ''; m.finalText = '';
+  rdPaint();
+  let settled = false;
+  const finish = (text, errCode)=>{
+    if(settled) return;
+    settled = true;
+    if(m.rec === rec) m.rec = null;
+    try{ rec.onresult = null; rec.onerror = null; rec.onend = null; }catch(e){}
+    if(!RS || RS.stage !== 2 || !RS.waiting || RS.mic !== m) return;
+    if(errCode){ rdMicError(errCode); return; }
+    rdMicEvaluate(text || m.finalText || m.heard || '');
+  };
+  rec.lang = 'en-US';
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.maxAlternatives = 3;
+  rec.onresult = (ev)=>{
+    if(!RS || RS.mic !== m || settled) return;
+    let interim = '', fin = '', lastFinal = false;
+    try{
+      const res = ev && ev.results ? ev.results : [];
+      for(let i = 0; i < res.length; i++){
+        const r = res[i];
+        const txt = (r && r[0] && r[0].transcript) || '';
+        const isFin = !!(r && r.isFinal);
+        if(isFin){ fin += (fin ? ' ' : '') + txt; lastFinal = (i === res.length - 1); }
+        else interim += (interim ? ' ' : '') + txt;
+      }
+    }catch(e){}
+    m.interim = interim;
+    if(fin) m.finalText = (m.finalText ? m.finalText + ' ' : '') + fin;
+    m.heard = (m.finalText + (m.interim ? ' ' + m.interim : '')).trim();
+    rdPaint();
+    if(lastFinal) finish(m.finalText);
+  };
+  rec.onerror = (ev)=>{ finish('', (ev && ev.error) || 'error'); };
+  rec.onend = ()=>{ finish(m.finalText || m.heard || '', null); };
+  try{ rec.start(); }catch(e){ finish('', 'start-failed'); }
 }
 function rdStageName(s){ return s === 1 ? '🔁 흘려듣기' : (s === 2 ? '🗣️ 따라 읽기' : '👤 섀도잉'); }
 function rdStageFull(s){ return s === 1 ? '🔁 1단계 · 흘려듣기' : (s === 2 ? '🗣️ 2단계 · 따라 읽기 (Listen & Repeat)' : '👤 3단계 · 섀도잉 (Shadowing)'); }
@@ -2924,8 +3188,9 @@ function openReadingPassage(id){
   if(r.listenDone) stg = 2;
   if(r.repeatDone) stg = 3;
   if(!readStageState(p, stg, r).open) stg = 1;
-  RS = { p, stage: stg, playing: false, waiting: false, idx: 0, count: 0, timer: null,
-         reachedEnd: false, koShown: true, speed1: 1.0, speed3: 0.7, mastered: false, justMastered: false };
+  RS = { p, stage: stg, playing: false, waiting: false, idx: 0, count: 0, timer: null, widx: -1, wtimer: null,
+         mic: null, micDown: false,
+         reachedEnd: false, koShown: true, speed1: 0.7, speed3: 0.7, mastered: false, justMastered: false };
   renderReadingPlayer();
 }
 
@@ -2964,7 +3229,7 @@ function renderReadingPlayer(){
       </div>`;
   } else {
     const lines = p.sentences.map((s, i)=>`
-        <div class="rd-line" data-i="${i}">${s.who ? `<span class="rd-who">${esc(s.who)}</span>` : ''}<span class="rd-en">${esc(s.en)}</span><span class="rd-ko">${esc(s.ko)}</span></div>`).join('');
+        <div class="rd-line" data-i="${i}">${s.who ? `<span class="rd-who">${esc(s.who)}</span>` : ''}<span class="rd-en">${rdWordSpans(s.en)}</span><span class="rd-ko">${esc(s.ko)}</span></div>`).join('');
     const linesBox = `<div class="rd-lines ${RS.koShown ? '' : 'ko-off'}" id="rdLines">${lines}</div>`;
     const koBtn = (id)=> `<button class="rd-schip" id="${id}">${RS.koShown ? '한글 해석 숨기기' : '한글 해석 보기'}</button>`;
     const n = p.sentences.length;
@@ -2972,12 +3237,13 @@ function renderReadingPlayer(){
       const done = !!(RS.reachedEnd || r.listenDone);
       body = `<div class="rd-panel" id="rdPanel">
           <div class="rd-stg-head"><b>${rdStageFull(1)}</b></div>
-          <div class="rd-stg-desc">노란 줄이 지금 읽는 문장을 따라가요. 귀를 편하게 열고 처음부터 끝까지 들어 봐요 🎧</div>
+          <div class="rd-stg-desc">지금 읽는 문장 안에서 <b>단어 하나씩 노란색</b>이 소리를 따라가요. 귀를 편하게 열고 처음부터 끝까지 들어 봐요 🎧</div>
           ${linesBox}
           <div class="rd-opt-row">
             <span class="rd-opt-lbl">속도</span>
-            <button class="rd-schip ${RS.speed1 === 1 ? 'on' : ''}" id="rdSpeed1a">1.0x</button>
-            <button class="rd-schip ${RS.speed1 === 0.7 ? 'on' : ''}" id="rdSpeed1b">🐢 0.7x</button>
+            <button class="rd-schip ${RS.speed1 === 0.7 ? 'on' : ''}" id="rdSpeed1a">🐢 0.7x</button>
+            <button class="rd-schip ${RS.speed1 === 0.85 ? 'on' : ''}" id="rdSpeed1b">0.85x</button>
+            <button class="rd-schip ${RS.speed1 === 1 ? 'on' : ''}" id="rdSpeed1c">1.0x</button>
             ${koBtn('btnRdKo1')}
           </div>
           <div class="rd-ctrl">
@@ -2994,24 +3260,29 @@ function renderReadingPlayer(){
     } else if(cur === 2){
       body = `<div class="rd-panel" id="rdPanel">
           <div class="rd-stg-head"><b>${rdStageFull(2)}</b></div>
-          <div class="rd-stg-desc">한 문장을 듣고 → 3초 동안 따라 읽어요. 다 읽었으면 ‘읽었어요! 다음 ▶’를 눌러도 돼요 🗣️</div>
+          <div class="rd-stg-desc">한 문장을 듣고 나면 <b>🎤 눌러서 따라 읽기!</b> 큰 버튼이 떠요. 소리 내어 읽으면 내가 읽은 말이 화면에 보이고, 잘 읽었을 때 다음 문장으로 넘어가요 🗣️</div>
           <div class="rd-bubble ${RS.waiting ? 'show' : ''}" id="rdBubble">
-            <div class="rd-bubble-txt">따라 읽어 봐요! 🗣️</div>
-            <div class="rd-count" id="rdCount">${RS.count || 3}</div>
+            <div class="rd-bubble-txt" id="rdBubbleTxt">따라 읽어 봐요! 🗣️</div>
             <div class="rd-now" id="rdNow"></div>
+            <button class="rd-mic-btn" id="btnRdMic">🎤 눌러서 따라 읽기!</button>
+            <div class="rd-mic-heard hidden" id="rdMicHeard"></div>
+            <div class="rd-mic-msg" id="rdMicMsg"></div>
+            <div class="rd-mic-note hidden" id="rdMicNote"></div>
           </div>
           ${linesBox}
           <div class="rd-opt-row">
             <span class="rd-opt-lbl">속도</span>
-            <button class="rd-schip ${RS.speed1 === 1 ? 'on' : ''}" id="rdSpeed2a">1.0x</button>
-            <button class="rd-schip ${RS.speed1 === 0.7 ? 'on' : ''}" id="rdSpeed2b">🐢 0.7x</button>
+            <button class="rd-schip ${RS.speed1 === 0.7 ? 'on' : ''}" id="rdSpeed2a">🐢 0.7x</button>
+            <button class="rd-schip ${RS.speed1 === 0.85 ? 'on' : ''}" id="rdSpeed2b">0.85x</button>
+            <button class="rd-schip ${RS.speed1 === 1 ? 'on' : ''}" id="rdSpeed2c">1.0x</button>
             ${koBtn('btnRdKo2')}
           </div>
           <div class="rd-ctrl">
             <button class="rd-btn primary" id="btnRdPlay2">▶ 따라 읽기 시작</button>
             <button class="rd-btn ghost" id="btnRdStop2">⏹ 멈춤</button>
           </div>
-          <button class="rd-btn warm" id="btnRdRepeatNext" ${RS.waiting ? '' : 'disabled'} style="width:100%; margin-top:10px">읽었어요! 다음 ▶</button>
+          <button class="rd-btn warm" id="btnRdRepeatNext" disabled style="width:100%; margin-top:10px">읽었어요! 다음 ▶</button>
+          <button class="rd-skip-link hidden" id="btnRdSkip">이번 문장 건너뛰기</button>
           <div class="rd-progress" id="rdProgress">0 / ${n} 문장</div>
           <div class="rd-done-note ${r.repeatDone ? '' : 'hidden'}" id="rdDone2">
             <b>✅ 2단계 따라 읽기 완료! 3단계가 열렸어요 🔓</b>
@@ -3021,7 +3292,7 @@ function renderReadingPlayer(){
     } else {
       body = `<div class="rd-panel" id="rdPanel">
           <div class="rd-stg-head"><b>${rdStageFull(3)}</b></div>
-          <div class="rd-stg-desc">노란 줄을 따라 소리와 동시에 읽어요. 기본은 0.7x 느린 속도! 한 바퀴 다 읽으면 🏅 본문 마스터 도장!</div>
+          <div class="rd-stg-desc">노란 <b>단어 하나씩</b> 소리를 따라가요. 그 리듬에 맞춰 소리와 동시에 읽어요. 기본은 0.7x 느린 속도! 한 바퀴 다 읽으면 🏅 본문 마스터 도장!</div>
           ${linesBox}
           <div class="rd-opt-row">
             <span class="rd-opt-lbl">속도</span>
@@ -3067,8 +3338,9 @@ function rdToggleKo(btn){
 function rdSetSpeed1(v){
   if(!RS) return;
   RS.speed1 = v;
-  ['rdSpeed1a','rdSpeed2a'].forEach(id=>{ const b = document.getElementById(id); if(b) b.classList.toggle('on', v === 1); });
-  ['rdSpeed1b','rdSpeed2b'].forEach(id=>{ const b = document.getElementById(id); if(b) b.classList.toggle('on', v === 0.7); });
+  ['rdSpeed1a','rdSpeed2a'].forEach(id=>{ const b = document.getElementById(id); if(b) b.classList.toggle('on', v === 0.7); });
+  ['rdSpeed1b','rdSpeed2b'].forEach(id=>{ const b = document.getElementById(id); if(b) b.classList.toggle('on', v === 0.85); });
+  ['rdSpeed1c','rdSpeed2c'].forEach(id=>{ const b = document.getElementById(id); if(b) b.classList.toggle('on', v === 1); });
 }
 function rdSetSpeed3(v){
   if(!RS) return;
@@ -3084,8 +3356,9 @@ function bindReadingPlayer(){
   [1,2,3].forEach(s=> on('rdChip' + s, ()=> rdGoStage(s)));
   on('btnRdPlay1', ()=>{ if(RS && RS.playing && RS.stage === 1) rdStopPlayback(); else rdStart1(); });
   on('btnRdStop1', rdStopPlayback);
-  on('rdSpeed1a', ()=> rdSetSpeed1(1));
-  on('rdSpeed1b', ()=> rdSetSpeed1(0.7));
+  on('rdSpeed1a', ()=> rdSetSpeed1(0.7));
+  on('rdSpeed1b', ()=> rdSetSpeed1(0.85));
+  on('rdSpeed1c', ()=> rdSetSpeed1(1));
   on('btnRdKo1', ()=> rdToggleKo());
   on('btnRdListenDone', ()=>{
     if(!RS) return;
@@ -3096,9 +3369,12 @@ function bindReadingPlayer(){
   on('btnRdGo2', ()=> rdGoStage(2));
   on('btnRdPlay2', ()=>{ if(RS && RS.playing && RS.stage === 2) rdStopPlayback(); else rdStart2(); });
   on('btnRdStop2', rdStopPlayback);
-  on('rdSpeed2a', ()=> rdSetSpeed1(1));
-  on('rdSpeed2b', ()=> rdSetSpeed1(0.7));
+  on('rdSpeed2a', ()=> rdSetSpeed1(0.7));
+  on('rdSpeed2b', ()=> rdSetSpeed1(0.85));
+  on('rdSpeed2c', ()=> rdSetSpeed1(1));
   on('btnRdKo2', ()=> rdToggleKo());
+  on('btnRdMic', rdMicStart);
+  on('btnRdSkip', rdSkipSentence);
   on('btnRdRepeatNext', rdRepeatNext);
   on('btnRdGo3', ()=> rdGoStage(3));
   on('btnRdPlay3', ()=>{ if(RS && RS.playing && RS.stage === 3) rdStopPlayback(); else rdStart3(); });
@@ -3118,7 +3394,7 @@ function bindReadingPlayer(){
   });
 }
 
-/* ---- 문장 강조(카라오케 노란 줄) · 말풍선 · 버튼 글자 갱신 ---- */
+/* ---- 문장·단어 강조(카라오케) · 말풍선 · 버튼 글자 갱신 ---- */
 function rdPaint(){
   if(!RS) return;
   const p = RS.p, n = p.sentences.length;
@@ -3135,18 +3411,55 @@ function rdPaint(){
   if(pg) pg.textContent = Math.min(n, RS.idx + ((RS.playing || RS.waiting) ? 1 : 0)) + ' / ' + n + ' 문장';
   const bub = document.getElementById('rdBubble');
   if(bub) bub.classList.toggle('show', !!RS.waiting);
-  const cnt = document.getElementById('rdCount');
-  if(cnt) cnt.textContent = String(RS.count || 3);
   const now = document.getElementById('rdNow');
   if(now) now.textContent = RS.waiting && p.sentences[RS.idx] ? ('“' + p.sentences[RS.idx].en + '”') : '';
   const nextBtn = document.getElementById('btnRdRepeatNext');
-  if(nextBtn) nextBtn.disabled = !RS.waiting;
+  const micBtn = document.getElementById('btnRdMic');
+  if(RS.stage === 2 && RS.mic){
+    const m = RS.mic, st = m.state;
+    const showMic = !!RS.waiting && (st === 'ready' || st === 'listening' || st === 'mismatch');
+    if(micBtn){
+      micBtn.classList.toggle('hidden', !showMic);
+      micBtn.classList.toggle('listening', st === 'listening');
+      micBtn.disabled = (st === 'listening');
+      micBtn.textContent = st === 'listening' ? '🎙️ 듣는 중… 읽어 보세요!' : (st === 'mismatch' ? '다시 말하기 🎤' : '🎤 눌러서 따라 읽기!');
+    }
+    const heardEl = document.getElementById('rdMicHeard');
+    if(heardEl){
+      heardEl.textContent = m.heard ? ('내가 말한 소리: ' + m.heard) : '';
+      heardEl.classList.toggle('hidden', !m.heard);
+    }
+    const msgEl = document.getElementById('rdMicMsg');
+    if(msgEl){
+      if(st === 'success'){ msgEl.textContent = '잘 읽었어요! 🎤✨'; msgEl.className = 'rd-mic-msg ok'; }
+      else if(st === 'mismatch'){ msgEl.textContent = '조금만 더 크게 다시 말해 볼까요? 🙂 (들린 말: ' + (m.heard || '아직 없어요') + ')'; msgEl.className = 'rd-mic-msg retry'; }
+      else if(st === 'listening'){ msgEl.textContent = '소리 내서 읽어 보세요!'; msgEl.className = 'rd-mic-msg listening'; }
+      else { msgEl.textContent = ''; msgEl.className = 'rd-mic-msg'; }
+    }
+    const noteEl = document.getElementById('rdMicNote');
+    if(noteEl){
+      const txt = (m.fallback || st === 'fallback') ? '지금 기기에서는 마이크 인식이 어렵네요! 소리 내서 읽고 아래 버튼으로 넘어가요 🙂' : '';
+      noteEl.textContent = txt;
+      noteEl.classList.toggle('hidden', !txt);
+    }
+    if(nextBtn){
+      const can = !!(m.ok || m.fallback);
+      nextBtn.disabled = !(RS.waiting && can);
+      nextBtn.textContent = m.ok ? '다음 문장 ▶' : (m.fallback ? '소리 내서 읽었어요! 다음 ▶' : '읽었어요! 다음 ▶');
+    }
+    const skipBtn = document.getElementById('btnRdSkip');
+    if(skipBtn) skipBtn.classList.toggle('hidden', !(m.attempts >= 2 && !m.ok));
+  } else {
+    if(micBtn) micBtn.classList.add('hidden');
+    if(nextBtn) nextBtn.disabled = true;
+  }
   const play1 = document.getElementById('btnRdPlay1');
   if(play1) play1.textContent = (RS.playing && RS.stage === 1) ? '⏳ 흘려듣는 중…' : '▶ 흘려듣기 시작';
   const play2 = document.getElementById('btnRdPlay2');
   if(play2) play2.textContent = (RS.playing && RS.stage === 2) ? '⏳ 따라 읽는 중…' : '▶ 따라 읽기 시작';
   const play3 = document.getElementById('btnRdPlay3');
   if(play3) play3.textContent = (RS.playing && RS.stage === 3) ? '⏳ 섀도잉 중…' : '▶ 섀도잉 시작';
+  rdPaintWord();
 }
 
 /* ---- 1단계 · 흘려듣기 ---- */
@@ -3184,12 +3497,13 @@ function rdFinishListen(){
   if(isNew){ SFX.correct(); celebrate(1); }
 }
 
-/* ---- 2단계 · 따라 읽기 (듣고 → 3초 카운트다운 → 다음 문장) ---- */
+/* ---- 2단계 · 따라 읽기 (듣고 → 마이크로 따라 읽기 체크 → 다음 문장) ---- */
 function rdStart2(){
   if(!RS) return;
   if(!readStageState(RS.p, 2).open){ toast('🔒 1단계 흘려듣기를 먼저 끝내면 열려요!'); return; }
-  rdKillTimer(); rdStopSoundOnly();
+  rdKillTimer(); rdStopSoundOnly(); rdMicAbort();
   RS.stage = 2; RS.playing = true; RS.waiting = false; RS.idx = 0; RS.count = 0; RS.reachedEnd = false;
+  RS.mic = null; RS.micDown = false; RS.widx = -1;
   rdPaint();
   rdStep2();
 }
@@ -3197,30 +3511,28 @@ function rdStep2(){
   if(!RS || RS.stage !== 2 || !RS.playing) return;
   const p = RS.p, n = p.sentences.length;
   if(RS.idx >= n){ rdFinishRepeat(); return; }
-  RS.waiting = false; RS.count = 0;
+  RS.waiting = false; RS.count = 0; RS.mic = rdMicNew();
   rdPaint();
   rdSpeak(p.sentences[RS.idx].en, RS.speed1, ()=>{
     if(!RS || RS.stage !== 2 || !RS.playing) return;
-    RS.waiting = true; RS.count = 3;
+    RS.waiting = true;
+    if(RS.micDown || !rdMicSupported()){ RS.mic.state = 'fallback'; RS.mic.fallback = true; RS.mic.attempts = 2; }
+    else { RS.mic.state = 'ready'; }
     rdPaint();
-    RS.timer = setTimeout(rdCountTick, 900);
   });
-}
-function rdCountTick(){
-  if(!RS || RS.stage !== 2 || !RS.playing || !RS.waiting) return;
-  RS.count--;
-  if(RS.count <= 0){
-    RS.waiting = false; RS.idx++;
-    rdPaint();
-    RS.timer = setTimeout(rdStep2, 260);
-    return;
-  }
-  rdPaint();
-  RS.timer = setTimeout(rdCountTick, 900);
 }
 function rdRepeatNext(){
   if(!RS || RS.stage !== 2 || !RS.playing || !RS.waiting) return;
-  rdKillTimer();
+  const m = RS.mic;
+  if(!m || !(m.ok || m.fallback)) return;
+  rdMicAbort(); rdKillTimer();
+  RS.waiting = false; RS.idx++;
+  rdPaint();
+  RS.timer = setTimeout(rdStep2, 200);
+}
+function rdSkipSentence(){
+  if(!RS || RS.stage !== 2 || !RS.playing || !RS.waiting) return;
+  rdMicAbort(); rdKillTimer();
   RS.waiting = false; RS.idx++;
   rdPaint();
   RS.timer = setTimeout(rdStep2, 200);
@@ -3319,7 +3631,7 @@ function renderSettings(){
     <div class="set-card">
       <h3>📖 본문 통읽기 (엄마용)</h3>
       <div class="row-between"><span>본문 단계 전체 열어두기 (엄마용)</span><button class="toggle ${st.readAllOpen?'on':''}" id="tglReadAll"></button></div>
-      <div style="font-size:13px; color:var(--ink-soft); margin-top:6px">기본은 <b>꺼짐</b>이에요. 켜면 1단계 흘려듣기·2단계 따라 읽기·3단계 섀도잉 잠금이 모두 열려요. 아이폰이 무음이거나 지하철처럼 소리가 안 들릴 때, 또는 이미 엄마와 책으로 읽은 본문을 바로 섀도잉할 때만 살짝 켜요.</div>
+      <div style="font-size:13px; color:var(--ink-soft); margin-top:6px">기본은 <b>꺼짐</b>이에요. 켜면 1단계 흘려듣기·2단계 따라 읽기·3단계 섀도잉 잠금이 모두 열려요. 폰이 무음이거나 지하철처럼 소리가 안 들릴 때, 또는 이미 엄마와 책으로 읽은 본문을 바로 섀도잉할 때만 살짝 켜요.</div>
     </div>
     <div class="set-card">
       <h3>💾 백업 / 복원</h3>
