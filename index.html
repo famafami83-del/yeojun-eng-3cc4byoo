@@ -2802,7 +2802,12 @@ function wait(ms){ return new Promise(r=>setTimeout(r, ms)); }
    진도 저장: localStorage eng_read_{passageId} = { listenDone, repeatDone, shadowDone, repeats }
    기본은 1단계만 열려 있고, 앞 단계를 끝내야 다음 단계가 열려요(🔒→🔓).
    ⚙️ 설정의 ‘본문 단계 전체 열어두기 (엄마용)’ 토글로만 전체 잠금을 열 수 있어요(기본 OFF). ---- */
-const READINGS = (DATA && Array.isArray(DATA.readings)) ? DATA.readings : [];
+let _inlineReadings = null;
+if(!(DATA && Array.isArray(DATA.readings))){
+  // 서비스워커 캐시가 섞여 old data.js(읽기 본문 없음)가 먼저 로드된 경우: index.html 인라인 JSON에서 본문을 보충해요
+  try{ const _inl = JSON.parse(document.getElementById('vocab-inline').textContent); if(_inl && Array.isArray(_inl.readings)) _inlineReadings = _inl.readings; }catch(e){}
+}
+const READINGS = (DATA && Array.isArray(DATA.readings)) ? DATA.readings : (_inlineReadings || []);
 const readById = {}; READINGS.forEach(p=>{ readById[p.id] = p; });
 const READ_DEF = { listenDone:false, repeatDone:false, shadowDone:false, repeats:0 };
 function getRead(id){
