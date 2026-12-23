@@ -361,6 +361,14 @@ body.fb-open .wrap{padding-bottom:250px}
 .spell-slot.empty{color:#C9D2E4}
 .spell-slot.hinted{color:#9DB2E8; box-shadow:inset 0 0 0 2px #F0C48E}
 .spell-slot.filled{background:#E3F7EE; box-shadow:inset 0 0 0 3px var(--ok); color:#0E7A54; animation:popIn .28s}
+/* 마지막 글자까지 채워진 순간: 전체 완성 하이라이트 + 살짝 pop (하단 바가 뜨기 전 0.35초 동안 단어를 똑똑히 보여 줘요) */
+.spell-slots.spell-complete{animation:spellGlow .45s ease-out}
+.spell-slots.spell-complete .spell-slot.filled{background:#D6F5E6; box-shadow:inset 0 0 0 3px var(--ok); animation:popIn .32s ease-out}
+.answer-line.spell-complete{animation:spellGlow .45s ease-out}
+.answer-line.spell-complete b{color:#0E7A54}
+@keyframes spellGlow{0%{transform:scale(.96)} 55%{transform:scale(1.05)} 100%{transform:scale(1)}}
+/* 하단 완료 바가 스펠링 칸을 가리지 않도록 카드 아래 여백을 넉넉히 */
+body.fb-open .spell-panel{padding-bottom:34px}
 .block.shake{animation:shake .3s}
 
 /* ---- 🏆 상원중 수행평가 카드 (홈) ---- */
@@ -412,11 +420,53 @@ body.fb-open .wrap{padding-bottom:250px}
 .perf-stamp{font-size:52px; line-height:1.1}
 .perf-stamp .stars{display:block; font-size:40px; letter-spacing:2px}
 
+/* ============================================================
+   홈 초단순화(오늘 할 것만!) + 🗺️ 전체 노선도 화면 (2026-12-23)
+   ============================================================ */
+.home-status{display:flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; background:#fff; border-radius:999px; padding:9px 10px; font-size:14.5px; font-weight:700; color:var(--navy); box-shadow:var(--shadow); white-space:nowrap}
+.home-status b{font-weight:800}
+.home-status .sep{color:#C9D2E4}
+
+.today-card{margin-top:16px; background:var(--card); border-radius:26px; box-shadow:var(--shadow); padding:18px 18px 16px; border:2px solid #EAF0FD}
+.today-card.review-card{border-color:#E1F3EA}
+.today-card.done{border-color:#BFE8D4; background:linear-gradient(180deg,#FFFFFF,#F4FBF7)}
+.today-head{display:flex; align-items:center; gap:12px}
+.today-ico{font-size:38px; width:50px; text-align:center; line-height:1; flex:none}
+.today-txt{min-width:0}
+.today-title{font-size:23px; font-weight:800; letter-spacing:-.01em; line-height:1.25}
+.today-count{font-size:17px; font-weight:700; color:var(--ink-soft)}
+.today-sub{font-size:14.5px; color:var(--ink-soft); font-weight:600; margin-top:3px}
+.today-go{width:100%; margin-top:14px; border:none; border-radius:20px; min-height:66px; font-size:23px; font-weight:800; color:#fff; background:linear-gradient(135deg,#3D6FE0,#2E58BC); box-shadow:0 6px 0 #24479B; transition:transform .12s}
+.today-go.review{background:linear-gradient(135deg,#19A974,#0E7A54); box-shadow:0 6px 0 #0A5E40}
+.today-go.done{background:#fff; color:#0E7A54; box-shadow:inset 0 0 0 3px var(--ok); font-size:20px}
+.today-go:active{transform:translateY(3px); box-shadow:none}
+
+.home-menu{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px}
+.menu-pill{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:none; background:#fff; border-radius:20px; padding:14px 4px 12px; min-height:104px; box-shadow:var(--shadow); color:var(--navy)}
+.menu-pill .mp-ico{font-size:26px; line-height:1}
+.menu-pill b{font-size:14px; font-weight:800; white-space:nowrap; letter-spacing:-.02em}
+.menu-pill .mp-sub{font-size:11.5px; font-weight:700; color:var(--ink-soft); background:#F3F6FF; border-radius:999px; padding:2px 7px; white-space:nowrap}
+.menu-pill:active{transform:scale(.97); background:#F3F6FF}
+
+/* ---- 🗺️ 전체 노선도 화면 ---- */
+.map-top{display:flex; align-items:center; gap:10px; margin:6px 0 10px}
+.map-back{flex:none; border:none; background:#fff; border-radius:14px; padding:10px 12px; min-height:44px; font-size:15px; font-weight:800; color:var(--navy); box-shadow:var(--shadow)}
+.map-back:active{background:#EEF3FF}
+.map-title{font-size:19px; font-weight:800}
+.map-summary{margin:2px 0 10px; background:#fff; border-radius:16px; box-shadow:var(--shadow); padding:10px 12px; font-size:14px; font-weight:700; color:var(--navy); text-align:center; line-height:1.45}
+.map-card{background:#fff; border-radius:24px; box-shadow:var(--shadow); padding:8px 6px 10px; border:2px solid #EAF0FD}
+.map-svg{display:block; width:100%; height:auto; max-width:520px; margin:0 auto}
+.map-svg text{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+.map-legend{display:flex; justify-content:center; align-items:center; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--ink-soft); font-weight:600; margin:4px 0 2px}
+.map-legend i{display:inline-block; width:16px; height:0; border-top:4px solid #3D6FE0; border-radius:2px; vertical-align:middle; margin-right:4px}
+.map-legend i.future{border-top:4px dashed #C6CFE0}
+.map-tip{font-size:12.5px; color:var(--ink-soft); text-align:center; margin:8px 2px 0; line-height:1.5}
+
 /* ---- iOS Safari 방어: 입력창 자동 확대 방지(16px 이상) · 버튼 더블탭 확대 방지 ---- */
 input, textarea, select{font-size:16px; touch-action:manipulation}
 .field input{font-size:20px}
 .keypad button, .block, .block-choice, .build-blk, .build-ans, .choice, .match-btn, .ox-btn, .trans-choice,
-.icon-btn, .mission-btn, .sound-btn, .btn, .btn-go, .fb-go, .fb-replay, .p-say-btn, .chip, .toggle{
+.icon-btn, .mission-btn, .today-go, .menu-pill, .map-back, .sound-btn, .btn, .btn-go, .fb-go, .fb-replay, .p-say-btn, .chip, .toggle{
   touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent}
 </style>
 </head>
@@ -452,61 +502,65 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
         <button class="icon-btn" id="btnSettings">⚙️</button>
       </div>
     </div>
-    <div class="hero-stats">
-      <div class="stat"><div class="num" id="stStreak">0</div><div class="lbl">🔥 연속 학습일</div></div>
-      <div class="stat"><div class="num" id="stXp">0</div><div class="lbl">⭐ XP</div></div>
-      <div class="stat"><div class="num" id="stDone">0</div><div class="lbl">🚉 마친 역</div></div>
+    <div class="home-status" id="homeStatus" aria-label="오늘의 상태">
+      <span>🔥 연속 <b id="stStreak">0</b>일</span>
+      <span class="sep">·</span>
+      <span>⭐ <b id="stXp">0</b> XP</span>
+      <span class="sep">·</span>
+      <span>오늘 <b id="stDone">0/2</b> 완료</span>
     </div>
   </header>
 
-  <!-- ---------- 홈 ---------- -->
+  <!-- ---------- 홈 (하루에 해야 할 분량만!) ---------- -->
   <main id="viewHome">
     <div id="stampBox" class="stamp hidden">
       <span class="big">🛂</span>
-      <div><b>오늘 운행 완료!</b><span>오늘 미션 2개를 다 끝냈어요. 최고! 🌟</span></div>
+      <div><b>오늘 운행 완료!</b><span id="stampText">오늘 미션 2개를 다 끝냈어요. 최고! 🌟</span></div>
     </div>
 
-    <div class="mission-card">
-      <div class="mission-title">오늘의 미션 <span style="color:var(--warm)">(딱 2개만 하면 끝!)</span></div>
-      <div class="mission-sub">짧게 5~10분! 다 하면 ‘오늘 운행 완료’ 도장이 찍혀요.</div>
-      <button class="mission-btn review" id="btnReview">
-        <span class="ico">🔁</span>
-        <span>미션 1 · 오늘의 복습<span class="sub" id="reviewSub">—</span></span>
-        <span class="go">▶</span>
+    <section class="today-card new-card" id="newCard">
+      <div class="today-head">
+        <span class="today-ico">🎧</span>
+        <div class="today-txt">
+          <div class="today-title">오늘의 새 단어 <span class="today-count">(5개)</span></div>
+          <div class="today-sub" id="newSub">—</div>
+        </div>
+      </div>
+      <button class="today-go" id="btnNew">출발! ▶</button>
+    </section>
+
+    <section class="today-card review-card" id="reviewCard">
+      <div class="today-head">
+        <span class="today-ico">🔁</span>
+        <div class="today-txt">
+          <div class="today-title">오늘의 복습</div>
+          <div class="today-sub" id="reviewSub">—</div>
+        </div>
+      </div>
+      <button class="today-go review" id="btnReview">복습 출발! ▶</button>
+    </section>
+
+    <nav class="home-menu" aria-label="조용한 메뉴">
+      <button class="menu-pill" id="btnMap">
+        <span class="mp-ico">🗺️</span>
+        <b>전체 노선도</b>
+        <span class="mp-sub" id="mapSub">전체 진행 0%</span>
       </button>
-      <button class="mission-btn new" id="btnNew">
-        <span class="ico">🎧</span>
-        <span>미션 2 · 새 단어 5개 예습<span class="sub" id="newSub">—</span></span>
-        <span class="go">▶</span>
+      <button class="menu-pill" id="btnPerf">
+        <span class="mp-ico">🏆</span>
+        <b>수행평가</b>
+        <span class="mp-sub" id="perfSub">0/5 완료</span>
       </button>
-    </div>
-
-    <div class="perf-card" id="perfCard">
-      <div class="mission-title">🏆 상원중 수행평가 <span class="weight-pill">1학기 영어 = 수행평가 100%</span></div>
-      <div class="mission-sub">정기시험 0% · 수행평가 100%! 상원중이 공시한 5개 평가(3월 말하기 · 4월 쓰기 · 5월 말하기 · 6월 쓰기 · 7월 읽기)를 교과서 실제 문장으로 하나씩 연습해요.</div>
-      <button class="mission-btn perf" id="btnPerf">
-        <span class="ico">🏆</span>
-        <span>상원중 수행평가 5개 미션<span class="sub" id="perfSub">—</span></span>
-        <span class="go">▶</span>
+      <button class="menu-pill" id="btnRadioHome">
+        <span class="mp-ico">🎧</span>
+        <b>반복 듣기</b>
+        <span class="mp-sub">라디오</span>
       </button>
-    </div>
-
-    <div class="section-h">
-      <h2>🚉 오늘의 노선</h2>
-      <span class="hint">누르면 다시 타요</span>
-    </div>
-    <div class="line" id="stationLine"></div>
-
-    <div class="section-h"><h2>🎧 반복 듣기</h2></div>
-    <button class="btn big ghost" id="btnRadioHome">🎧 노선 골라서 반복 듣기 (라디오처럼 자동 재생)</button>
-
-    <div class="home-guide">
-      🧭 <b>여준이의 1년 계획</b><br>
-      <b>1단계 · 겨울방학(1~2월)</b> 하루 5~10분, 귀·눈으로 1학기 단어 한 바퀴 예습(완벽 암기 X, “어, 들어 본 단어!”면 OK!). 2월 상하이 여행 기간엔 쉬어도 돼요 — 스트릭은 편하게!<br>
-      <b>2단계 · 학기 중(3월~)</b> 학교 진도보다 반 걸음~다음 과만 미리 듣고, 배운 단원은 자동 복습(1·3·7·14일)으로 가볍게 유지!
-    </div>
-    <div class="foot-note">지금 저장된 곳: 이 아이폰/아이패드의 브라우저 저장소 (설정에서 백업해 둘 수 있어요)</div>
+    </nav>
   </main>
+
+  <!-- ---------- 🗺️ 전체 노선도 ---------- -->
+  <main id="viewMap" class="hidden"></main>
 
   <!-- ---------- 세션 ---------- -->
   <main id="viewSession" class="hidden"></main>
@@ -533,8 +587,8 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
       <li><b>문장 속 맥락 청킹 + 해석</b> — 단어만 외우지 않고 교과서 실제 문장 속에서 그 단어를 노란색으로 강조해 보여 주고, 예문 전체 듣기와 <b>예문 해석 게임</b>(듣고 해석 고르기 · 뜻 보고 문장 조립하기)으로 언어이해 강점을 살려요.</li>
       <li><b>작업기억·시공간·불안 보호 + 놓치면 못 넘어감</b> — 한 화면에 한 가지, 타이머 없음, 빨간 X·부저음 없음. 틀리면 “괜찮아요, 다시 들어 볼까요?” + 바로 소리 다시 듣기. 새 단어 맛보기는 <b>🔊 듣기를 한 번 눌러야 출발 버튼이 열리고</b>, 어떤 문제도 고르지 않으면 다음으로 넘어가지 않아요.</li>
       <li><b>듀오링고식 게임 리듬</b> — 새 단어 1개 맛보기(소리 필수) → 바로 그 단어가 나오는 미니게임 1~2판 → 다음 단어! 미니게임 6종(🎧 소리 듣고 뜻 고르기 · ⚡ O/X 스피드 퀴즈 · 🧩 예문 빈칸 블록 끼우기 · 🧠 3쌍 짝 맞추기 · 🎧 예문 듣고 해석 고르기 · 🧱 뜻 보고 문장 조립하기)이 섞여 나와요. 맞히면 위쪽 기차가 한 칸씩 달리고, 연속 정답은 <b>콤보</b>(2연속 좋아! · 3연속 3콤보! 🔥 · 5연속 퍼펙트! 🚀)로 칭찬해요. 틀린 문제는 줄 맨 뒤로 돌아가서 <b>모두 맞혀야 역에 도착</b>해요. 효과음은 ⚙️ 설정에서 끌 수 있어요.</li>
-      <li><b>간격 반복 + 하루 작은 미션 2개</b> — 홈 맨 위 “오늘의 미션(오늘의 복습 + 새 단어 5개 예습)”. 맞힌 단어는 1일 → 3일 → 7일 → 14일 → 마스터로 다시 만나요. 스펠링 블록은 <b>교과서 실제 표기 그대로 소문자</b>로, 5단어 미션 끝에 가볍게 1~2문제 + 도착 화면의 <b>보너스 도전</b>이 있어요(타이핑 없음 · 💡 첫 글자 힌트 / 👀 정답 보기 · 틀리면 그 자리에서 다시).</li>
-      <li><b>철도·버스 노선 테마</b> — 여준이 이름 黃輿儁의 ‘輿(수레)’처럼 1~4과가 1호선의 4개 역이에요. 스트릭·XP·별 도장으로 칭찬해요.</li>
+      <li><b>간격 반복 + 하루 작은 미션 2개</b> — 홈에는 오늘 할 일만 딱 2개가 큼직하게 보여요 — “오늘의 새 단어(5개)”와 “오늘의 복습”. 맞힌 단어는 1일 → 3일 → 7일 → 14일 → 마스터로 다시 만나요. 스펠링 블록은 <b>교과서 실제 표기 그대로 소문자</b>로, 5단어 미션 끝에 가볍게 1~2문제 + 도착 화면의 <b>보너스 도전</b>이 있어요(타이핑 없음 · 💡 첫 글자 힌트 / 👀 정답 보기 · 틀리면 그 자리에서 다시 · 마지막 글자까지 채우면 완성된 단어를 먼저 똑똑히 보여 주고 0.35초 뒤에 완료 바가 올라와요).</li>
+      <li><b>철도·버스 노선 테마</b> — 여준이 이름 黃輿儁의 ‘輿(수레)’처럼 1~4과가 1호선의 4개 역이에요. 홈 아래 <b>🗺️ 전체 노선도</b>를 누르면 지하철 노선도 그림으로 전체 진도(지나온 길·기차 위치·역별 도장)를 한눈에 볼 수 있고, 역별 카드에서 이어 타기·다시 타기를 골라요. 스트릭·XP·별 도장으로 칭찬해요.</li>
     </ol>
     <h3>학습 운영 리듬 (2단계)</h3>
     <ul>
@@ -542,7 +596,7 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
       <li><b>2단계 · 학기 중(3월~)</b>: 학교 진도보다 아주 살짝(반 걸음~다음 과) 미리 들어 두고, 배운 단원은 앱의 자동 복습(1·3·7·14일)으로 가볍게 유지해요.</li>
     </ul>
     <h3>🏆 상원중 수행평가 대비 (2026학년도 1학기 공시 기준)</h3>
-    <p>상원중 2026학년도 1학기 영어과 교수·학습 및 평가 운영계획(p.6)에 따르면 1학년은 <b>정기시험 0% · 수행평가 100%</b>이고, 영역별 배점은 듣기 20 · 쓰기 40 · 말하기 20 · 읽기 20이에요. 공시된 5개 평가를 교과서 Lesson 1~4 실제 문장으로 연습하는 미션이 홈의 🏆 카드에 있어요: 3월 말하기(자신에게 가장 소중한 대상 소개, L1) · 4월 쓰기(Be동사·일반동사, L1) · 5월 말하기(지난 주말에 했었던 일, L3) · 6월 쓰기(동명사 ~ing 포함, L4) · 7월 읽기(친숙한 주제 글 읽고 내용 이해, L1~4). <b>2027학년도 세부 주제는 조금 달라질 수 있어요.</b> 미션을 끝내면 별 도장(⭐)과 점수가 이 기기에 저장돼요.</p>
+    <p>상원중 2026학년도 1학기 영어과 교수·학습 및 평가 운영계획(p.6)에 따르면 1학년은 <b>정기시험 0% · 수행평가 100%</b>이고, 영역별 배점은 듣기 20 · 쓰기 40 · 말하기 20 · 읽기 20이에요. 공시된 5개 평가를 교과서 Lesson 1~4 실제 문장으로 연습하는 미션은 홈 아래 <b>🏆 수행평가</b> 메뉴(완료 배지 N/5)에 있어요: 3월 말하기(자신에게 가장 소중한 대상 소개, L1) · 4월 쓰기(Be동사·일반동사, L1) · 5월 말하기(지난 주말에 했었던 일, L3) · 6월 쓰기(동명사 ~ing 포함, L4) · 7월 읽기(친숙한 주제 글 읽고 내용 이해, L1~4). <b>2027학년도 세부 주제는 조금 달라질 수 있어요.</b> 미션을 끝내면 별 도장(⭐)과 점수가 이 기기에 저장돼요.</p>
     <h3>단어 데이터</h3>
     <p>0단계(초등 기초 필수, 부록에 없는 기초 단어)와 1단계(교과서 부록 New Words)로 나뉘어 있고, 예문은 모두 교과서 본문·대화문에 실제로 인쇄된 문장이에요.</p>
     <button class="btn primary big close" id="guideClose">닫기</button>
@@ -687,38 +741,123 @@ function todayDone(){ const s=getSettings(); return (s.done && s.done[todayStr()
 
 function refreshHome(){
   settings = getSettings();
-  const t = todayStr();
   const done = todayDone();
-  document.getElementById('stStreak').textContent = settings.streak || 0;
-  document.getElementById('stXp').textContent = settings.xp || 0;
-  document.getElementById('stDone').textContent = LESSONS.filter(l=> masteredCount(l.lesson)===lessonTotal(l.lesson)).length;
-
-  document.getElementById('stampBox').classList.toggle('hidden', !(done.review && done.new));
-
   const due = dueWords();
   const unseen = unseenWords();
-  const reviewBtn = document.getElementById('btnReview'), newBtn = document.getElementById('btnNew');
-  document.getElementById('reviewSub').textContent = due.length ? (due.length + '개 단어가 기다리고 있어요!') : (done.review ? '오늘 복습 완료! ✅' : '오늘 복습할 단어가 없어요. 복습 완료!');
-  document.getElementById('newSub').textContent = unseen.length ? ('다음 새 단어 5개 · 아직 안 본 단어 ' + unseen.length + '개') : '모든 단어를 한 바퀴 다 탔어요! 🎉';
-  reviewBtn.classList.toggle('done', !!done.review);
-  newBtn.classList.toggle('done', !!done.new);
+  const totalWords = WORDS.length;
+  const seenAll = WORDS.filter(w=> getSrs(w.id).seen).length;
+  const pct = Math.round(seenAll / Math.max(1, totalWords) * 100);
 
-  // 🏆 상원중 수행평가 카드 상태
+  // 오늘 복습할 단어가 없으면 복습은 저절로 끝난 걸로 쳐요 (새 단어 미션을 끝내면 오늘 운행 완료!)
+  const newDone = !!done.new;
+  const reviewFree = due.length === 0;
+  const reviewDone = !!done.review || (reviewFree && newDone);
+  const doneCount = (newDone ? 1 : 0) + (reviewDone ? 1 : 0);
+
+  // 1) 상단 한 줄 상태
+  document.getElementById('stStreak').textContent = settings.streak || 0;
+  document.getElementById('stXp').textContent = settings.xp || 0;
+  document.getElementById('stDone').textContent = doneCount + '/2';
+
+  const both = newDone && reviewDone;
+  document.getElementById('stampBox').classList.toggle('hidden', !both);
+  const stampText = document.getElementById('stampText');
+  if(stampText) stampText.textContent = done.review
+    ? '오늘 미션 2개를 다 끝냈어요. 최고! 🌟'
+    : '오늘은 복습할 단어가 없어서 새 단어 미션만 끝냈어요. 최고! 🌟';
+
+  // 2) 오늘의 미션 — 딱 2개
+  //   ① 🎧 오늘의 새 단어 (5개)
+  const totalDays = Math.max(1, Math.ceil(totalWords / 5));
+  const dayNo = unseen.length ? Math.min(totalDays, Math.floor(seenAll / 5) + 1) : totalDays;
+  const newSub = document.getElementById('newSub');
+  const newBtn = document.getElementById('btnNew');
+  const newCard = document.getElementById('newCard');
+  if(unseen.length){
+    newSub.textContent = dayNo + '일차 / 전체 약 ' + totalDays + '일 코스';
+    newBtn.textContent = newDone ? '✅ 완료! (한 판 더 하기)' : '출발! ▶';
+  } else {
+    newSub.textContent = '모든 단어를 한 바퀴 다 탔어요! 🎉';
+    newBtn.textContent = newDone ? '✅ 완료! (한 판 더 하기)' : '🎉 한 바퀴 완주!';
+  }
+  newBtn.classList.toggle('done', newDone);
+  newCard.classList.toggle('done', newDone);
+
+  //   ② 🔁 오늘의 복습
+  const reviewSub = document.getElementById('reviewSub');
+  const reviewBtn = document.getElementById('btnReview');
+  const reviewCard = document.getElementById('reviewCard');
+  if(due.length){
+    reviewSub.textContent = '복습할 단어 ' + due.length + '개가 기다리고 있어요';
+    reviewBtn.textContent = done.review ? '✅ 완료! (한 판 더 하기)' : '복습 출발! ▶';
+    reviewBtn.classList.remove('hidden');
+    reviewBtn.classList.toggle('done', !!done.review);
+  } else {
+    reviewSub.textContent = '오늘 복습 없어요 ✨';
+    reviewBtn.classList.add('hidden');
+    reviewBtn.classList.remove('done');
+  }
+  reviewCard.classList.toggle('done', reviewDone);
+
+  // 3) 하단 조용한 메뉴 3개
+  const mapSub = document.getElementById('mapSub');
+  if(mapSub) mapSub.textContent = '전체 진행 ' + pct + '%';
   const perfSub = document.getElementById('perfSub');
   if(perfSub && typeof PERF_MISSIONS !== 'undefined'){
-    const perfList = PERF_MISSIONS.map(m=> getPerf(m.id));
-    const perfDone = perfList.filter(p=> p && p.done).length;
-    const starsSum = perfList.reduce((a, p)=> a + ((p && p.stars) || 0), 0);
-    perfSub.textContent = perfDone
-      ? ('5개 미션 중 ' + perfDone + '개 완료 · ⭐ ' + starsSum + '/15' + (perfDone === PERF_MISSIONS.length ? ' · 모두 끝냈어요! 🎉' : ''))
-      : '5개 미션 · 3월 말하기부터 하나씩 해 봐요!';
+    const perfDone = PERF_MISSIONS.filter(m=>{ const p = getPerf(m.id); return p && p.done; }).length;
+    perfSub.textContent = perfDone + '/' + PERF_MISSIONS.length + ' 완료';
   }
+}
 
-  // station line
-  const line = document.getElementById('stationLine'); line.innerHTML='';
-  LESSONS.forEach((L, idx)=>{
+/* ================= 🗺️ 전체 노선도 (지하철 노선도 SVG + 역별 카드) ================= */
+const MAP_W = 360, MAP_H = 526;
+const MAP_SEGS = [
+  { a:{x:70,  y:98 }, c1:{x:70,  y:156}, c2:{x:290, y:136}, b:{x:290, y:190} },   // 1역 → 2역 (1과 단어를 만나는 구간)
+  { a:{x:290, y:190}, c1:{x:290, y:244}, c2:{x:70,  y:240}, b:{x:70,  y:290} },   // 2역 → 3역 (2과)
+  { a:{x:70,  y:290}, c1:{x:70,  y:348}, c2:{x:290, y:330}, b:{x:290, y:382} },   // 3역 → 4역 (3과)
+  { a:{x:290, y:382}, c1:{x:290, y:430}, c2:{x:222, y:452}, b:{x:180, y:452} }    // 4역 → 종점 (4과)
+];
+const MAP_NODES = [
+  { x:70,  y:98,  side:'right' },
+  { x:290, y:190, side:'left'  },
+  { x:70,  y:290, side:'right' },
+  { x:290, y:382, side:'left'  }
+];
+function mapRound(n){ return Math.round(n * 10) / 10; }
+function bezPoint(seg, t){
+  const u = 1 - t;
+  return {
+    x: mapRound(u*u*u*seg.a.x + 3*u*u*t*seg.c1.x + 3*u*t*t*seg.c2.x + t*t*t*seg.b.x),
+    y: mapRound(u*u*u*seg.a.y + 3*u*u*t*seg.c1.y + 3*u*t*t*seg.c2.y + t*t*t*seg.b.y)
+  };
+}
+function bezSplit(seg, t){
+  const lp = (p, q)=> ({ x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t });
+  const p01 = lp(seg.a, seg.c1), p12 = lp(seg.c1, seg.c2), p23 = lp(seg.c2, seg.b);
+  const p012 = lp(p01, p12), p123 = lp(p12, p23);
+  const mid = lp(p012, p123);
+  return {
+    left:  { a:seg.a, c1:p01,  c2:p012, b:mid },
+    right: { a:mid,   c1:p123, c2:p23,  b:seg.b }
+  };
+}
+function bezD(seg){
+  return 'M ' + mapRound(seg.a.x) + ' ' + mapRound(seg.a.y) +
+         ' C ' + mapRound(seg.c1.x) + ' ' + mapRound(seg.c1.y) + ', ' +
+                 mapRound(seg.c2.x) + ' ' + mapRound(seg.c2.y) + ', ' +
+                 mapRound(seg.b.x) + ' ' + mapRound(seg.b.y);
+}
+function globalProgress(){
+  const total = WORDS.length;
+  const seen = WORDS.filter(w=> getSrs(w.id).seen).length;
+  const mast = WORDS.filter(w=> getSrs(w.id).level >= 5).length;
+  return { total, seen, mast, pct: Math.round(seen / Math.max(1, total) * 100) };
+}
+
+function buildStationCards(container){
+  container.innerHTML = '';
+  LESSONS.forEach((L)=>{
     const total = lessonTotal(L.lesson), seen = seenCount(L.lesson), mast = masteredCount(L.lesson);
-    const visTotal = WORDS.filter(w=> w.lesson===L.lesson).length;
     const st = document.createElement('div'); st.className='station';
     st.innerHTML = `
       <div class="rail"><div class="badge" style="background:${L.color}">${L.lesson}</div><div class="road"></div></div>
@@ -736,9 +875,9 @@ function refreshHome(){
           <button class="btn ghost grow" data-act="radio" data-lesson="${L.lesson}">🎧 반복 듣기</button>
         </div>
       </div>`;
-    line.appendChild(st);
+    container.appendChild(st);
   });
-  line.querySelectorAll('button').forEach(b=>{
+  container.querySelectorAll('button').forEach(b=>{
     b.addEventListener('click', ()=>{
       const lesson = Number(b.dataset.lesson);
       if(b.dataset.act==='ride') startNewBatchForLesson(lesson);
@@ -747,6 +886,121 @@ function refreshHome(){
     });
   });
 }
+
+function renderMap(){
+  settings = getSettings();
+  const g = globalProgress();
+  const total = g.total, seenAll = g.seen, mastAll = g.mast;
+  const remainDays = Math.max(0, Math.ceil((total - seenAll) / 5));
+  const frac = Math.max(0, Math.min(1, seenAll / Math.max(1, total)));
+
+  // 역별 누적 위치: 1과 단어를 다 만나면 2역에 도착하는 방식 (과별 단어 수 비율)
+  const cum = []; let acc = 0;
+  LESSONS.forEach(L=>{ acc += lessonTotal(L.lesson); cum.push(acc / Math.max(1, total)); });
+
+  // 지나온 구간은 진한 파랑→초록 실선, 아직 안 간 구간은 연한 회색 점선
+  const segPaths = [];
+  MAP_SEGS.forEach((seg, i)=>{
+    const start = i === 0 ? 0 : cum[i - 1];
+    const end = cum[i];
+    segPaths.push('<path class="map-path-future" data-seg="' + i + '" d="' + bezD(seg) + '" fill="none" stroke="#CBD4E4" stroke-width="8" stroke-linecap="round" stroke-dasharray="7 11"/>');
+    if(frac >= end - 1e-9){
+      segPaths.push('<path class="map-path-done" data-seg="' + i + '" d="' + bezD(seg) + '" fill="none" stroke="url(#mapDoneGrad)" stroke-width="10" stroke-linecap="round"/>');
+    } else if(frac > start + 1e-9){
+      const t = (frac - start) / (end - start);
+      const sp = bezSplit(seg, t);
+      segPaths.push('<path class="map-path-done" data-seg="' + i + '" d="' + bezD(sp.left) + '" fill="none" stroke="url(#mapDoneGrad)" stroke-width="10" stroke-linecap="round"/>');
+    }
+  });
+
+  // 기차 위치: 전체 진도(%)를 노선 위 위치로
+  let trainPt;
+  if(frac >= 1){
+    trainPt = MAP_SEGS[MAP_SEGS.length - 1].b;
+  } else {
+    let ti = 0, tt = 0;
+    for(let i = 0; i < MAP_SEGS.length; i++){
+      const start = i === 0 ? 0 : cum[i - 1], end = cum[i];
+      if(frac <= end + 1e-9){ ti = i; tt = end > start ? Math.max(0, Math.min(1, (frac - start) / (end - start))) : 1; break; }
+    }
+    trainPt = bezPoint(MAP_SEGS[ti], tt);
+  }
+
+  // 역 노드 (진행 링 · 도장 · 단어 수)
+  const RING_R = 30, RING_C = mapRound(2 * Math.PI * RING_R);
+  let nodesHtml = '';
+  LESSONS.forEach((L, i)=>{
+    const n = MAP_NODES[i];
+    const totalL = lessonTotal(L.lesson), seenL = seenCount(L.lesson);
+    const ratio = totalL ? Math.max(0, Math.min(1, seenL / totalL)) : 0;
+    const off = mapRound(RING_C * (1 - ratio));
+    const doneL = totalL > 0 && seenL >= totalL;
+    const statusKey = doneL ? 'done' : (seenL > 0 ? 'doing' : 'todo');
+    const statusTxt = doneL ? '✅ 완주' : (seenL > 0 ? '진행 중' : '예정');
+    const statusColor = doneL ? '#0E7A54' : (seenL > 0 ? '#B45309' : '#8391AA');
+    const anchor = n.side === 'right' ? 'start' : 'end';
+    const lx = n.side === 'right' ? n.x + 42 : n.x - 42;
+    const badge = doneL
+      ? `<circle cx="${n.x + 21}" cy="${n.y - 21}" r="11" fill="#E3F7EE" stroke="#19A974" stroke-width="2"/><text x="${n.x + 21}" y="${n.y - 20}" text-anchor="middle" dominant-baseline="central" font-size="12">✅</text>`
+      : '';
+    nodesHtml += `<g class="map-station" data-lesson="${L.lesson}" data-status="${statusKey}">
+      <circle cx="${n.x}" cy="${n.y}" r="${RING_R}" fill="#FFFFFF" stroke="#E7EDF7" stroke-width="6"/>
+      <circle class="map-ring" cx="${n.x}" cy="${n.y}" r="${RING_R}" fill="none" stroke="${L.color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${RING_C}" stroke-dashoffset="${off}" transform="rotate(-90 ${n.x} ${n.y})"/>
+      <circle cx="${n.x}" cy="${n.y}" r="22" fill="#FFFFFF" stroke="${L.color}" stroke-width="3"/>
+      <text x="${n.x}" y="${n.y + 1}" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="800" fill="#1F3A68">${L.lesson}</text>
+      ${badge}
+      <text x="${lx}" y="${n.y - 5}" text-anchor="${anchor}" font-size="13.5" font-weight="800" fill="${L.color}">${esc(L.station + ' ' + L.title)}</text>
+      <text x="${lx}" y="${n.y + 14}" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="${statusColor}">${statusTxt} · ${seenL}/${totalL}개</text>
+    </g>`;
+  });
+
+  const finish = `<g class="map-finish" data-status="${frac >= 1 ? 'done' : 'todo'}">
+      <circle cx="180" cy="452" r="24" fill="#FFF6E4" stroke="#F2D48A" stroke-width="3"/>
+      <text x="180" y="453" text-anchor="middle" dominant-baseline="central" font-size="22">🏁</text>
+      <text x="180" y="496" text-anchor="middle" font-size="13" font-weight="800" fill="#1F3A68">1학기 종점</text>
+      <text x="180" y="514" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5B6B86">${total}개 단어 · Lesson 1~4</text>
+    </g>`;
+
+  const svg = `<svg id="mapSvg" class="map-svg" viewBox="0 0 ${MAP_W} ${MAP_H}" role="img" aria-label="여준이 영어 1호선 지하철 노선도">
+    <defs>
+      <linearGradient id="mapDoneGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#3D6FE0"/>
+        <stop offset="100%" stop-color="#19A974"/>
+      </linearGradient>
+    </defs>
+    <circle cx="30" cy="28" r="14" fill="#3D6FE0"/>
+    <text x="30" y="29" text-anchor="middle" dominant-baseline="central" font-size="16" font-weight="800" fill="#FFFFFF">1</text>
+    <text x="52" y="26" font-size="16" font-weight="800" fill="#1F3A68">여준이 영어 1호선</text>
+    <text x="52" y="44" font-size="11.5" fill="#5B6B86">동아 윤정미 중1 · Lesson 1~4</text>
+    ${segPaths.join('')}
+    ${nodesHtml}
+    ${finish}
+    <circle cx="${trainPt.x}" cy="${trainPt.y}" r="15" fill="#FFFFFF" opacity="0.92"/>
+    <text id="mapTrain" class="map-train" data-x="${trainPt.x}" data-y="${trainPt.y}" x="${trainPt.x}" y="${trainPt.y}" text-anchor="middle" dominant-baseline="central" font-size="24">🚆</text>
+  </svg>`;
+
+  viewMap.innerHTML = `
+    <div class="map-top">
+      <button class="map-back" id="mapBack">← 오늘 화면</button>
+      <div class="map-title">🗺️ 전체 노선도</div>
+    </div>
+    <div class="map-summary" id="mapSummary">전체 ${total}단어 중 ${seenAll}개 만났어요 · ${mastAll}개 마스터 (${g.pct}%) · 예상 남은 날 약 ${remainDays}일</div>
+    <div class="map-card">
+      ${svg}
+      <div class="map-legend"><span><i></i>지나온 길</span><span><i class="future"></i>아직 안 간 길</span></div>
+    </div>
+    <div class="map-tip">기차는 만나 본 단어 수만큼 노선 위를 달려요. 아래 역 카드에서 그 역의 단어를 다시 탈 수 있어요!</div>
+    <div class="section-h">
+      <h2>🚉 역별 자세히 보기</h2>
+      <span class="hint">누르면 다시 타요</span>
+    </div>
+    <div class="line" id="stationLine"></div>
+    <div class="foot-note">전체 진행률은 ‘만나 본 단어’ 기준이에요 · 지금 저장된 곳: 이 아이폰/아이패드의 브라우저 저장소</div>`;
+  buildStationCards(document.getElementById('stationLine'));
+  const mb = document.getElementById('mapBack');
+  if(mb) mb.addEventListener('click', backHome);
+}
+function openMap(){ S = null; stopSpeak(); hideFeedback(); renderMap(); showOnly(viewMap); }
 
 function lessonWords(lesson){ return WORDS.filter(w=> w.lesson===lesson); }
 
@@ -791,9 +1045,10 @@ const viewSession = document.getElementById('viewSession');
 const viewListen = document.getElementById('viewListen');
 const viewSettings = document.getElementById('viewSettings');
 const viewPerf = document.getElementById('viewPerf');
+const viewMap = document.getElementById('viewMap');
 
 function showOnly(view){
-  [viewHome, viewSession, viewListen, viewSettings, viewPerf].forEach(v=> v.classList.toggle('hidden', v!==view));
+  [viewHome, viewSession, viewListen, viewSettings, viewPerf, viewMap].forEach(v=> v.classList.toggle('hidden', v!==view));
   try{ window.scrollTo(0,0); }catch(e){}
 }
 function backHome(){ S=null; stopSpeak(); hideFeedback(); showOnly(viewHome); refreshHome(); }
@@ -1643,14 +1898,16 @@ function finishSession(){
   if(S.type === 'review') d.review = true;
   st.done[t] = d;
   saveSettings(st); settings = st; S.xpGain = gained;
-  const both = d.review && d.new;
+  const reviewFree = dueWords().length === 0;            // 오늘 복습할 단어가 없으면 복습은 저절로 끝!
+  const both = d.new && (d.review || reviewFree);
+  const onlyNew = both && !d.review;
   SFX.fanfare();
   celebrate(3);
   viewSession.innerHTML = sessionTop('도착!') + `
     <div class="panel finish-card">
       <div class="stamp-big" id="finishStamp">${both ? '🛂' : '🚉'}</div>
       <h2>${both ? '오늘 운행 완료!' : '역에 도착했어요!'}</h2>
-      <p>${both ? '오늘 미션 2개를 모두 끝냈어요. 도장 쾅! 🌟' : '오늘 할 일을 하나 끝냈어요. 수고했어요!'}</p>
+      <p>${both ? (onlyNew ? '오늘은 복습할 단어가 없어서 새 단어 미션만으로 오늘 운행 완료! 도장 쾅! 🌟' : '오늘 미션 2개를 모두 끝냈어요. 도장 쾅! 🌟') : '오늘 할 일을 하나 끝냈어요. 수고했어요!'}</p>
       <div class="finish-stats">
         <div><b>+${gained} XP</b></div>
         <div>🔥 연속 ${st.streak}일</div>
@@ -1680,6 +1937,7 @@ function renderBonus(){
   S.bonusHint = '';
   S.bonusTiles = null;
   S.bonusUsedTiles = [];
+  if(S._bonusDoneTimer){ clearTimeout(S._bonusDoneTimer); S._bonusDoneTimer = null; }
   drawBonus();
 }
 function drawBonus(keepTiles){
@@ -1688,19 +1946,20 @@ function drawBonus(keepTiles){
   const letters = spellLetters(w.word);
   if(!S.bonusTiles || !keepTiles){ S.bonusTiles = shuffle(letters.map((ch,i)=>({ch, i}))); S.bonusUsedTiles = []; }
   const tiles = S.bonusTiles;
-    viewSession.innerHTML = sessionTop('보너스 도전 🧩') + `
-      <div class="panel center">
+  const complete = (S.bonusTyped || '').length >= letters.length;   // 마지막 글자까지 다 놓은 순간
+  viewSession.innerHTML = sessionTop('보너스 도전 🧩') + `
+      <div class="panel center spell-panel ${complete ? 'complete' : ''}">
         <div class="q-label">🧩 보너스 도전! 소문자 스펠링 블록 (${(S.bonusIdx % S.words.length)+1}/${S.words.length})</div>
         <div style="font-size:15px; color:var(--ink-soft)">글자 블록을 왼쪽부터 순서대로 눌러 교과서 표기 그대로 소문자로 완성해 봐! (필수 아니야 😊)</div>
         <div class="emoji-big" style="margin-top:8px">${w.emoji||'🔤'}</div>
         <div class="pron">🗣️ ${w.pronKo} · ${esc(w.meaning)}</div>
-        <div class="answer-line" id="ansLine">${letters.map((ch,i)=>{
+        <div class="answer-line ${complete ? 'spell-complete' : ''}" id="ansLine">${letters.map((ch,i)=>{
           const typed = S.bonusTyped[i];
           let show = typed ? '<b>'+esc(typed)+'</b>' : '<i>'+(S.bonusHint==='all' ? esc(ch) : (S.bonusHint==='first' && i===0 ? esc(ch) : '_'))+'</i>';
           return show;
         }).join(' ')}</div>
         <div class="blocks spell-blocks" id="blockBox">
-          ${tiles.map((t,ti)=>`<button class="block spell-block ${S.bonusUsedTiles.includes(ti)?'used':''}" data-ti="${ti}" data-ch="${esc(t.ch)}">${esc(t.ch)}</button>`).join('')}
+          ${tiles.map((t,ti)=>`<button class="block spell-block ${(S.bonusUsedTiles.includes(ti)||complete)?'used':''}" data-ti="${ti}" data-ch="${esc(t.ch)}" ${complete ? 'disabled' : ''}>${esc(t.ch)}</button>`).join('')}
         </div>
         <div class="sound-row" style="margin-top:14px">
           <button class="sound-btn small" id="btnBonusSay">🔊 듣기</button>
@@ -1719,6 +1978,7 @@ function drawBonus(keepTiles){
     });
     document.querySelectorAll('#blockBox .block').forEach(b=>{
       b.addEventListener('click', ()=>{
+        if((S.bonusTyped || '').length >= letters.length) return;   // 완성된 단어는 그대로 보여 줘요
         const ti = Number(b.dataset.ti);
         if(S.bonusUsedTiles.includes(ti)) return;
         const need = letters[S.bonusTyped.length];
@@ -1727,10 +1987,13 @@ function drawBonus(keepTiles){
           S.bonusTyped += b.dataset.ch; S.bonusUsedTiles.push(ti);
           if(S.bonusTyped.length === letters.length){
             S.bonusHint = 'all';
-            drawBonus(true);
-            const fb = document.getElementById('fbBox');
-            if(fb) fb.innerHTML = '<div class="feedback ok">짝짝짝! 완성했어요 👏 ' + esc(w.word) + '</div>';
-            speakWord(w.word, false);
+            drawBonus(true);                       // ① 마지막 글자까지 즉시 채워 다시 그리고, 블록은 완료·비활성 표시
+            speakWord(w.word, false);              // ② 짧은 발음
+            clearTimeout(S._bonusDoneTimer);
+            S._bonusDoneTimer = setTimeout(()=>{   // ③ 완성된 단어를 0.3초 확실히 본 뒤 완성 메시지
+              const fb = document.getElementById('fbBox');
+              if(fb) fb.innerHTML = '<div class="feedback ok">짝짝짝! 완성했어요 👏 ' + esc(w.word) + '</div>';
+            }, 300);
             return;
           }
           drawBonus(true);
@@ -1745,6 +2008,8 @@ function drawBonus(keepTiles){
 
 /* ---- 미션 안 소문자 스펠링 블록 (5단어 미션 마지막 1~2문제 · 가벼운 도전) ----
    타이핑 0% · 빨간 X 없음 · 틀리면 그 자리에서 블록 빼고 다시 고르기 · 💡 첫 글자 힌트 / 👀 정답 보기 ---- */
+/* ---- 미션 안 소문자 스펠링 블록 (5단어 미션 마지막 1~2문제 · 가벼운 도전) ----
+   타이핑 0% · 빨간 X 없음 · 틀리면 그 자리에서 블록 빼고 다시 고르기 · 💡 첫 글자 힌트 / 👀 정답 보기 ---- */
 function renderSpell(node){
   const w = byId[node.id];
   const letters = spellLetters(w.word);
@@ -1754,14 +2019,15 @@ function renderSpell(node){
 function drawSpell(node, w, letters){
   const typed = node.typed || '';
   const hint = node.hint || '';
+  const complete = typed.length >= letters.length;
   const slots = letters.map((ch, i)=>{
     if(i < typed.length) return `<span class="spell-slot filled">${esc(typed[i])}</span>`;
     if(hint === 'all' || (hint === 'first' && i === 0)) return `<span class="spell-slot hinted">${esc(ch)}</span>`;
     return '<span class="spell-slot empty">·</span>';
   }).join('');
-  const tiles = node.tiles.map((t, ti)=>`<button class="block spell-block ${node.usedTiles.includes(ti) ? 'used' : ''}" data-ti="${ti}" data-ch="${esc(t.ch)}">${esc(t.ch)}</button>`).join('');
+  const tiles = node.tiles.map((t, ti)=>`<button class="block spell-block ${node.usedTiles.includes(ti) ? 'used' : ''}" data-ti="${ti}" data-ch="${esc(t.ch)}" ${(node.locked || complete) ? 'disabled' : ''}>${esc(t.ch)}</button>`).join('');
   viewSession.innerHTML = sessionTop(node.retry ? '다시 만난 소문자 스펠링' : '소문자 스펠링') + `
-    <div class="panel center q-panel spell-panel">
+    <div class="panel center q-panel spell-panel ${complete ? 'complete' : ''}">
       <div class="q-label">🔤 소문자 스펠링 블록</div>
       <div class="q-hint">글자 블록을 왼쪽부터 순서대로 눌러 단어를 완성해 봐! (교과서에 인쇄된 그대로 소문자 · 타이핑 없음)</div>
       <div class="emoji-big" style="margin-top:8px">${w.emoji || '🔤'}</div>
@@ -1770,7 +2036,7 @@ function drawSpell(node, w, letters){
         <button class="sound-btn small" id="btnSpellSay">🔊 듣기</button>
         <button class="sound-btn small slow" id="btnSpellSaySlow">🐢 천천히</button>
       </div>
-      <div class="spell-slots" id="spellSlots">${slots}</div>
+      <div class="spell-slots ${complete ? 'spell-complete' : ''}" id="spellSlots">${slots}</div>
       <div class="blocks spell-blocks" id="spellBlockBox">${tiles}</div>
       <div class="sound-row" style="margin-top:14px">
         <button class="sound-btn small slow" id="btnSpellHintFirst">💡 첫 글자 힌트</button>
@@ -1782,8 +2048,8 @@ function drawSpell(node, w, letters){
   bindSessBack(); bindFeedbackBar();
   document.getElementById('btnSpellSay').addEventListener('click', ()=> speakWord(w.word, false));
   document.getElementById('btnSpellSaySlow').addEventListener('click', ()=> speakWord(w.word, true));
-  document.getElementById('btnSpellHintFirst').addEventListener('click', ()=>{ node.hint = 'first'; drawSpell(node, w, letters); });
-  document.getElementById('btnSpellHintAll').addEventListener('click', ()=>{ node.hint = 'all'; drawSpell(node, w, letters); });
+  document.getElementById('btnSpellHintFirst').addEventListener('click', ()=>{ if(node.locked) return; node.hint = 'first'; drawSpell(node, w, letters); });
+  document.getElementById('btnSpellHintAll').addEventListener('click', ()=>{ if(node.locked) return; node.hint = 'all'; drawSpell(node, w, letters); });
   document.querySelectorAll('#spellBlockBox .spell-block').forEach(b=>{
     b.addEventListener('click', ()=>{
       if(node.locked) return;
@@ -1799,8 +2065,18 @@ function drawSpell(node, w, letters){
           node.locked = true;
           S.right.add(w.id);
           awardCorrect(node);
-          speakWord(w.word, false);
-          showFeedback('ok', '스펠링 완성! 👏', '“' + w.word + '” — 교과서 표기 그대로 소문자로 맞췄어요!' + (node.hint ? ' (힌트를 봤으니 한 번 더 들으며 기억해 두자!)' : ''), {onContinue: advance});
+          drawSpell(node, w, letters);          // ① 마지막 글자까지 초록 칸에 즉시 채워 다시 그리기 + 블록 완료·비활성 표시
+          speakWord(w.word, false);             // ② 짧은 발음
+          const sl = document.getElementById('spellSlots');
+          if(sl && typeof sl.scrollIntoView === 'function'){ try{ sl.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }
+          clearTimeout(node._doneTimer);
+          node._doneTimer = setTimeout(()=>{    // ③ 완성된 단어를 눈으로 0.35초 확실히 본 뒤 하단 완료 바
+            if(S && S.node === node){
+              showFeedback('ok', '스펠링 완성! 👏', '“' + w.word + '” — 교과서 표기 그대로 소문자로 맞췄어요!' + (node.hint ? ' (힌트를 봤으니 한 번 더 들으며 기억해 두자!)' : ''), {onContinue: advance});
+              const sl2 = document.getElementById('spellSlots');
+              if(sl2 && typeof sl2.scrollIntoView === 'function'){ try{ sl2.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }
+            }
+          }, 350);
           return;
         }
         drawSpell(node, w, letters);
@@ -2485,6 +2761,7 @@ function doRestore(ev){
 document.getElementById('btnReview').addEventListener('click', startReviewMission);
 document.getElementById('btnNew').addEventListener('click', startNewMission);
 document.getElementById('btnPerf').addEventListener('click', openPerf);
+document.getElementById('btnMap').addEventListener('click', openMap);
 document.getElementById('btnRadioHome').addEventListener('click', ()=>openListen('all'));
 document.getElementById('btnGuide').addEventListener('click', ()=> document.getElementById('guideModal').classList.remove('hidden'));
 document.getElementById('guideClose').addEventListener('click', ()=> document.getElementById('guideModal').classList.add('hidden'));

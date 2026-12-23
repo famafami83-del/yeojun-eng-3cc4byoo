@@ -1,5 +1,5 @@
 // 여준이 영어 1호선 — 오프라인 캐시용 서비스 워커 (GitHub Pages/Cloudflare Pages 같은 https 에서만 동작)
-const CACHE = 'yeojun-eng-1sem-v3';
+const CACHE = 'yeojun-eng-1sem-v4';
 const SHELL = ['./', './index.html', './data.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
