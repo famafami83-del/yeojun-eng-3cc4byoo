@@ -55,7 +55,8 @@
    "작업기억·시공간·불안 보호: 한 화면 한 가지, 타이머 없음, 빨간 X·부저음 없음, 3지선다, 3쌍 짝 맞추기, 스펠링 블록은 보너스(힌트 토글)",
    "에빙하우스 간격 반복 + 하루 작은 미션 2개: 오늘의 복습 + 새 단어 5개 예습, 1일→3일→7일→14일→마스터",
    "철도·버스 노선 테마: 1~4과 = 1호선 4개 역, 스트릭·XP·별 도장"
-  ]
+  ],
+  "readingsNote": "readings: 1~4과 Reading 본문을 문장(대화는 화자 턴) 단위로 나눈 통읽기용 본문. 출처 downloads/eng_textbook_notes/lesson1~4_text.md (교과서 인쇄 문장 그대로 전사). 진행은 localStorage eng_read_{passageId} = {listenDone, repeatDone, shadowDone, repeats}."
  },
  "words": [
   {
@@ -4077,6 +4078,783 @@
    "tip": "이번엔 보라색 버스!",
    "flag": "text",
    "exampleNote": ""
+  }
+ ],
+ "readings": [
+  {
+   "id": "l1_p1",
+   "lesson": 1,
+   "page": 16,
+   "title": "Who Is in Your Heart? ①",
+   "titleKo": "지훈과 민수",
+   "source": "Who Is in Your Heart?",
+   "range": "p.16",
+   "sentences": [
+    {
+     "en": "I'm Jihun.",
+     "ko": "나는 지훈이야.",
+     "page": 16
+    },
+    {
+     "en": "My best friend is Minsu.",
+     "ko": "내 가장 친한 친구는 민수야.",
+     "page": 16
+    },
+    {
+     "en": "Minsu and I love rock music.",
+     "ko": "민수와 나는 록 음악을 사랑해.",
+     "page": 16
+    },
+    {
+     "en": "We are members of the school band Rock It.",
+     "ko": "우리는 학교 밴드 'Rock It'의 멤버야.",
+     "page": 16
+    },
+    {
+     "en": "I play the guitar, and Minsu plays the drums.",
+     "ko": "나는 기타를 치고, 민수는 드럼을 쳐.",
+     "page": 16
+    },
+    {
+     "en": "We are not good players, but we have so much fun together.",
+     "ko": "우리는 잘하는 연주자는 아니지만, 함께라서 정말 즐거워.",
+     "page": 16
+    },
+    {
+     "en": "With Minsu, I laugh all the time.",
+     "ko": "민수와 함께면 나는 항상 웃어.",
+     "page": 16
+    },
+    {
+     "en": "Together, we are happy.",
+     "ko": "함께라서 우리는 행복해.",
+     "page": 16
+    }
+   ]
+  },
+  {
+   "id": "l1_p2",
+   "lesson": 1,
+   "page": 17,
+   "title": "Who Is in Your Heart? ②",
+   "titleKo": "한나와 슈미트 부인",
+   "source": "Who Is in Your Heart?",
+   "range": "p.17",
+   "sentences": [
+    {
+     "en": "I'm Hannah.",
+     "ko": "나는 한나야.",
+     "page": 17
+    },
+    {
+     "en": "Mrs. Schmidt, my neighbor, is a dear friend to me.",
+     "ko": "우리 이웃 슈미트 부인은 나에게 소중한 친구야.",
+     "page": 17
+    },
+    {
+     "en": "She is a great listener, and I often talk with her.",
+     "ko": "그녀는 이야기를 잘 들어 주는 사람이고, 나는 자주 그녀와 이야기해.",
+     "page": 17
+    },
+    {
+     "en": "She doesn't talk much.",
+     "ko": "그녀는 말이 많지 않아.",
+     "page": 17
+    },
+    {
+     "en": "She just nods and smiles at me.",
+     "ko": "그녀는 그저 내게 고개를 끄덕이고 미소 지어.",
+     "page": 17
+    },
+    {
+     "en": "Sometimes I'm sad, and she bakes a cake for me.",
+     "ko": "가끔 내가 슬플 때 그녀는 나를 위해 케이크를 구워 줘.",
+     "page": 17
+    },
+    {
+     "en": "Her cake is yummy, and I feel all right, like magic.",
+     "ko": "그녀의 케이크는 맛있고, 마술처럼 기분이 괜찮아져.",
+     "page": 17
+    },
+    {
+     "en": "With Mrs. Schmidt, I feel at home.",
+     "ko": "슈미트 부인과 함께면 집에 있는 것처럼 느껴져.",
+     "page": 17
+    },
+    {
+     "en": "Together, we are happy.",
+     "ko": "함께라서 우리는 행복해.",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "id": "l1_p3",
+   "lesson": 1,
+   "page": 18,
+   "title": "Who Is in Your Heart? ③",
+   "titleKo": "팀과 호프",
+   "source": "Who Is in Your Heart?",
+   "range": "p.18",
+   "sentences": [
+    {
+     "en": "I'm Tim.",
+     "ko": "나는 팀이야.",
+     "page": 18
+    },
+    {
+     "en": "Hope is my guide dog and my best friend.",
+     "ko": "호프는 나의 안내견이자 가장 친한 친구야.",
+     "page": 18
+    },
+    {
+     "en": "She is by my side 24/7.",
+     "ko": "그녀는 24시간 내내 내 곁에 있어.",
+     "page": 18
+    },
+    {
+     "en": "She even goes to school with me.",
+     "ko": "그녀는 심지어 나와 함께 학교에도 가.",
+     "page": 18
+    },
+    {
+     "en": "Is she a good student?",
+     "ko": "그녀는 좋은 학생일까?",
+     "page": 18
+    },
+    {
+     "en": "Well, she mostly sleeps in class, but the teachers don't mind.",
+     "ko": "음, 그녀는 수업 시간에 주로 자지만, 선생님들은 신경 쓰지 않으셔.",
+     "page": 18
+    },
+    {
+     "en": "On weekends, we go to the park and play together.",
+     "ko": "주말마다 우리는 공원에 가서 함께 놀아.",
+     "page": 18
+    },
+    {
+     "en": "With Hope, I feel free and strong.",
+     "ko": "호프와 함께면 나는 자유롭고 튼튼하게 느껴져.",
+     "page": 18
+    },
+    {
+     "en": "Together, we are happy.",
+     "ko": "함께라서 우리는 행복해.",
+     "page": 18
+    }
+   ]
+  },
+  {
+   "id": "l2_p1",
+   "lesson": 2,
+   "page": 32,
+   "title": "Healthy and Yummy Snacks for You ①",
+   "titleKo": "진행자 (Teens' Kitchen)",
+   "source": "Healthy and Yummy Snacks for You",
+   "range": "p.32",
+   "sentences": [
+    {
+     "en": "Hello, everyone!",
+     "ko": "여러분, 안녕하세요!",
+     "page": 32,
+     "who": "Host"
+    },
+    {
+     "en": "Welcome to Teens' Kitchen.",
+     "ko": "틴즈 키친에 오신 것을 환영해요.",
+     "page": 32,
+     "who": "Host"
+    },
+    {
+     "en": "Today, we have three teen chefs on the show.",
+     "ko": "오늘 이 쇼에는 세 명의 십 대 요리사가 나와 있어요.",
+     "page": 32,
+     "who": "Host"
+    },
+    {
+     "en": "They're making healthy and delicious snacks, and they will tell us about them.",
+     "ko": "그들은 건강하고 맛있는 간식을 만들고 있고, 우리에게 그 간식들에 대해 알려 줄 거예요.",
+     "page": 32,
+     "who": "Host"
+    }
+   ]
+  },
+  {
+   "id": "l2_p2",
+   "lesson": 2,
+   "page": 33,
+   "title": "Healthy and Yummy Snacks for You ②",
+   "titleKo": "벨라 — 카프레제 꼬치 (Bella, Italy)",
+   "source": "Healthy and Yummy Snacks for You",
+   "range": "p.33",
+   "sentences": [
+    {
+     "en": "Ciao, I'm Bella from Italy.",
+     "ko": "안녕(차오), 나는 이탈리아에서 온 벨라야.",
+     "page": 33,
+     "who": "Bella"
+    },
+    {
+     "en": "I'm making caprese skewers.",
+     "ko": "나는 카프레제 꼬치를 만들고 있어.",
+     "page": 33,
+     "who": "Bella"
+    },
+    {
+     "en": "Anyone can make these.",
+     "ko": "누구나 이걸 만들 수 있어.",
+     "page": 33,
+     "who": "Bella"
+    },
+    {
+     "en": "You just need mozzarella cheese, cherry tomatoes, and basil leaves.",
+     "ko": "모차렐라 치즈, 방울토마토, 바질 잎만 있으면 돼.",
+     "page": 33,
+     "who": "Bella"
+    },
+    {
+     "en": "Just put them on skewers, and they'll become healthy snacks.",
+     "ko": "그냥 꼬치에 끼우면, 건강한 간식이 된단다.",
+     "page": 33,
+     "who": "Bella"
+    },
+    {
+     "en": "Caprese skewers are low in calories, so I often eat them as a light snack.",
+     "ko": "카프레제 꼬치는 칼로리가 낮아서 나는 가벼운 간식으로 자주 먹어.",
+     "page": 33,
+     "who": "Bella"
+    }
+   ]
+  },
+  {
+   "id": "l2_p3",
+   "lesson": 2,
+   "page": 33,
+   "title": "Healthy and Yummy Snacks for You ③",
+   "titleKo": "미나 — 두부 칩 (Mina, Korea)",
+   "source": "Healthy and Yummy Snacks for You",
+   "range": "p.33",
+   "sentences": [
+    {
+     "en": "Hi, I'm Mina from Korea, and I'm baking tofu chips.",
+     "ko": "안녕, 나는 한국에서 온 미나이고, 두부 칩을 굽고 있어.",
+     "page": 33,
+     "who": "Mina"
+    },
+    {
+     "en": "Unlike other chips, my tofu chips are healthy.",
+     "ko": "다른 칩과 달리 내 두부 칩은 건강해.",
+     "page": 33,
+     "who": "Mina"
+    },
+    {
+     "en": "Why?",
+     "ko": "왜일까?",
+     "page": 33,
+     "who": "Mina"
+    },
+    {
+     "en": "I don't fry my chips but bake them.",
+     "ko": "나는 칩을 튀기지 않고 구워.",
+     "page": 33,
+     "who": "Mina"
+    },
+    {
+     "en": "I don't use any flour, either.",
+     "ko": "밀가루도 전혀 쓰지 않아.",
+     "page": 33,
+     "who": "Mina"
+    },
+    {
+     "en": "I use only tofu.",
+     "ko": "두부만 사용해.",
+     "page": 33,
+     "who": "Mina"
+    },
+    {
+     "en": "Eat the tofu chips with honey or garlic powder.",
+     "ko": "두부 칩을 꿀이나 마늘 가루와 함께 먹어 봐.",
+     "page": 33,
+     "who": "Mina"
+    },
+    {
+     "en": "They'll taste good.",
+     "ko": "맛있을 거야.",
+     "page": 33,
+     "who": "Mina"
+    }
+   ]
+  },
+  {
+   "id": "l2_p4",
+   "lesson": 2,
+   "page": 34,
+   "title": "Healthy and Yummy Snacks for You ④",
+   "titleKo": "미겔 — 아사이 볼 (Miguel, Brazil)",
+   "source": "Healthy and Yummy Snacks for You",
+   "range": "p.34",
+   "sentences": [
+    {
+     "en": "Hello, everyone.",
+     "ko": "여러분, 안녕하세요.",
+     "page": 34,
+     "who": "Miguel"
+    },
+    {
+     "en": "I'm Miguel from Brazil.",
+     "ko": "나는 브라질에서 온 미겔이야.",
+     "page": 34,
+     "who": "Miguel"
+    },
+    {
+     "en": "I'm making an acai bowl right now.",
+     "ko": "나는 지금 아사이 볼을 만들고 있어.",
+     "page": 34,
+     "who": "Miguel"
+    },
+    {
+     "en": "It's a thick acai berry smoothie in a bowl.",
+     "ko": "그건 그릇에 담긴 걸쭉한 아사이 베리 스무디야.",
+     "page": 34,
+     "who": "Miguel"
+    },
+    {
+     "en": "You can add other healthy foods like nuts and bananas, and it'll taste really good.",
+     "ko": "견과류나 바나나 같은 다른 건강식품을 넣으면 정말 맛있을 거야.",
+     "page": 34,
+     "who": "Miguel"
+    },
+    {
+     "en": "Acai berries are a superfood, and people all over the world enjoy them.",
+     "ko": "아사이 베리는 슈퍼푸드이고, 전 세계 사람들이 즐겨 먹어.",
+     "page": 34,
+     "who": "Miguel"
+    }
+   ]
+  },
+  {
+   "id": "l3_p1",
+   "lesson": 3,
+   "page": 48,
+   "title": "Different Attitudes, Different Results ①",
+   "titleKo": "대회를 시작해요",
+   "source": "Different Attitudes, Different Results",
+   "range": "p.48",
+   "sentences": [
+    {
+     "en": "Every year, Yuna's school holds a dance contest.",
+     "ko": "매년 유나의 학교는 춤 대회를 연다.",
+     "page": 48,
+     "who": "해설"
+    },
+    {
+     "en": "This year's contest is next month.",
+     "ko": "올해 대회는 다음 달이야.",
+     "page": 48,
+     "who": "해설"
+    },
+    {
+     "en": "Let's make a team and enter the contest.",
+     "ko": "팀을 만들어서 대회에 나가 보자.",
+     "page": 48,
+     "who": "Yuna"
+    },
+    {
+     "en": "Are you kidding? We're all terrible dancers.",
+     "ko": "농담하는 거야? 우리는 다 끔찍한 댄서야.",
+     "page": 48,
+     "who": "Suho"
+    },
+    {
+     "en": "I know, but I'm interested.",
+     "ko": "알지만, 나는 관심 있어.",
+     "page": 48,
+     "who": "Bora"
+    },
+    {
+     "en": "Me, too. It'll be fun.",
+     "ko": "나도 그래. 재미있을 거야.",
+     "page": 48,
+     "who": "Minsu"
+    },
+    {
+     "en": "Let's do it. Sounds good, Suho?",
+     "ko": "해 보자. 좋지, 수호?",
+     "page": 48,
+     "who": "Yuna"
+    },
+    {
+     "en": "I guess so.",
+     "ko": "그러지 뭐.",
+     "page": 48,
+     "who": "Suho"
+    }
+   ]
+  },
+  {
+   "id": "l3_p2",
+   "lesson": 3,
+   "page": 49,
+   "title": "Different Attitudes, Different Results ②",
+   "titleKo": "Situation 1 · D-14",
+   "source": "Different Attitudes, Different Results",
+   "range": "p.49",
+   "sentences": [
+    {
+     "en": "Yuna and her teammates are in the practice room, but no one looks happy.",
+     "ko": "유나와 팀원들은 연습실에 있지만, 아무도 행복해 보이지 않는다.",
+     "page": 49,
+     "who": "해설"
+    },
+    {
+     "en": "We're making too many mistakes.",
+     "ko": "우리는 실수를 너무 많이 하고 있어.",
+     "page": 49,
+     "who": "Suho"
+    },
+    {
+     "en": "Yeah. We're hopeless.",
+     "ko": "응. 우리는 가망이 없어.",
+     "page": 49,
+     "who": "Bora"
+    },
+    {
+     "en": "By the way, where's Minsu?",
+     "ko": "그런데, 민수는 어디 있지?",
+     "page": 49,
+     "who": "Suho"
+    },
+    {
+     "en": "Well, he's sick. He texted me.",
+     "ko": "음, 민수가 아파. 나에게 문자를 보냈어.",
+     "page": 49,
+     "who": "Yuna"
+    },
+    {
+     "en": "Really? I saw him last night, and he was all right.",
+     "ko": "정말? 어젯밤에 그를 봤는데 멀쩡했어.",
+     "page": 49,
+     "who": "Bora"
+    }
+   ]
+  },
+  {
+   "id": "l3_p3",
+   "lesson": 3,
+   "page": 49,
+   "title": "Different Attitudes, Different Results ③",
+   "titleKo": "Situation 1 · D-1",
+   "source": "Different Attitudes, Different Results",
+   "range": "p.49",
+   "sentences": [
+    {
+     "en": "The contest is tomorrow, but Yuna and her teammates are not practicing.",
+     "ko": "대회는 내일이지만, 유나와 팀원들은 연습하지 않고 있다.",
+     "page": 49,
+     "who": "해설"
+    },
+    {
+     "en": "I'm so tired.",
+     "ko": "나 너무 피곤해.",
+     "page": 49,
+     "who": "Suho"
+    },
+    {
+     "en": "Me, too. We're not getting anywhere.",
+     "ko": "나도. 우리는 하나도 나아지는 게 없어.",
+     "page": 49,
+     "who": "Minsu"
+    },
+    {
+     "en": "Yeah. We're just wasting our time.",
+     "ko": "응. 우리는 그냥 시간을 낭비하고 있어.",
+     "page": 49,
+     "who": "Bora"
+    },
+    {
+     "en": "The dance contest was not a good idea.",
+     "ko": "춤 대회는 좋은 생각이 아니었어.",
+     "page": 49,
+     "who": "Yuna"
+    },
+    {
+     "en": "I agree, but it's not your fault.",
+     "ko": "나도 동의해. 하지만 네 잘못이 아니야.",
+     "page": 49,
+     "who": "Suho"
+    },
+    {
+     "en": "Why don't we just quit?",
+     "ko": "그냥 그만두는 게 어때?",
+     "page": 49,
+     "who": "Yuna"
+    },
+    {
+     "en": "After weeks of unhappy practices, they finally quit. They felt hopeless.",
+     "ko": "몇 주간 즐겁지 않은 연습 끝에, 그들은 마침내 그만두었다. 그들은 절망감을 느꼈다.",
+     "page": 49,
+     "who": "해설"
+    }
+   ]
+  },
+  {
+   "id": "l3_p4",
+   "lesson": 3,
+   "page": 50,
+   "title": "Different Attitudes, Different Results ④",
+   "titleKo": "Situation 2 · D-14",
+   "source": "Different Attitudes, Different Results",
+   "range": "p.50",
+   "sentences": [
+    {
+     "en": "Yuna and her teammates are practicing hard in the practice room.",
+     "ko": "유나와 팀원들은 연습실에서 열심히 연습하고 있다.",
+     "page": 50,
+     "who": "해설"
+    },
+    {
+     "en": "I made a mistake again. I'm sorry.",
+     "ko": "내가 또 실수했어. 미안해.",
+     "page": 50,
+     "who": "Suho"
+    },
+    {
+     "en": "Cheer up! You can do it.",
+     "ko": "힘내! 넌 할 수 있어.",
+     "page": 50,
+     "who": "Yuna"
+    },
+    {
+     "en": "Yes. Don't worry, Suho. We all make mistakes.",
+     "ko": "맞아. 걱정하지 마, 수호. 우리는 모두 실수를 하잖아.",
+     "page": 50,
+     "who": "Minsu"
+    },
+    {
+     "en": "Come on. Let's do it one more time! We're almost there.",
+     "ko": "어서. 한 번 더 해 보자! 거의 다 왔어.",
+     "page": 50,
+     "who": "Bora"
+    }
+   ]
+  },
+  {
+   "id": "l3_p5",
+   "lesson": 3,
+   "page": 50,
+   "title": "Different Attitudes, Different Results ⑤",
+   "titleKo": "Situation 2 · D-Day",
+   "source": "Different Attitudes, Different Results",
+   "range": "p.50",
+   "sentences": [
+    {
+     "en": "The contest is over now. Yuna's team didn't win any prizes, but they all look happy.",
+     "ko": "대회는 이제 끝났다. 유나의 팀은 어떤 상도 받지 못했지만, 모두 행복해 보인다.",
+     "page": 50,
+     "who": "해설"
+    },
+    {
+     "en": "Good job! We made it.",
+     "ko": "잘했어! 우리가 해냈어.",
+     "page": 50,
+     "who": "Yuna"
+    },
+    {
+     "en": "Yeah! We finished the dance without a big mistake. I feel great!",
+     "ko": "그래! 우리는 큰 실수 없이 춤을 마쳤어. 기분이 정말 좋아!",
+     "page": 50,
+     "who": "Minsu"
+    },
+    {
+     "en": "We did our best, and I'm so proud of all of us.",
+     "ko": "우리는 최선을 다했고, 나는 우리 모두가 정말 자랑스러워.",
+     "page": 50,
+     "who": "Bora"
+    },
+    {
+     "en": "Thank you for your support, everyone.",
+     "ko": "여러분, 응원해 줘서 고마워.",
+     "page": 50,
+     "who": "Suho"
+    }
+   ]
+  },
+  {
+   "id": "l4_p1",
+   "lesson": 4,
+   "page": 65,
+   "title": "The Colorful Villages of the World ①",
+   "titleKo": "론다 (Ronda, Spain)",
+   "source": "The Colorful Villages of the World",
+   "range": "p.65",
+   "sentences": [
+    {
+     "en": "Yesterday, my family and I came to Ronda in Spain.",
+     "ko": "어제 우리 가족과 나는 스페인의 론다에 왔어.",
+     "page": 65,
+     "who": "Minji"
+    },
+    {
+     "en": "Most buildings here are white, and they are so beautiful against the blue sky.",
+     "ko": "여기 대부분 건물은 하얗고, 파란 하늘과 어우러져 정말 아름다워.",
+     "page": 65,
+     "who": "Minji"
+    },
+    {
+     "en": "And the views!",
+     "ko": "그리고 이 경치 좀 봐!",
+     "page": 65,
+     "who": "Minji"
+    },
+    {
+     "en": "Ronda is on cliffs, so the views are fantastic.",
+     "ko": "론다는 절벽 위에 있어서 풍경이 환상적이야.",
+     "page": 65,
+     "who": "Minji"
+    },
+    {
+     "en": "Now, we're eating lunch on the terrace of a restaurant.",
+     "ko": "지금 우리는 식당 테라스에서 점심을 먹고 있어.",
+     "page": 65,
+     "who": "Minji"
+    },
+    {
+     "en": "All the food here is great, but I especially like the churros.",
+     "ko": "여기 음식은 다 맛있지만, 나는 특히 추로스를 좋아해.",
+     "page": 65,
+     "who": "Minji"
+    },
+    {
+     "en": "After lunch, we're going to visit the Ernest Hemingway Walk.",
+     "ko": "점심을 먹은 뒤에는 어니스트 헤밍웨이 산책길에 갈 거야.",
+     "page": 65,
+     "who": "Minji"
+    },
+    {
+     "en": "Hemingway loved Ronda and spent many summers here.",
+     "ko": "헤밍웨이는 론다를 사랑했고 이곳에서 많은 여름을 보냈다.",
+     "page": 65,
+     "who": "Minji"
+    }
+   ]
+  },
+  {
+   "id": "l4_p2",
+   "lesson": 4,
+   "page": 67,
+   "title": "The Colorful Villages of the World ②",
+   "titleKo": "셰프샤우엔 (Chefchaouen, Morocco)",
+   "source": "The Colorful Villages of the World",
+   "range": "p.67",
+   "sentences": [
+    {
+     "en": "I'm in Chefchaouen, the Blue Pearl of Morocco.",
+     "ko": "나는 모로코의 푸른 진주, 셰프샤우엔에 있어.",
+     "page": 67,
+     "who": "Uncle Jay"
+    },
+    {
+     "en": "All day long, I enjoyed taking pictures of the blue streets and blue buildings.",
+     "ko": "하루 종일 파란 거리와 파란 건물들 사진 찍는 걸 즐겼어.",
+     "page": 67,
+     "who": "Uncle Jay"
+    },
+    {
+     "en": "I also enjoyed walking through the narrow streets.",
+     "ko": "좁은 거리를 걸어 다니는 것도 즐거웠어.",
+     "page": 67,
+     "who": "Uncle Jay"
+    },
+    {
+     "en": "They were full of interesting shops, and I bought some souvenirs.",
+     "ko": "재미있는 가게들이 가득했고, 나는 기념품을 좀 샀어.",
+     "page": 67,
+     "who": "Uncle Jay"
+    },
+    {
+     "en": "Now, I'm drinking mint tea at a tea house, just like the locals.",
+     "ko": "지금 나는 현지인들처럼 찻집에서 민트차를 마시고 있어.",
+     "page": 67,
+     "who": "Uncle Jay"
+    },
+    {
+     "en": "Chefchaouen is famous for its sunrises.",
+     "ko": "셰프샤우엔은 일출로 유명해.",
+     "page": 67,
+     "who": "Uncle Jay"
+    },
+    {
+     "en": "Tomorrow, I'm going to get up early and enjoy a beautiful sunrise.",
+     "ko": "내일 일찍 일어나서 아름다운 일출을 볼 거야.",
+     "page": 67,
+     "who": "Uncle Jay"
+    }
+   ]
+  },
+  {
+   "id": "l4_p3",
+   "lesson": 4,
+   "page": 68,
+   "title": "The Colorful Villages of the World ③",
+   "titleKo": "퍼플 아일랜드 (Purple Island, Korea)",
+   "source": "The Colorful Villages of the World",
+   "range": "p.68",
+   "sentences": [
+    {
+     "en": "I'm on Purple Island in Korea.",
+     "ko": "나는 한국의 퍼플 아일랜드에 있어.",
+     "page": 68,
+     "who": "Amy"
+    },
+    {
+     "en": "Almost everything here is purple — the houses, the buses, and even the bridges.",
+     "ko": "여기 거의 모든 것이 보라색이야 — 집, 버스, 심지어 다리까지.",
+     "page": 68,
+     "who": "Amy"
+    },
+    {
+     "en": "Purple is my favorite color, so the island is just perfect for me.",
+     "ko": "보라색은 내가 가장 좋아하는 색이라 이 섬은 나에게 딱이야.",
+     "page": 68,
+     "who": "Amy"
+    },
+    {
+     "en": "I didn't even pay the entrance fee to the island.",
+     "ko": "나는 섬 입장료조차 내지 않았어.",
+     "page": 68,
+     "who": "Amy"
+    },
+    {
+     "en": "Why?",
+     "ko": "왜일까?",
+     "page": 68,
+     "who": "Amy"
+    },
+    {
+     "en": "I was wearing a purple T-shirt.",
+     "ko": "나는 보라색 티셔츠를 입고 있었거든.",
+     "page": 68,
+     "who": "Amy"
+    },
+    {
+     "en": "Now, I'm on my way to a bike rental shop.",
+     "ko": "지금 나는 자전거 대여점으로 가는 길이야.",
+     "page": 68,
+     "who": "Amy"
+    },
+    {
+     "en": "The island is not big, so I'm going to explore it by bicycle.",
+     "ko": "섬이 크지 않아서 자전거로 둘러볼 거야.",
+     "page": 68,
+     "who": "Amy"
+    },
+    {
+     "en": "I'm especially looking forward to visiting the Lavender Garden.",
+     "ko": "나는 특히 라벤더 정원에 가는 게 정말 기대돼.",
+     "page": 68,
+     "who": "Amy"
+    }
+   ]
   }
  ]
 }

@@ -12,12 +12,13 @@
   2. **문장 속 맥락 청킹 + 해석** — 교과서 실제 예문 속 해당 단어를 `<mark>` 노란색 강조 + 예문 전체 듣기 + **예문 해석 게임**(🎧 예문 듣고 해석 고르기 / 🧱 뜻 보고 문장 조립하기 — 짧은 문장만, 2~5블록)
   3. **작업기억·시공간·불안 보호 + 놓치면 못 넘어감** — 한 화면에 1개, 타이머 없음, 빨간 X·부저음 없음. 오답은 “괜찮아요, 다시 들어 볼까요?” + 바로 다시 듣기. **새 단어 맛보기 카드는 `🔊 듣기`를 한 번 눌러야 `알았어요! 출발 →` 버튼이 열림**(자동 재생만으로는 안 열림). 퀴즈는 고르기 전에는 절대 다음으로 못 넘어감.
   4. **듀오링고식 게임 리듬(인터리빙)** — 새 단어 1개 맛보기(소리 필수) → 바로 그 단어가 나오는 미니게임 1~2판 → 다음 단어. 5단어 세션 = 13문제(기본 11 + 소문자 스펠링 2). 미니게임 6종: 🎧 소리 듣고 뜻 고르기 · ⚡ O/X 스피드 퀴즈 · 🧩 예문 빈칸 블록 끼우기 · 🧠 3쌍 짝 맞추기(맞히면 초록 반짝 후 사라짐) · 🎧 예문 듣고 해석 고르기 · 🧱 뜻 보고 문장 조립하기. 상단 **기차 노선 트랙**이 정답마다 한 칸 전진, **콤보**(2연속 좋아! ✨ · 3연속 3콤보! 🔥 · 5연속 퍼펙트! 🚀) + 별/컨페티 이펙트, 하단 **피드백 바**(정답=초록 / 오답=따뜻한 주황)가 쑥 올라오고 `계속 →`, **오답은 큐 맨 뒤로 재도전**(모두 맞혀야 역 도착), Web Audio 효과음(설정에서 음소거). **소문자 스펠링 블록**은 교과서 실제 표기 그대로(일반 단어 소문자, 고유명사·`I`만 대문자 유지 · 괄호/공백/부호는 걸러 알파벳만 26px 블록)이고, 5단어 미션 마지막(도착 직전)에 7글자 이하 짧은 단어 1~2문제 + 도착 화면의 보너스 도전이 있어요. `💡 첫 글자 힌트` / `👀 정답 보기` 버튼, 타이핑 0%, 빨간 X 없음 — 틀리면 그 자리에서 그 블록을 빼고 다시 골라요.
-  5. **에빙하우스 간격 반복 + 하루 작은 미션 2개** — **홈(v4)에는 오늘 할 일만 딱 3구역**: ①상단 한 줄 상태(`🔥 연속 N일 · ⭐ N XP · 오늘 X/2 완료`) ②오늘의 미션 2개(🎧 오늘의 새 단어 5개 / 🔁 오늘의 복습) ③조용한 메뉴 3개(🗺️ 전체 노선도 · 🏆 수행평가 · 🎧 반복 듣기). 역 카드·수행평가 카드·긴 안내문은 홈에서 숨겼어요(역 카드는 `viewMap`으로 이동). 오늘 복습할 단어가 없으면 복습은 저절로 완료로 쳐요. 맞힌 단어 `level 1(1일)→2(3일)→3(7일)→4(14일)→5(마스터)`. 그날 헷갈린 단어(`S.missed`)는 레벨 유지 + 내일 다시(wrong++).
+  5. **에빙하우스 간격 반복 + 하루 작은 미션 2개** — **홈(v4)에는 오늘 할 일만 딱 3구역**: ①상단 한 줄 상태(`🔥 연속 N일 · ⭐ N XP · 오늘 X/2 완료`) ②오늘의 미션 2개(🎧 오늘의 새 단어 5개 / 🔁 오늘의 복습) ③조용한 메뉴 4개 2×2(🗺️ 전체 노선도 · 📖 본문 통읽기 · 🏆 수행평가 · 🎧 반복 듣기). 역 카드·수행평가 카드·긴 안내문은 홈에서 숨겼어요(역 카드는 `viewMap`으로 이동). 오늘 복습할 단어가 없으면 복습은 저절로 완료로 쳐요. 맞힌 단어 `level 1(1일)→2(3일)→3(7일)→4(14일)→5(마스터)`. 그날 헷갈린 단어(`S.missed`)는 레벨 유지 + 내일 다시(wrong++).
   6. **철도·버스 노선 테마(黃輿儁의 輿=수레)** — 1~4과 = 1호선 4개 역, 스트릭·XP·도장. **🗺️ 전체 노선도 화면(`viewMap`)** 맨 위에 「여준이 영어 1호선」 지하철 노선도 SVG(`#mapSvg`, `viewBox 0 0 360 526`, `MAP_SEGS` 4구간 베지어 곡선 · 지나온 길은 컬러 실선 · 아직 안 간 길은 회색 점선 · `#mapTrain` 🚆 이 전체 진도 위치) · 역별 진행 링·도장·단어 수 · 상단 요약 한 줄(`#mapSummary`) · 노선도 아래 역 카드(`#stationLine`, 다시 타기·이어 타기·반복 듣기). **반복 듣기(라디오)** 모드(단어→예문 자동 연속 재생).
 - 운영 리듬 2단계:
   - **1단계 · 겨울방학(1~2월)**: 하루 5~10분으로 1학기 단어 한 바퀴 귀·눈 예습 (“어, 들어 본 단어!” 수준, 완벽 암기 X). 2월 상하이 여행 땐 쉬어도 스트릭이 부담 되지 않게 따뜻하게.
   - **2단계 · 학기 중(3월~)**: 학교 진도보다 반 걸음~다음 과만 미리, 배운 단원은 자동 복습(1·3·7·14일).
 - **🏆 상원중 수행평가 대비 모드** (홈 아래 🏆 수행평가 메뉴 → `viewPerf`, 홈 배지 `N/5 완료`): 2026학년도 1학기 상원중 영어과 운영계획(p.6 공시) 기준 `PERF_MISSIONS` 5개 미션(3월 말하기 L1 · 4월 쓰기 L1 · 5월 말하기 L3 · 6월 쓰기 L4 · 7월 읽기 L1~4, 영역 배점 20/40/20/40/20). 미션 단계는 `pChoice`(빈칸/3지선다 고르기) · `pSpeak`(듣기/느리게/따라 말하기 체크) · `pMatch`(현재형↔과거형 3쌍) · `pBuild`(문장 덩어리 블록) · `pRead`(지문 + 영어 듣기/한글 듣기)를 `PERF_MISSIONS[].steps` 배열에 적으면 돼요. 문장은 반드시 교과서에 실제 인쇄된 문장만 쓸 것(지어낸 문장 금지). 2027학년도 세부 주제는 달라질 수 있다는 안내 문구를 화면에 유지해 줘.
+- **📖 본문 통읽기 (3단계 잠금 · v5)** (홈 아래 📖 본문 통읽기 메뉴 → `viewReading`, 홈 배지 `N/15 완주`): 교과서 1~4과 Reading 실제 본문 = `vocab_data.json`의 `readings` 15개 본문 · 106문장(1과 3 · 2과 4 · 3과 5 · 4과 3). 각 문장 `{ en, ko, page, who? }`(대화는 화자 턴, 해설은 who:'해설'). 흐름: **① 🔁 흘려듣기**(항상 열림 · 노란 줄 `.rd-line.on`이 현재 문장을 따라가며 연속 재생 · 1.0x/0.7x · 한글 해석 보기/숨기기 · 끝까지 들으면 `listenDone=true`, `다 들었어요!` 버튼은 마지막 문장 도달 후 활성화) → **② 🗣️ 따라 읽기**(`listenDone`일 때 열림 · 한 문장 듣고 3초 카운트다운 말풍선 `따라 읽어 봐요! 🗣️` · `읽었어요! 다음 ▶` 또는 자동 카운트 · 끝까지 마치면 `repeatDone=true`) → **③ 👤 섀도잉**(`repeatDone`일 때 열림 · 기본 0.7x/0.85x/1.0x · 멈춤 없이 노란 줄 따라 읽기 · 완주 시 `shadowDone=true`, `repeats++`, **+15 XP**, 스트릭 · `🏅 본문 마스터 도장`). 진도 저장 키 `eng_read_{passageId}`(예 `eng_read_l1_p1`) → `{listenDone, repeatDone, shadowDone, repeats}`. **기본값은 무조건 잠금**이고, ⚙️ 설정의 ‘본문 단계 전체 열어두기 (엄마용)’ 토글(`eng_settings.readAllOpen`, 기본 false)로만 전체 단계를 열어 둬요. 본문을 추가할 때는 `_build/build_readings.py`의 `READINGS`에 넣고 `python3 _build/build_readings.py && python3 _build/inject_inline.py` 실행(문장은 반드시 교과서 인쇄 그대로, 지어내지 말 것).
 
 ## 1. 파일 구조와 “꼭 지킬 규칙”
 
@@ -32,6 +33,7 @@ yeojun-english-1sem/
 ├─ _build/
 │   ├─ vocab_source.py   ← (참고) 처음 데이터를 만든 원본 목록
 │   ├─ build_vocab.py    ← vocab_source.py → vocab_data.json, data.js 생성 (초기 생성용)
+│   ├─ build_readings.py ← 교과서 1~4과 Reading 통읽기 본문 15개 → vocab_data.json 의 `readings`
 │   └─ inject_inline.py  ← ⭐ vocab_data.json → data.js + index.html 인라인 JSON 반영
 ├─ CLAUDE_CODE_GUIDE.md  ← 이 문서
 └─ README.md
@@ -44,12 +46,13 @@ yeojun-english-1sem/
 - `_build/vocab_source.py`·`build_vocab.py`는 **처음 만들 때만** 쓴 것이에요. 나중에 `build_vocab.py`를 다시 돌리면 `vocab_data.json`의 수정이 덮어써지니 **다시 돌리지 마세요**(필요하면 vocab_source.py도 같이 고치기).
 - 앱은 `file://`로 열어도 되고 GitHub Pages/Cloudflare Pages에 올려도 돼요. **서버·로그인 없음**, 학습 기록은 그 기기 브라우저 `localStorage`에만 저장:
   - 단어별: 키 `eng_srs_{id}` → `{seen, level(1~5), next:'YYYY-MM-DD', correct, wrong, last}`
-  - 설정: 키 `eng_settings` → `{pin:'0000', lockEnabled, xp, streak, lastStudyDate, done:{'YYYY-MM-DD':{review:true,new:true}}, slowDefault, muted}`
+  - 설정: 키 `eng_settings` → `{pin:'0000', lockEnabled, xp, streak, lastStudyDate, done:{'YYYY-MM-DD':{review:true,new:true}}, slowDefault, muted, readAllOpen}`
   - 수행평가 미션: 키 `eng_perf_{missionId}`(예: `eng_perf_p1`) → `{done:true, stars(1~3), score, total, repeats, bestCombo, date}`
+  - 본문 통읽기: 키 `eng_read_{passageId}`(예: `eng_read_l1_p1`) → `{listenDone, repeatDone, shadowDone, repeats}`
 - `mini-apps/yeojun-eng-l1/`(예전 피클 미니앱)은 **절대 건드리지 말 것**.
 - 게임형 업그레이드(2026-12-23) 검증: `python3 _build/smoke_game_test.py` (QuickJS + `_build/smoke_dom_stub.js` 미니 DOM). 전체 게임 세션 + 소문자 스펠링 + 수행평가 5개 미션 완주 + 201단어 전체 큐 감사를 돌려요.
-- 설정(`eng_settings`)에 `muted`(효과음 끄기, 기본 false)가 추가됐어요. 나머지 키(`eng_srs_{id}`, `eng_settings`, `eng_perf_{id}`)는 예전과 그대로 호환. JSON 백업(`doBackup`)·복원(`doRestore`)·초기화(`eng_*` 키 삭제)에 `eng_perf_*`도 포함돼요.
-- 캐시 버전: `sw.js`의 `CACHE = 'yeojun-eng-1sem-v3'` (배포 후 폰에서 새 버전 받게 하려면 v4·v5…로 올리기).
+- 설정(`eng_settings`)에 `muted`(효과음 끄기, 기본 false)와 `readAllOpen`(본문 단계 전체 열어두기 엄마용, 기본 false)이 들어 있어요. 나머지 키(`eng_srs_{id}`, `eng_settings`, `eng_perf_{id}`, `eng_read_{id}`)는 예전과 그대로 호환. JSON 백업(`doBackup`)·복원(`doRestore`)·초기화(`eng_*` 키 삭제)에 `eng_perf_*`·`eng_read_*`도 포함돼요(백업 JSON의 `perf`·`read` 필드).
+- 캐시 버전: `sw.js`의 `CACHE = 'yeojun-eng-1sem-v5'` (배포 후 폰에서 새 버전 받게 하려면 v6·v7…로 올리기).
 
 ## 2. vocab_data.json 항목 형식
 
@@ -166,6 +169,6 @@ yeojun-english-1sem 폴더를 수정한 뒤 downloads/yeojun-english-1sem.zip �
 2. `python3 _build/inject_inline.py` → `injected inline ...` 출력
 3. `index.html`의 `<script>` 부분에 구문 오류 없음 (`node --check` 또는 브라우저 개발자도구)
 4. 단어 수 세기: `python3 -c "import json; d=json.load(open('vocab_data.json', encoding='utf-8')); print(len(d['words']))"`
-5. 앱을 열어: 홈 → 상단 한 줄 상태 + 오늘의 미션 2개(새 단어 5개 / 복습) + 조용한 메뉴 3개(🗺️ 전체 노선도 · 🏆 수행평가 · 🎧 반복 듣기)만 보이는지 확인 → 🗺️ 전체 노선도에서 SVG 노선도·기차 위치·역 카드(이어 타기 / 다시 타기 / 반복 듣기) → 🏆 수행평가 5개 미션 → 설정(백업·PIN) 확인
+5. 앱을 열어: 홈 → 상단 한 줄 상태 + 오늘의 미션 2개(새 단어 5개 / 복습) + 조용한 메뉴 4개 2×2(🗺️ 전체 노선도 · 📖 본문 통읽기 · 🏆 수행평가 · 🎧 반복 듣기)만 보이는지 확인 → 🗺️ 전체 노선도에서 SVG 노선도·기차 위치·역 카드(이어 타기 / 다시 타기 / 반복 듣기) → 📖 본문 통읽기 15개 카드(처음엔 2·3단계 🔒 · 흘려듣기 완주 → 2단계 🔓 → 따라 읽기 완주 → 3단계 🔓 → 섀도잉 완주 → 🏅 마스터 · +15 XP · `eng_read_*` 저장) → 🏆 수행평가 5개 미션 → 설정(백업·PIN·본문 단계 전체 열어두기 엄마용 토글) 확인
 6. `flag:"note"` 단어(현재 4개: then, amazing, sentence, information)는 예문 없이 안내 문구만 나와요. 나중에 교과서 문장을 찾으면 `example`을 채워 주면 돼요.
 7. 소문자 스펠링 확인: 새 단어 미션 마지막 2문제에 짧은 단어 1~2개가 소문자 블록으로 나오고, 도착 화면 `🧩 보너스 도전`도 소문자(`subject` → `s u b j e c t`)로 보이는지 확인. **마지막 글자를 누르는 순간 마지막 글자까지 초록 칸에 채워져야 하고(회색 빈 점 `·` 0개 · 블록 비활성), 0.35초 뒤에 하단 완료 바가 올라와요** — `drawSpell`에서 완성 시 `drawSpell(...)`를 먼저 다시 부른 뒤 `setTimeout(showFeedback, 350)` 순서를 꼭 지켜 주세요(캡처 버그 회귀 방지).
