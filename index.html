@@ -269,6 +269,9 @@ body.fb-open .wrap{padding-bottom:250px}
 
 /* ---- 새 단어 맛보기: 소리 잠금 → 출발 버튼 ---- */
 .go-wrap{margin-top:18px}
+.listen-checks{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px}
+.lc-item{font-size:14px; font-weight:800; border-radius:999px; padding:7px 13px; background:#F1F4FA; color:#8391AA; box-shadow:inset 0 0 0 2px #E0E6F2}
+.lc-item.ok{background:var(--ok-soft); color:#0E7A54; box-shadow:inset 0 0 0 2px var(--ok)}
 .btn-go{width:100%; border:none; border-radius:20px; min-height:64px; font-size:21px; font-weight:800; color:#fff; background:linear-gradient(135deg,#3D6FE0,#2E58BC); box-shadow:0 6px 0 #24479B; transition:transform .15s}
 .btn-go:active{transform:translateY(3px); box-shadow:none}
 .btn-go.locked{background:#E4E9F3; color:#8391AA; box-shadow:0 6px 0 #CBD4E4}
@@ -544,6 +547,10 @@ body.fb-open .spell-panel{padding-bottom:34px}
 .rd-master p{font-size:14.5px; color:var(--ink-soft); margin:4px 0}
 .rd-master .rd-master-stats{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin:8px 0 2px}
 .rd-master .rd-master-stats span{background:#fff; border-radius:999px; padding:6px 12px; font-size:13.5px; font-weight:800; color:var(--navy)}
+/* ---- 도착 화면: 이 단원 본문 통읽기로 이어 가는 가장 큰 버튼 ---- */
+.btn.go-read{background:linear-gradient(135deg,#3D6FE0,#2E58BC); box-shadow:0 6px 0 #24479B; font-size:19px; min-height:64px}
+.btn.go-read:active{transform:translateY(3px); box-shadow:none}
+.finish-read-sub{font-size:12.5px; color:var(--ink-soft); font-weight:600; text-align:center; margin:-4px 2px 4px; line-height:1.4}
 
 /* ---- iOS Safari 방어: 입력창 자동 확대 방지(16px 이상) · 버튼 더블탭 확대 방지 ---- */
 input, textarea, select{font-size:16px; touch-action:manipulation}
@@ -677,7 +684,7 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
     <ol>
       <li><b>소리 먼저, 글자 나중 (Audio-First)</b> — 카드가 열리면 소리 버튼이 가장 커요. 모든 단어에 한글 소리 가이드(<i>happy → 해피</i>)가 있고, 1.0x 보통 / 0.7x 느린 소리로 듣고 “따라 말하기”를 해요. 파닉스 규칙 설명은 없어요.</li>
       <li><b>문장 속 맥락 청킹 + 해석</b> — 단어만 외우지 않고 교과서 실제 문장 속에서 그 단어를 노란색으로 강조해 보여 주고, 예문 전체 듣기와 <b>예문 해석 게임</b>(듣고 해석 고르기 · 뜻 보고 문장 조립하기)으로 언어이해 강점을 살려요.</li>
-      <li><b>작업기억·시공간·불안 보호 + 놓치면 못 넘어감</b> — 한 화면에 한 가지, 타이머 없음, 빨간 X·부저음 없음. 틀리면 “괜찮아요, 다시 들어 볼까요?” + 바로 소리 다시 듣기. 새 단어 맛보기는 <b>🔊 듣기를 한 번 눌러야 출발 버튼이 열리고</b>, 어떤 문제도 고르지 않으면 다음으로 넘어가지 않아요.</li>
+      <li><b>작업기억·시공간·불안 보호 + 놓치면 못 넘어감</b> — 한 화면에 한 가지, 타이머 없음, 빨간 X·부저음 없음. 틀리면 “괜찮아요, 다시 들어 볼까요?” + 바로 소리 다시 듣기. 새 단어 맛보기는 <b>🔊 단어 듣기와 🔊 예문 듣기를 한 번씩 — 둘 다 눌러야</b> (<code>✓ 단어 듣기</code> · <code>○ 예문 듣기</code> 힌트가 둘 다 초록 ✓가 되면!) 출발 버튼이 열리고, 어떤 문제도 고르지 않으면 다음으로 넘어가지 않아요.</li>
       <li><b>듀오링고식 게임 리듬</b> — 새 단어 1개 맛보기(소리 필수) → 바로 그 단어가 나오는 미니게임 1~2판 → 다음 단어! 미니게임 6종(🎧 소리 듣고 뜻 고르기 · ⚡ O/X 스피드 퀴즈 · 🧩 예문 빈칸 블록 끼우기 · 🧠 3쌍 짝 맞추기 · 🎧 예문 듣고 해석 고르기 · 🧱 뜻 보고 문장 조립하기)이 섞여 나와요. 맞히면 위쪽 기차가 한 칸씩 달리고, 연속 정답은 <b>콤보</b>(2연속 좋아! · 3연속 3콤보! 🔥 · 5연속 퍼펙트! 🚀)로 칭찬해요. 틀린 문제는 줄 맨 뒤로 돌아가서 <b>모두 맞혀야 역에 도착</b>해요. 효과음은 ⚙️ 설정에서 끌 수 있어요.</li>
       <li><b>간격 반복 + 하루 작은 미션 2개</b> — 홈에는 오늘 할 일만 딱 2개가 큼직하게 보여요 — “오늘의 새 단어(5개)”와 “오늘의 복습”. 맞힌 단어는 1일 → 3일 → 7일 → 14일 → 마스터로 다시 만나요. 스펠링 블록은 <b>교과서 실제 표기 그대로 소문자</b>로, 5단어 미션 끝에 가볍게 1~2문제 + 도착 화면의 <b>보너스 도전</b>이 있어요(타이핑 없음 · 💡 첫 글자 힌트 / 👀 정답 보기 · 틀리면 그 자리에서 다시 · 마지막 글자까지 채우면 완성된 단어를 먼저 똑똑히 보여 주고 0.35초 뒤에 완료 바가 올라와요).</li>
       <li><b>철도·버스 노선 테마</b> — 여준이 이름 黃輿儁의 ‘輿(수레)’처럼 1~4과가 1호선의 4개 역이에요. 홈 아래 <b>🗺️ 전체 노선도</b>를 누르면 지하철 노선도 그림으로 전체 진도(지나온 길·기차 위치·역별 도장)를 한눈에 볼 수 있고, 역별 카드에서 이어 타기·다시 타기를 골라요. 스트릭·XP·별 도장으로 칭찬해요.</li>
@@ -690,7 +697,7 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
     <h3>🏆 상원중 수행평가 대비 (2026학년도 1학기 공시 기준)</h3>
     <p>상원중 2026학년도 1학기 영어과 교수·학습 및 평가 운영계획(p.6)에 따르면 1학년은 <b>정기시험 0% · 수행평가 100%</b>이고, 영역별 배점은 듣기 20 · 쓰기 40 · 말하기 20 · 읽기 20이에요. 공시된 5개 평가를 교과서 Lesson 1~4 실제 문장으로 연습하는 미션은 홈 아래 <b>🏆 수행평가</b> 메뉴(완료 배지 N/5)에 있어요: 3월 말하기(자신에게 가장 소중한 대상 소개, L1) · 4월 쓰기(Be동사·일반동사, L1) · 5월 말하기(지난 주말에 했었던 일, L3) · 6월 쓰기(동명사 ~ing 포함, L4) · 7월 읽기(친숙한 주제 글 읽고 내용 이해, L1~4). <b>2027학년도 세부 주제는 조금 달라질 수 있어요.</b> 미션을 끝내면 별 도장(⭐)과 점수가 이 기기에 저장돼요.</p>
     <h3>📖 본문 통읽기 (3단계 잠금 · v5)</h3>
-    <p>홈 아래 <b>📖 본문 통읽기</b>를 누르면 교과서 1~4과 Reading 본문 전체(<b>15개 본문 · 106문장</b>)를 세 단계로 통째로 읽어요: <b>① 🔁 흘려듣기</b>(노란 줄이 지금 문장을 따라가며 끝까지 연속 재생 · 1.0x/0.7x · 한글 해석 보기/숨기기) → <b>② 🗣️ 따라 읽기</b>(한 문장 듣고 3초 카운트다운 말풍선 “따라 읽어 봐요! 🗣️” 동안 따라 읽기 · “읽었어요! 다음 ▶”를 눌러도 돼요) → <b>③ 👤 섀도잉</b>(0.7x 느린 속도가 기본, 0.85x/1.0x 선택 · 노란 줄을 따라 소리와 동시에 읽기). <b>앞 단계를 끝내야 다음 단계가 열려요(🔒→🔓)</b>. 섀도잉 한 바퀴를 마치면 <b>🏅 본문 마스터 도장</b>과 +15 XP·연속일이 반영되고, 본문별 진도는 이 기기의 <code>eng_read_*</code>에, 백업/복원/초기화에도 함께 저장돼요. 소리가 안 들리는 상황(아이폰 무음·지하철)이나 이미 엄마와 책으로 읽은 본문은 <b>⚙️ 설정 → 📖 본문 통읽기 (엄마용) → ‘본문 단계 전체 열어두기 (엄마용)’</b>로만 잠금을 열 수 있어요(기본은 꺼짐).</p>
+    <p>홈 아래 <b>📖 본문 통읽기</b>를 누르면 교과서 1~4과 Reading 본문 전체(<b>15개 본문 · 106문장</b>)를 세 단계로 통째로 읽어요: <b>① 🔁 흘려듣기</b>(노란 줄이 지금 문장을 따라가며 끝까지 연속 재생 · 1.0x/0.7x · 한글 해석 보기/숨기기) → <b>② 🗣️ 따라 읽기</b>(한 문장 듣고 3초 카운트다운 말풍선 “따라 읽어 봐요! 🗣️” 동안 따라 읽기 · “읽었어요! 다음 ▶”를 눌러도 돼요) → <b>③ 👤 섀도잉</b>(0.7x 느린 속도가 기본, 0.85x/1.0x 선택 · 노란 줄을 따라 소리와 동시에 읽기). <b>앞 단계를 끝내야 다음 단계가 열려요(🔒→🔓)</b>. 섀도잉 한 바퀴를 마치면 <b>🏅 본문 마스터 도장</b>과 +15 XP·연속일이 반영되고, 본문별 진도는 이 기기의 <code>eng_read_*</code>에, 백업/복원/초기화에도 함께 저장돼요. 소리가 안 들리는 상황(아이폰 무음·지하철)이나 이미 엄마와 책으로 읽은 본문은 <b>⚙️ 설정 → 📖 본문 통읽기 (엄마용) → ‘본문 단계 전체 열어두기 (엄마용)’</b>로만 잠금을 열 수 있어요(기본은 꺼짐). <b>5단어 미션(새 단어·복습·다시 타기)을 끝낸 도착 화면 맨 위의 <code>📖 이 단원 본문 통읽기 출발! →</code> 큰 버튼</b>을 누르면 방금 배운 과의 본문 3단계 화면으로 바로 이어져요.</p>
     <h3>단어 데이터</h3>
     <p>0단계(초등 기초 필수, 부록에 없는 기초 단어)와 1단계(교과서 부록 New Words)로 나뉘어 있고, 예문은 모두 교과서 본문·대화문에 실제로 인쇄된 문장이에요.</p>
     <button class="btn primary big close" id="guideClose">닫기</button>
@@ -1515,8 +1522,18 @@ function makeWordChoices(w){
 /* ---- 0) 새 단어 맛보기: 소리를 최소 1번 들어야 출발 버튼이 열림 ---- */
 function renderIntro(node){
   const w = byId[node.id];
-  const heard = !!node.heard;
+  const needEx = !!w.example;
+  if(!needEx) node.exHeard = true;                 // 예문이 없는 4개 단어(then·amazing·sentence·information)는 예문 듣기 자동 통과
+  const wordOk = !!node.wordHeard;
+  const exOk = !needEx || !!node.exHeard;
+  const heard = wordOk && exOk;
+  node.heard = heard;
   const tierLabel = w.tier === 1 ? '1단계 · 교과서 New Words' : '0단계 · 초등 기초 필수';
+  const lockSay = heard ? '✅ 단어 소리와 예문 소리를 다 들었어요! 이제 출발할 수 있어요.'
+    : (!wordOk && needEx && !exOk ? '🔒 단어 듣기와 예문 듣기를 한 번씩 들어야 출발 버튼이 열려요!'
+    : (!wordOk ? '🔒 단어 듣기 버튼을 한 번 눌러 봐!' : '🔒 예문 듣기 버튼도 한 번 눌러 봐!'));
+  const lockBtn = heard ? '알았어요! 출발 →'
+    : (!wordOk ? (needEx && !exOk ? '🔒 단어·예문 듣기를 먼저 해 봐!' : '🔒 단어 듣기를 먼저 해 봐!') : '🔒 예문 듣기도 해야 열려요!');
   viewSession.innerHTML = sessionTop('새 단어 맛보기') + `
     <div class="panel center">
       <div class="q-label">🎧 먼저 귀부터! 소리를 듣고 출발해요</div>
@@ -1533,7 +1550,7 @@ function renderIntro(node){
         <button class="sound-btn" id="btnSayNorm">🔊 듣기 (1.0x)</button>
         <button class="sound-btn slow" id="btnSaySlow">🐢 천천히 (0.7x)</button>
       </div>
-      <div class="say-line ${heard ? '' : 'locked'}" id="sayLine">${heard ? '✅ 소리 들었어요! 이제 출발할 수 있어요.' : '🔒 소리를 한 번 들어야 출발 버튼이 열려요!'}</div>
+      <div class="say-line ${heard ? '' : 'locked'}" id="sayLine">${lockSay}</div>
       ${w.example ? `
       <div class="example-box">
         <div class="en">${highlightExample(w)}</div>
@@ -1544,32 +1561,49 @@ function renderIntro(node){
           <button class="sound-btn small slow" id="btnSayExSlow">🐢 예문 천천히</button>
         </div>
       </div>` : `<div class="note-box">📝 이 단어는 교과서 듣기·영상 활동에서 만나는 단어예요. 소리로 먼저 귀에 익혀 두어요!</div>`}
+      <div class="listen-checks" id="listenChecks">
+        <span class="lc-item ${wordOk ? 'ok' : ''}" id="lcWord">${wordOk ? '✓' : '○'} 단어 듣기</span>
+        <span class="lc-item ${exOk ? 'ok' : ''}" id="lcEx">${needEx ? ((exOk ? '✓' : '○') + ' 예문 듣기') : '✓ 예문 없는 단어'}</span>
+      </div>
       <div class="go-wrap">
-        <button class="btn-go ${heard ? 'unlocked' : 'locked'}" id="btnStart" ${heard ? '' : 'disabled'} aria-disabled="${heard ? 'false' : 'true'}">${heard ? '알았어요! 출발 →' : '🔒 소리를 먼저 들어 봐!'}</button>
+        <button class="btn-go ${heard ? 'unlocked' : 'locked'}" id="btnStart" ${heard ? '' : 'disabled'} aria-disabled="${heard ? 'false' : 'true'}">${lockBtn}</button>
       </div>
     </div>`;
   bindSessBack();
-  const unlock = ()=>{
-    if(!node.heard){
-      node.heard = true;
-      const b = document.getElementById('btnStart');
-      if(b){
-        b.disabled = false;
-        b.classList.remove('locked'); b.classList.add('unlocked');
-        b.textContent = '알았어요! 출발 →';
-        b.setAttribute('aria-disabled', 'false');
-      }
-      const sl = document.getElementById('sayLine');
-      if(sl){ sl.classList.remove('locked'); sl.textContent = '✅ 소리 들었어요! 이제 출발할 수 있어요.'; }
-      celebrate(1);
+  const syncIntro = (wOk, eOk, ready)=>{
+    const b = document.getElementById('btnStart');
+    if(b){
+      b.disabled = !ready;
+      b.classList.toggle('locked', !ready);
+      b.classList.toggle('unlocked', ready);
+      b.setAttribute('aria-disabled', ready ? 'false' : 'true');
+      b.textContent = ready ? '알았어요! 출발 →'
+        : (!wOk ? (needEx && !eOk ? '🔒 단어·예문 듣기를 먼저 해 봐!' : '🔒 단어 듣기를 먼저 해 봐!') : '🔒 예문 듣기도 해야 열려요!');
     }
+    const sl = document.getElementById('sayLine');
+    if(sl){
+      sl.classList.toggle('locked', !ready);
+      sl.textContent = ready ? '✅ 단어 소리와 예문 소리를 다 들었어요! 이제 출발할 수 있어요.'
+        : (!wOk && needEx && !eOk ? '🔒 단어 듣기와 예문 듣기를 한 번씩 들어야 출발 버튼이 열려요!'
+        : (!wOk ? '🔒 단어 듣기 버튼을 한 번 눌러 봐!' : '🔒 예문 듣기 버튼도 한 번 눌러 봐!'));
+    }
+    const lw = document.getElementById('lcWord'); if(lw){ lw.classList.toggle('ok', wOk); lw.textContent = (wOk ? '✓' : '○') + ' 단어 듣기'; }
+    const le = document.getElementById('lcEx'); if(le){ le.classList.toggle('ok', eOk); le.textContent = needEx ? ((eOk ? '✓' : '○') + ' 예문 듣기') : '✓ 예문 없는 단어'; }
   };
-  document.getElementById('btnSayNorm').addEventListener('click', ()=>{ speakWord(w.word, false); unlock(); });
-  document.getElementById('btnSaySlow').addEventListener('click', ()=>{ speakWord(w.word, true); unlock(); });
-  const ex = document.getElementById('btnSayExNorm'); if(ex) ex.addEventListener('click', ()=>speak(w.example, {lang:'en-US', rate:0.95}));
-  const exs = document.getElementById('btnSayExSlow'); if(exs) exs.addEventListener('click', ()=>speak(w.example, {lang:'en-US', rate:0.72}));
+  const touch = ()=>{
+    const was = !!node.heard;
+    const wOk = !!node.wordHeard, eOk = !needEx || !!node.exHeard;
+    const ready = wOk && eOk;
+    node.heard = ready;
+    syncIntro(wOk, eOk, ready);
+    if(ready && !was) celebrate(1);
+  };
+  document.getElementById('btnSayNorm').addEventListener('click', ()=>{ speakWord(w.word, false); if(!node.wordHeard){ node.wordHeard = true; touch(); } });
+  document.getElementById('btnSaySlow').addEventListener('click', ()=>{ speakWord(w.word, true); if(!node.wordHeard){ node.wordHeard = true; touch(); } });
+  const ex = document.getElementById('btnSayExNorm'); if(ex) ex.addEventListener('click', ()=>{ speak(w.example, {lang:'en-US', rate:0.95}); if(!node.exHeard){ node.exHeard = true; touch(); } });
+  const exs = document.getElementById('btnSayExSlow'); if(exs) exs.addEventListener('click', ()=>{ speak(w.example, {lang:'en-US', rate:0.72}); if(!node.exHeard){ node.exHeard = true; touch(); } });
   document.getElementById('btnStart').addEventListener('click', ()=>{
-    if(!node.heard){ toast('먼저 🔊 듣기 버튼을 눌러 소리를 들어 봐요!'); return; }
+    if(!node.heard){ toast(!node.wordHeard ? '먼저 🔊 단어 듣기 버튼을 눌러 소리를 들어 봐요!' : '예문 듣기 버튼도 한 번 눌러 봐요! 🔊'); return; }
     advance();
   });
   // 자동 재생은 시도만 해요 (아이폰에서 막혀도 버튼은 잠금 유지 → 직접 들어야 열려요)
@@ -2012,6 +2046,8 @@ function finishSession(){
       </div>
       <p style="font-size:15px">${S.missed.size ? ('헷갈린 단어 ' + S.missed.size + '개는 내일 다시 만나요.') : '이번 단어는 모두 잘 기억했어요!'}</p>
       <div class="finish-btns">
+        <button class="btn primary big go-read" id="btnFinishRead">📖 이 단원 본문 통읽기 출발! →</button>
+        <div class="finish-read-sub" id="finishReadSub"></div>
         <button class="btn ghost big" id="btnBonus">🧩 보너스 도전! 스펠링 블록</button>
         ${S.type === 'new' ? '<button class="btn primary big" id="btnMoreNew">다음 새 단어 5개 더 탈까? (선택)</button>' : ''}
         <button class="btn big ok" id="btnFinishHome">🏠 홈으로</button>
@@ -2019,6 +2055,15 @@ function finishSession(){
     </div>`;
   bindSessBack();
   document.getElementById('btnFinishHome').addEventListener('click', backHome);
+  const rdLesson = finishReadingLesson();
+  const frs = document.getElementById('finishReadSub');
+  if(frs){
+    const rps = READINGS.filter(p=> p.lesson === rdLesson);
+    const rn = rps.reduce((a, p)=> a + p.sentences.length, 0);
+    frs.textContent = 'Lesson ' + rdLesson + ' 본문 ' + rps.length + '개 (' + rn + '문장) · 🔁 흘려듣기 → 🗣️ 따라 읽기 → 👤 섀도잉';
+  }
+  const frb = document.getElementById('btnFinishRead');
+  if(frb) frb.addEventListener('click', ()=> openReadingForLesson(rdLesson));
   document.getElementById('btnBonus').addEventListener('click', ()=>{ S.bonusIdx = 0; renderBonus(); });
   const more = document.getElementById('btnMoreNew');
   if(more) more.addEventListener('click', ()=>{
@@ -3226,6 +3271,27 @@ function rdFinishShadow(){
   RS.mastered = true; RS.justMastered = true;
   SFX.fanfare(); celebrate(3);
   renderReadingPlayer();
+}
+
+/* ---- 📖 도착 화면에서 이 단원 본문 통읽기로 바로 이어 가기 ---- */
+function finishReadingLesson(){
+  if(!S) return 1;
+  if(typeof S.lesson === 'number' && S.lesson >= 1) return S.lesson;
+  const counts = {};
+  (S.words || []).forEach(w=>{ counts[w.lesson] = (counts[w.lesson] || 0) + 1; });
+  let best = null, bestN = 0;
+  Object.keys(counts).map(Number).sort((a, b)=> a - b).forEach(l=>{ if(counts[l] > bestN){ best = l; bestN = counts[l]; } });
+  return best || 1;
+}
+function openReadingForLesson(lesson){
+  const ps = READINGS.filter(p=> p.lesson === lesson);
+  if(!ps.length){ openReading(); return; }
+  const next = ps.filter(p=> !getRead(p.id).shadowDone)[0] || ps[0];
+  S = null; stopSpeak(); hideFeedback();
+  rdStopAll(); RS = null;
+  renderReadingList();
+  showOnly(viewReading);
+  openReadingPassage(next.id);
 }
 
 /* ================= 설정 ================= */
