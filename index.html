@@ -466,7 +466,7 @@ body.fb-open .spell-panel{padding-bottom:34px}
 .map-tip{font-size:12.5px; color:var(--ink-soft); text-align:center; margin:8px 2px 0; line-height:1.5}
 
 /* ============================================================
-   📖 본문 통읽기 (3단계 잠금: 흘려듣기 → 따라 읽기 → 섀도잉) · 2026-12-23 v5
+   📖 본문 통읽기 (3단계 잠금: 흘려듣기 → 따라 읽기 → 섀도잉 · 따라 읽기 내 목소리 녹음 듣기 v7) · 2026-12-23
    ============================================================ */
 .rd-intro{background:#fff; border-radius:22px; box-shadow:var(--shadow); padding:14px 16px; margin-top:8px; font-size:14px; color:var(--ink-soft); line-height:1.55}
 .rd-intro b{color:var(--navy)}
@@ -501,6 +501,18 @@ body.fb-open .spell-panel{padding-bottom:34px}
 .rd-chip.cur{box-shadow:inset 0 0 0 3px var(--primary), 0 4px 0 rgba(61,111,224,.16)}
 
 .rd-panel{background:#fff; border-radius:24px; box-shadow:var(--shadow); padding:14px 14px 16px; border:2px solid #EAF0FD}
+/* v7: 조작 버튼(재생·속도·한글 해석·마이크·내 목소리·다음/완료)을 예문 위로 올리고 스크롤해도 위에 compact하게 고정 */
+.rd-controls{position:sticky; top:0; z-index:20; background:#FFFDF6; margin:8px -8px 8px; padding:8px 8px 6px; border-radius:0 0 18px 18px; box-shadow:0 4px 10px rgba(31,42,68,.12)}
+.rd-controls .rd-ctrl{margin-top:0}
+.rd-controls .rd-opt-row{margin-top:8px}
+.rd-controls .rd-progress{margin-top:4px}
+.rd-controls .rd-bubble{margin-top:8px; padding:8px 10px}
+.rd-controls .rd-mic-btn{min-height:64px; margin-top:6px; font-size:20px; padding:10px 12px}
+.rd-controls .rd-voice-row{margin-top:8px}
+.rd-controls .rd-voice-btn{min-height:46px; font-size:15px; padding:8px 6px}
+.rd-controls .rd-done-note{margin-top:8px}
+/* body의 overflow-x:hidden은 sticky를 막을 수 있어서, clip 지원 브라우저(Chrome 90+/Safari 16+)에서는 scroll container를 만들지 않는 clip으로 전환 */
+@supports (overflow: clip){ html, body{ overflow-x:clip } }
 .rd-stg-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px}
 .rd-stg-head b{font-size:17px}
 .rd-stg-desc{font-size:13.5px; color:var(--ink-soft); line-height:1.5}
@@ -550,6 +562,12 @@ body.fb-open .spell-panel{padding-bottom:34px}
 .rd-mic-msg.retry{color:#8A5A0A}
 .rd-mic-msg.listening{color:#A9540B}
 .rd-mic-note{margin-top:8px; font-size:14px; font-weight:700; color:var(--navy); background:#EEF3FF; border-radius:14px; padding:9px 10px; line-height:1.45}
+/* v7: 내 목소리 녹음 듣기 · 원어민 발음 나란히 비교 버튼 (메모리에만, 저장·전송 없음) */
+.rd-voice-row{display:flex; gap:8px; margin-top:10px}
+.rd-voice-btn{flex:1; min-width:0; border:none; border-radius:16px; min-height:52px; padding:10px 8px; font-size:16px; font-weight:800; background:#fff; color:var(--navy); box-shadow:inset 0 0 0 2px #B05CE6}
+.rd-voice-btn.playing{background:#7C3ACB; color:#fff; box-shadow:0 5px 0 #5E2AA0}
+.rd-voice-btn:active{transform:translateY(2px); box-shadow:none}
+.rd-voice-note{margin-top:8px; font-size:12.5px; font-weight:700; color:#7C3ACB; background:#F7EEFF; border-radius:14px; padding:8px 10px; line-height:1.4}
 .rd-skip-link{display:block; margin:6px auto 0; border:none; background:none; font-size:13px; font-weight:700; color:#9AA6BC; text-decoration:underline; padding:8px 12px}
 .rd-done-note{margin-top:12px; background:var(--ok-soft); border-radius:18px; padding:12px 14px; text-align:center}
 .rd-done-note b{display:block; font-size:16.5px; color:#0E7A54; margin-bottom:8px}
@@ -570,7 +588,7 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
 .field input{font-size:20px}
 .keypad button, .block, .block-choice, .build-blk, .build-ans, .choice, .match-btn, .ox-btn, .trans-choice,
 .icon-btn, .mission-btn, .today-go, .menu-pill, .map-back, .sound-btn, .btn, .btn-go, .fb-go, .fb-replay, .p-say-btn, .chip, .toggle,
-.rd-item, .rd-btn, .rd-chip, .rd-schip, .rd-mic-btn, .rd-skip-link{
+.rd-item, .rd-btn, .rd-chip, .rd-schip, .rd-mic-btn, .rd-voice-btn, .rd-skip-link{
   touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent}
 </style>
 </head>
@@ -709,8 +727,8 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
     </ul>
     <h3>🏆 상원중 수행평가 대비 (2026학년도 1학기 공시 기준)</h3>
     <p>상원중 2026학년도 1학기 영어과 교수·학습 및 평가 운영계획(p.6)에 따르면 1학년은 <b>정기시험 0% · 수행평가 100%</b>이고, 영역별 배점은 듣기 20 · 쓰기 40 · 말하기 20 · 읽기 20이에요. 공시된 5개 평가를 교과서 Lesson 1~4 실제 문장으로 연습하는 미션은 홈 아래 <b>🏆 수행평가</b> 메뉴(완료 배지 N/5)에 있어요: 3월 말하기(자신에게 가장 소중한 대상 소개, L1) · 4월 쓰기(Be동사·일반동사, L1) · 5월 말하기(지난 주말에 했었던 일, L3) · 6월 쓰기(동명사 ~ing 포함, L4) · 7월 읽기(친숙한 주제 글 읽고 내용 이해, L1~4). <b>2027학년도 세부 주제는 조금 달라질 수 있어요.</b> 미션을 끝내면 별 도장(⭐)과 점수가 이 기기에 저장돼요.</p>
-    <h3>📖 본문 통읽기 (3단계 잠금 · v6)</h3>
-    <p>홈 아래 <b>📖 본문 통읽기</b>를 누르면 교과서 1~4과 Reading 본문 전체(<b>15개 본문 · 106문장</b>)를 세 단계로 통째로 읽어요: <b>① 🔁 흘려듣기</b>(지금 읽는 문장이 노란 테두리로 표시되고, 그 안의 <b>단어 하나씩 노란색</b>이 소리를 따라가며 끊김 없이 연속 재생 · 기본 0.7x, 0.85x/1.0x 선택 · 한글 해석 보기/숨기기) → <b>② 🗣️ 따라 읽기</b>(한 문장을 듣고 나면 <b>🎤 눌러서 따라 읽기!</b> 큰 버튼이 떠요. 버튼을 누르고 소리 내서 읽으면 갤럭시 크롬/사파리 음성 인식이 내가 읽은 말을 화면에 보여 주고, 문장 속 단어를 45% 이상 알아들으면 “잘 읽었어요! 🎤✨” + 띠링! 하고 다음 문장으로 넘어가요 · 기본 0.7x, 0.85x/1.0x 선택. 마이크를 못 쓰는 기기이거나 2번 넘게 못 알아들으면 “소리 내서 읽었어요! 다음 ▶” 버튼과 작은 ‘이번 문장 건너뛰기’가 열려 절대 갇히지 않아요) → <b>③ 👤 섀도잉</b>(0.7x 느린 속도가 기본, 0.85x/1.0x 선택 · 노란 단어 표시를 따라 소리와 동시에 읽기). <b>앞 단계를 끝내야 다음 단계가 열려요(🔒→🔓)</b>. 섀도잉 한 바퀴를 마치면 <b>🏅 본문 마스터 도장</b>과 +15 XP·연속일이 반영되고, 본문별 진도는 이 기기의 <code>eng_read_*</code>에, 백업/복원/초기화에도 함께 저장돼요. 소리가 안 들리는 상황(폰 무음·지하철)이나 이미 엄마와 책으로 읽은 본문은 <b>⚙️ 설정 → 📖 본문 통읽기 (엄마용) → ‘본문 단계 전체 열어두기 (엄마용)’</b>로만 잠금을 열 수 있어요(기본은 꺼짐). <b>5단어 미션(새 단어·복습·다시 타기)을 끝낸 도착 화면 맨 위의 <code>📖 이 단원 본문 통읽기 출발! →</code> 큰 버튼</b>을 누르면 방금 배운 과의 본문 3단계 화면으로 바로 이어져요. (갤럭시 크롬 기준으로 확인했어요. 홈 화면에 추가하면 앱처럼 열려요.)</p>
+    <h3>📖 본문 통읽기 (3단계 잠금 · v7)</h3>
+    <p>홈 아래 <b>📖 본문 통읽기</b>를 누르면 교과서 1~4과 Reading 본문 전체(<b>15개 본문 · 106문장</b>)를 세 단계로 통째로 읽어요: <b>① 🔁 흘려듣기</b>(지금 읽는 문장이 노란 테두리로 표시되고, 그 안의 <b>단어 하나씩 노란색</b>이 소리를 따라가며 끊김 없이 연속 재생 · 기본 0.7x, 0.85x/1.0x 선택 · 한글 해석 보기/숨기기) → <b>② 🗣️ 따라 읽기</b>(한 문장을 듣고 나면 <b>🎤 눌러서 따라 읽기!</b> 큰 버튼이 떠요. 버튼을 누르고 소리 내서 읽으면 갤럭시 크롬/사파리 음성 인식이 내가 읽은 말을 화면에 보여 주고, 문장 속 단어를 45% 이상 알아들으면 “잘 읽었어요! 🎤✨” + 띠링! 하고 다음 문장으로 넘어가요 · 기본 0.7x, 0.85x/1.0x 선택. <b>🎙️ 내 목소리도 이 기기 메모리에만 잠깐 녹음</b>돼서 <b>🔊 원어민 발음</b>과 <b>🔊 내 목소리 듣기</b>를 나란히 번갈아 눌러 들어 보며 비교할 수 있어요(서버 전송 0% · 저장 0% · 다음 문장이나 화면을 나갈 때 즉시 삭제, 재생 중에는 ⏹ 멈추기 · 다시 녹음으로 교체 · 녹음이 안 되는 기기에서는 조용히 버튼만 숨김). 마이크를 못 쓰는 기기이거나 2번 넘게 못 알아들으면 “소리 내서 읽었어요! 다음 ▶” 버튼과 작은 ‘이번 문장 건너뛰기’가 열려 절대 갇히지 않아요) → <b>③ 👤 섀도잉</b>(0.7x 느린 속도가 기본, 0.85x/1.0x 선택 · 노란 단어 표시를 따라 소리와 동시에 읽기). <b>앞 단계를 끝내야 다음 단계가 열려요(🔒→🔓)</b>. 섀도잉 한 바퀴를 마치면 <b>🏅 본문 마스터 도장</b>과 +15 XP·연속일이 반영되고, 본문별 진도는 이 기기의 <code>eng_read_*</code>에, 백업/복원/초기화에도 함께 저장돼요. 소리가 안 들리는 상황(폰 무음·지하철)이나 이미 엄마와 책으로 읽은 본문은 <b>⚙️ 설정 → 📖 본문 통읽기 (엄마용) → ‘본문 단계 전체 열어두기 (엄마용)’</b>로만 잠금을 열 수 있어요(기본은 꺼짐). <b>5단어 미션(새 단어·복습·다시 타기)을 끝낸 도착 화면 맨 위의 <code>📖 이 단원 본문 통읽기 출발! →</code> 큰 버튼</b>을 누르면 방금 배운 과의 본문 3단계 화면으로 바로 이어져요. (갤럭시 크롬 기준으로 확인했어요. 홈 화면에 추가하면 앱처럼 열려요.)</p>
     <h3>단어 데이터</h3>
     <p>0단계(초등 기초 필수, 부록에 없는 기초 단어)와 1단계(교과서 부록 New Words)로 나뉘어 있고, 예문은 모두 교과서 본문·대화문에 실제로 인쇄된 문장이에요.</p>
     <button class="btn primary big close" id="guideClose">닫기</button>
@@ -2964,11 +2982,12 @@ function rdStopSoundOnly(){
 function rdStopAll(){
   rdStopSoundOnly();
   rdMicAbort();
+  rdRecRelease();
   if(RS){ rdKillTimer(); RS.playing = false; RS.waiting = false; RS.idx = 0; RS.count = 0; RS.widx = -1; }
 }
 function rdStopPlayback(){
   if(!RS) return;
-  rdKillTimer(); rdStopSoundOnly(); rdMicAbort();
+  rdKillTimer(); rdStopSoundOnly(); rdMicAbort(); rdRecRelease();
   RS.playing = false; RS.waiting = false; RS.count = 0; RS.widx = -1;
   rdPaint();
 }
@@ -3051,6 +3070,15 @@ function rdMicError(code){
   const c = String(code || 'error');
   if(c === 'aborted'){ if(m.state === 'listening'){ m.state = 'ready'; rdPaint(); } return; }
   if(c === 'not-allowed' || c === 'service-not-allowed' || c === 'audio-capture' || c === 'network' || c === 'language-not-supported'){
+    // v7: 녹음과 음성 인식이 마이크를 동시에 잡다가 충돌했을 가능성 → 녹음만 조용히 끄고,
+    //     마이크 버튼을 한 번 더 누르면 녹음 없이 음성 인식만 다시 시도해요.
+    if((c === 'audio-capture' || c === 'not-allowed' || c === 'service-not-allowed') && RDV && RDV.state === 'recording'){
+      rdRecordFail();
+      m.note = '녹음과 마이크가 겹쳐서 녹음 기능을 잠시 껐어요. 마이크 버튼을 한 번 더 눌러 보세요!';
+      m.state = 'ready';
+      rdPaint();
+      return;
+    }
     RS.micDown = true;
     rdMicFallback();
     return;
@@ -3076,6 +3104,168 @@ function rdMicEvaluate(heard){
   if(m.attempts >= 2){ m.fallback = true; m.attempts = 2; }
   rdPaint();
 }
+/* ---- 2단계 따라 읽기 · v7 내 목소리 녹음 & 바로 들어보기 (MediaRecorder) ----
+   개인정보 100% 보호: 서버 전송 0% · localStorage 저장 0%!
+   오직 메모리 Blob → URL.createObjectURL(blob)으로만 재생하고,
+   다음 문장으로 넘어가거나 화면을 나가면 URL.revokeObjectURL()로 즉시 해제 + 마이크 스트림 트랙(track.stop())도 반드시 끔.
+   갤럭시 크롬/아이폰 사파리에서 SpeechRecognition과 마이크를 동시에 잡다가 실패해도
+   절대 에러로 멈추지 않고 조용히 녹음 기능만 끄고(rdRecordSupported=false) 음성 인식은 그대로 동작해요. */
+let RDV = null;                 // 이번 문장의 내 목소리 녹음 상태 (메모리에만!)
+let rdRecordSupported = true;   // 녹음 API 미지원·권한 거부·예외 시 false → 녹음 버튼만 조용히 숨김
+
+function rdRecordApiOk(){
+  if(typeof window === 'undefined') return false;
+  const n = (typeof navigator !== 'undefined') ? navigator : window.navigator;
+  return !!window.MediaRecorder && !!(n && n.mediaDevices && typeof n.mediaDevices.getUserMedia === 'function');
+}
+function rdRecordPickMime(){
+  try{
+    const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+    const MR = window.MediaRecorder;
+    if(MR && typeof MR.isTypeSupported === 'function'){
+      for(let i = 0; i < types.length; i++){ if(MR.isTypeSupported(types[i])) return types[i]; }
+    }
+  }catch(e){}
+  return '';
+}
+function rdRecNew(){ return { state:'idle', chunks:[], blob:null, url:null, stream:null, rec:null, mime:'', audio:null }; }
+function rdRecTrackStop(v){
+  try{
+    if(v && v.stream && typeof v.stream.getTracks === 'function'){
+      const ts = v.stream.getTracks();
+      for(let i = 0; i < ts.length; i++){ try{ if(ts[i] && typeof ts[i].stop === 'function') ts[i].stop(); }catch(e){} }
+    }
+  }catch(e){}
+  if(v) v.stream = null;
+}
+function rdRecAudioStop(v){
+  try{
+    if(v && v.audio){ v.audio.onended = null; v.audio.onerror = null; try{ v.audio.pause(); }catch(e){} }
+  }catch(e){}
+  if(v) v.audio = null;
+}
+function rdRecKill(v){
+  if(!v) return;
+  try{
+    if(v.rec){
+      v.rec.ondataavailable = null; v.rec.onstop = null; v.rec.onerror = null;
+      try{ if(v.rec.state !== 'inactive' && typeof v.rec.stop === 'function') v.rec.stop(); }catch(e){}
+    }
+  }catch(e){}
+  v.rec = null;
+  rdRecAudioStop(v);
+  rdRecTrackStop(v);
+  try{ if(v.url){ URL.revokeObjectURL(v.url); v.url = null; } }catch(e){}
+  v.blob = null; v.chunks = []; v.state = 'idle';
+}
+function rdRecRelease(){
+  const v = RDV;
+  RDV = null;
+  rdRecKill(v);
+}
+function rdRecordFail(){
+  // 조용히 녹음 기능만 끔 — 예외를 밖으로 던지지 않아요 (음성 인식·앱은 그대로!)
+  rdRecordSupported = false;
+  rdRecRelease();
+  try{ if(RS) rdPaint(); }catch(e){}
+}
+function rdRecStart(){
+  if(!RS || RS.stage !== 2) return;
+  if(!rdRecordSupported) return;
+  if(!rdRecordApiOk()){ rdRecordFail(); return; }
+  rdRecRelease();                       // 이전 녹음(있으면)은 즉시 해제하고 새 녹음으로 깔끔히 교체
+  const v = RDV = rdRecNew();
+  v.state = 'starting';
+  v.mime = rdRecordPickMime();
+  let p;
+  try{ p = navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch(e){ if(RDV === v) rdRecordFail(); return; }
+  if(!p || typeof p.then !== 'function'){ if(RDV === v) rdRecordFail(); return; }
+  const onStream = (stream)=>{
+    if(RDV !== v){
+      try{ if(stream && stream.getTracks) stream.getTracks().forEach(t=>{ try{ t.stop(); }catch(e){} }); }catch(e){}
+      return;
+    }
+    if(!stream){ rdRecordFail(); return; }
+    v.stream = stream;
+    let mr = null;
+    try{
+      if(v.mime){ try{ mr = new window.MediaRecorder(stream, { mimeType: v.mime }); }catch(e){ mr = null; } }
+      if(!mr){ mr = new window.MediaRecorder(stream); }
+    }catch(e){ rdRecordFail(); return; }
+    v.rec = mr;
+    try{
+      mr.ondataavailable = (ev)=>{ try{ if(ev && ev.data && (ev.data.size === undefined || ev.data.size > 0)) v.chunks.push(ev.data); }catch(e){} };
+      mr.onerror = ()=>{ if(RDV === v) rdRecordFail(); };
+      mr.onstop = ()=>{
+        rdRecTrackStop(v);             // 녹음이 끝나면 마이크 스트림 트랙도 바로 끔
+        if(RDV !== v) return;
+        v.rec = null;
+        let blob = null;
+        try{ if(v.chunks.length > 0 && typeof Blob === 'function') blob = new Blob(v.chunks, { type: v.mime || (mr && mr.mimeType) || 'audio/webm' }); }catch(e){ blob = null; }
+        if(v.chunks.length > 0 && blob && blob.size > 0){
+          v.blob = blob;
+          try{ v.url = URL.createObjectURL(blob); }catch(e){ v.url = null; }
+          v.state = v.url ? 'ready' : 'idle';
+        } else {
+          v.state = 'idle';
+        }
+        try{ if(RS) rdPaint(); }catch(e){}
+      };
+      mr.start();
+      v.state = 'recording';
+    }catch(e){ rdRecordFail(); return; }
+    try{ if(RS) rdPaint(); }catch(e){}
+  };
+  const onErr = ()=>{ if(RDV === v) rdRecordFail(); };
+  try{ p.then(onStream, onErr); }
+  catch(e){ if(RDV === v) rdRecordFail(); }
+}
+function rdRecStop(){
+  const v = RDV;
+  if(!v || !v.rec) return;
+  try{ if(v.rec.state !== 'inactive' && typeof v.rec.stop === 'function') v.rec.stop(); }catch(e){ /* 녹음이 안 끝나도 앱·음성 인식은 그대로 */ }
+}
+function rdVoiceHas(){
+  return !!(RDV && RDV.url && (RDV.state === 'ready' || RDV.state === 'playing'));
+}
+function rdVoicePlay(){
+  const v = RDV;
+  if(!v || !v.url || v.state !== 'ready') return;
+  try{
+    if(!v.audio){
+      v.audio = new Audio(v.url);
+      v.audio.onended = ()=>{ if(RDV === v){ v.state = 'ready'; try{ if(RS) rdPaint(); }catch(e){} } };
+      v.audio.onerror = ()=>{ if(RDV === v){ v.state = 'ready'; try{ if(RS) rdPaint(); }catch(e){} } };
+    }
+    try{ v.audio.currentTime = 0; }catch(e){}
+    v.state = 'playing';
+    const pr = v.audio.play();
+    if(pr && typeof pr.catch === 'function') pr.catch(()=>{ if(RDV === v){ v.state = 'ready'; try{ if(RS) rdPaint(); }catch(e){} } });
+  }catch(e){
+    v.state = 'ready';
+    try{ toast('녹음을 재생할 수 없어요. 다시 녹음해 봐요!'); }catch(e2){}
+  }
+  try{ if(RS) rdPaint(); }catch(e){}
+}
+function rdVoiceStop(){
+  const v = RDV;
+  if(!v) return;
+  try{ if(v.audio && typeof v.audio.pause === 'function') v.audio.pause(); }catch(e){}
+  if(v.state === 'playing') v.state = 'ready';
+  try{ if(RS) rdPaint(); }catch(e){}
+}
+function rdVoiceToggle(){
+  if(!RDV) return;
+  if(RDV.state === 'playing') rdVoiceStop(); else rdVoicePlay();
+}
+function rdNativeReplay(){
+  if(!RS || RS.stage !== 2 || !RS.waiting) return;
+  const s = RS.p.sentences[RS.idx];
+  if(!s) return;
+  if(RDV && RDV.state === 'playing') rdVoiceStop();
+  rdSpeak(s.en, RS.speed1, ()=>{});
+}
 function rdMicStart(){
   if(!RS || RS.stage !== 2 || !RS.waiting) return;
   const m = RS.mic;
@@ -3086,7 +3276,7 @@ function rdMicStart(){
   let rec;
   try{ rec = new SR(); }catch(e){ rdMicError('start-failed'); return; }
   m.rec = rec;
-  m.state = 'listening'; m.heard = ''; m.interim = ''; m.finalText = '';
+  m.state = 'listening'; m.heard = ''; m.interim = ''; m.finalText = ''; m.note = '';
   rdPaint();
   let settled = false;
   const finish = (text, errCode)=>{
@@ -3094,9 +3284,10 @@ function rdMicStart(){
     settled = true;
     if(m.rec === rec) m.rec = null;
     try{ rec.onresult = null; rec.onerror = null; rec.onend = null; }catch(e){}
-    if(!RS || RS.stage !== 2 || !RS.waiting || RS.mic !== m) return;
-    if(errCode){ rdMicError(errCode); return; }
+    if(!RS || RS.stage !== 2 || !RS.waiting || RS.mic !== m){ rdRecStop(); return; }
+    if(errCode){ rdMicError(errCode); rdRecStop(); return; }
     rdMicEvaluate(text || m.finalText || m.heard || '');
+    rdRecStop();   // v7: 음성 인식이 끝나면 내 목소리 녹음도 마무리 → Blob → “🔊 내 목소리 듣기”
   };
   rec.lang = 'en-US';
   rec.interimResults = true;
@@ -3124,6 +3315,8 @@ function rdMicStart(){
   rec.onerror = (ev)=>{ finish('', (ev && ev.error) || 'error'); };
   rec.onend = ()=>{ finish(m.finalText || m.heard || '', null); };
   try{ rec.start(); }catch(e){ finish('', 'start-failed'); }
+  // v7: 같은 버튼으로 내 목소리도 메모리에만 잠깐 녹음 (녹음이 실패해도 음성 인식은 그대로!)
+  if(!settled) rdRecStart();
 }
 function rdStageName(s){ return s === 1 ? '🔁 흘려듣기' : (s === 2 ? '🗣️ 따라 읽기' : '👤 섀도잉'); }
 function rdStageFull(s){ return s === 1 ? '🔁 1단계 · 흘려듣기' : (s === 2 ? '🗣️ 2단계 · 따라 읽기 (Listen & Repeat)' : '👤 3단계 · 섀도잉 (Shadowing)'); }
@@ -3238,74 +3431,85 @@ function renderReadingPlayer(){
       body = `<div class="rd-panel" id="rdPanel">
           <div class="rd-stg-head"><b>${rdStageFull(1)}</b></div>
           <div class="rd-stg-desc">지금 읽는 문장 안에서 <b>단어 하나씩 노란색</b>이 소리를 따라가요. 귀를 편하게 열고 처음부터 끝까지 들어 봐요 🎧</div>
+          <div class="rd-controls" id="rdControls">
+            <div class="rd-ctrl">
+              <button class="rd-btn primary" id="btnRdPlay1">▶ 흘려듣기 시작</button>
+              <button class="rd-btn ghost" id="btnRdStop1">⏹ 멈춤</button>
+            </div>
+            <div class="rd-opt-row">
+              <span class="rd-opt-lbl">속도</span>
+              <button class="rd-schip ${RS.speed1 === 0.7 ? 'on' : ''}" id="rdSpeed1a">🐢 0.7x</button>
+              <button class="rd-schip ${RS.speed1 === 0.85 ? 'on' : ''}" id="rdSpeed1b">0.85x</button>
+              <button class="rd-schip ${RS.speed1 === 1 ? 'on' : ''}" id="rdSpeed1c">1.0x</button>
+              ${koBtn('btnRdKo1')}
+            </div>
+            <div class="rd-progress" id="rdProgress">0 / ${n} 문장</div>
+            <div class="rd-done-note ${r.listenDone ? '' : 'hidden'}" id="rdDone1">
+              <b>✅ 1단계 흘려듣기 완료! 2단계가 열렸어요 🔓</b>
+              <button class="rd-btn ok" id="btnRdGo2">🗣️ 2단계 따라 읽기로 →</button>
+            </div>
+            <button class="rd-btn warm" id="btnRdListenDone" ${done ? '' : 'disabled'} style="width:100%; margin-top:10px">${done ? '✅ 다 들었어요! 2단계 열기 →' : '🔒 끝까지 들으면 열려요'}</button>
+          </div>
           ${linesBox}
-          <div class="rd-opt-row">
-            <span class="rd-opt-lbl">속도</span>
-            <button class="rd-schip ${RS.speed1 === 0.7 ? 'on' : ''}" id="rdSpeed1a">🐢 0.7x</button>
-            <button class="rd-schip ${RS.speed1 === 0.85 ? 'on' : ''}" id="rdSpeed1b">0.85x</button>
-            <button class="rd-schip ${RS.speed1 === 1 ? 'on' : ''}" id="rdSpeed1c">1.0x</button>
-            ${koBtn('btnRdKo1')}
-          </div>
-          <div class="rd-ctrl">
-            <button class="rd-btn primary" id="btnRdPlay1">▶ 흘려듣기 시작</button>
-            <button class="rd-btn ghost" id="btnRdStop1">⏹ 멈춤</button>
-          </div>
-          <div class="rd-progress" id="rdProgress">0 / ${n} 문장</div>
-          <div class="rd-done-note ${r.listenDone ? '' : 'hidden'}" id="rdDone1">
-            <b>✅ 1단계 흘려듣기 완료! 2단계가 열렸어요 🔓</b>
-            <button class="rd-btn ok" id="btnRdGo2">🗣️ 2단계 따라 읽기로 →</button>
-          </div>
-          <button class="rd-btn warm" id="btnRdListenDone" ${done ? '' : 'disabled'} style="width:100%; margin-top:10px">${done ? '✅ 다 들었어요! 2단계 열기 →' : '🔒 끝까지 들으면 열려요'}</button>
         </div>`;
     } else if(cur === 2){
       body = `<div class="rd-panel" id="rdPanel">
           <div class="rd-stg-head"><b>${rdStageFull(2)}</b></div>
-          <div class="rd-stg-desc">한 문장을 듣고 나면 <b>🎤 눌러서 따라 읽기!</b> 큰 버튼이 떠요. 소리 내어 읽으면 내가 읽은 말이 화면에 보이고, 잘 읽었을 때 다음 문장으로 넘어가요 🗣️</div>
-          <div class="rd-bubble ${RS.waiting ? 'show' : ''}" id="rdBubble">
-            <div class="rd-bubble-txt" id="rdBubbleTxt">따라 읽어 봐요! 🗣️</div>
-            <div class="rd-now" id="rdNow"></div>
-            <button class="rd-mic-btn" id="btnRdMic">🎤 눌러서 따라 읽기!</button>
-            <div class="rd-mic-heard hidden" id="rdMicHeard"></div>
-            <div class="rd-mic-msg" id="rdMicMsg"></div>
-            <div class="rd-mic-note hidden" id="rdMicNote"></div>
+          <div class="rd-stg-desc">한 문장을 듣고 나면 <b>🎤 눌러서 따라 읽기!</b> 큰 버튼이 떠요. 소리 내어 읽으면 내가 읽은 말이 화면에 보이고, 잘 읽었을 때 다음 문장으로 넘어가요 🗣️<br>🎙️ <b>내 목소리도 잠깐 녹음</b>돼서 <b>🔊 원어민 발음</b>과 <b>🔊 내 목소리 듣기</b>를 번갈아 들으며 비교할 수 있어요 (저장·전송 없이 이 화면에서만!).</div>
+          <div class="rd-controls" id="rdControls">
+            <div class="rd-ctrl">
+              <button class="rd-btn primary" id="btnRdPlay2">▶ 따라 읽기 시작</button>
+              <button class="rd-btn ghost" id="btnRdStop2">⏹ 멈춤</button>
+            </div>
+            <div class="rd-opt-row">
+              <span class="rd-opt-lbl">속도</span>
+              <button class="rd-schip ${RS.speed1 === 0.7 ? 'on' : ''}" id="rdSpeed2a">🐢 0.7x</button>
+              <button class="rd-schip ${RS.speed1 === 0.85 ? 'on' : ''}" id="rdSpeed2b">0.85x</button>
+              <button class="rd-schip ${RS.speed1 === 1 ? 'on' : ''}" id="rdSpeed2c">1.0x</button>
+              ${koBtn('btnRdKo2')}
+            </div>
+            <div class="rd-bubble ${RS.waiting ? 'show' : ''}" id="rdBubble">
+              <div class="rd-bubble-txt" id="rdBubbleTxt">따라 읽어 봐요! 🗣️</div>
+              <div class="rd-now" id="rdNow"></div>
+              <button class="rd-mic-btn" id="btnRdMic">🎤 눌러서 따라 읽기!</button>
+              <div class="rd-mic-heard hidden" id="rdMicHeard"></div>
+              <div class="rd-mic-msg" id="rdMicMsg"></div>
+              <div class="rd-mic-note hidden" id="rdMicNote"></div>
+              <div class="rd-voice-row">
+                <button class="rd-voice-btn hidden" id="btnRdNative">🔊 원어민 발음 (0.7x)</button>
+                <button class="rd-voice-btn hidden" id="btnRdMyVoice">🔊 내 목소리 듣기</button>
+              </div>
+              <div class="rd-voice-note hidden" id="rdVoiceNote">🎙️ 내 목소리는 이 기기 메모리에만 잠깐 담아 두고, 저장하거나 보내지 않아요.</div>
+            </div>
+            <button class="rd-btn warm" id="btnRdRepeatNext" disabled style="width:100%; margin-top:10px">읽었어요! 다음 ▶</button>
+            <button class="rd-skip-link hidden" id="btnRdSkip">이번 문장 건너뛰기</button>
+            <div class="rd-progress" id="rdProgress">0 / ${n} 문장</div>
+            <div class="rd-done-note ${r.repeatDone ? '' : 'hidden'}" id="rdDone2">
+              <b>✅ 2단계 따라 읽기 완료! 3단계가 열렸어요 🔓</b>
+              <button class="rd-btn ok" id="btnRdGo3">👤 3단계 섀도잉으로 →</button>
+            </div>
           </div>
           ${linesBox}
-          <div class="rd-opt-row">
-            <span class="rd-opt-lbl">속도</span>
-            <button class="rd-schip ${RS.speed1 === 0.7 ? 'on' : ''}" id="rdSpeed2a">🐢 0.7x</button>
-            <button class="rd-schip ${RS.speed1 === 0.85 ? 'on' : ''}" id="rdSpeed2b">0.85x</button>
-            <button class="rd-schip ${RS.speed1 === 1 ? 'on' : ''}" id="rdSpeed2c">1.0x</button>
-            ${koBtn('btnRdKo2')}
-          </div>
-          <div class="rd-ctrl">
-            <button class="rd-btn primary" id="btnRdPlay2">▶ 따라 읽기 시작</button>
-            <button class="rd-btn ghost" id="btnRdStop2">⏹ 멈춤</button>
-          </div>
-          <button class="rd-btn warm" id="btnRdRepeatNext" disabled style="width:100%; margin-top:10px">읽었어요! 다음 ▶</button>
-          <button class="rd-skip-link hidden" id="btnRdSkip">이번 문장 건너뛰기</button>
-          <div class="rd-progress" id="rdProgress">0 / ${n} 문장</div>
-          <div class="rd-done-note ${r.repeatDone ? '' : 'hidden'}" id="rdDone2">
-            <b>✅ 2단계 따라 읽기 완료! 3단계가 열렸어요 🔓</b>
-            <button class="rd-btn ok" id="btnRdGo3">👤 3단계 섀도잉으로 →</button>
-          </div>
         </div>`;
     } else {
       body = `<div class="rd-panel" id="rdPanel">
           <div class="rd-stg-head"><b>${rdStageFull(3)}</b></div>
           <div class="rd-stg-desc">노란 <b>단어 하나씩</b> 소리를 따라가요. 그 리듬에 맞춰 소리와 동시에 읽어요. 기본은 0.7x 느린 속도! 한 바퀴 다 읽으면 🏅 본문 마스터 도장!</div>
+          <div class="rd-controls" id="rdControls">
+            <div class="rd-ctrl">
+              <button class="rd-btn primary" id="btnRdPlay3">▶ 섀도잉 시작</button>
+              <button class="rd-btn ghost" id="btnRdStop3">⏹ 멈춤</button>
+            </div>
+            <div class="rd-opt-row">
+              <span class="rd-opt-lbl">속도</span>
+              <button class="rd-schip ${RS.speed3 === 0.7 ? 'on' : ''}" id="rdSpeed3a">🐢 0.7x</button>
+              <button class="rd-schip ${RS.speed3 === 0.85 ? 'on' : ''}" id="rdSpeed3b">0.85x</button>
+              <button class="rd-schip ${RS.speed3 === 1 ? 'on' : ''}" id="rdSpeed3c">1.0x</button>
+              ${koBtn('btnRdKo3')}
+            </div>
+            <div class="rd-progress" id="rdProgress">0 / ${n} 문장</div>
+          </div>
           ${linesBox}
-          <div class="rd-opt-row">
-            <span class="rd-opt-lbl">속도</span>
-            <button class="rd-schip ${RS.speed3 === 0.7 ? 'on' : ''}" id="rdSpeed3a">🐢 0.7x</button>
-            <button class="rd-schip ${RS.speed3 === 0.85 ? 'on' : ''}" id="rdSpeed3b">0.85x</button>
-            <button class="rd-schip ${RS.speed3 === 1 ? 'on' : ''}" id="rdSpeed3c">1.0x</button>
-            ${koBtn('btnRdKo3')}
-          </div>
-          <div class="rd-ctrl">
-            <button class="rd-btn primary" id="btnRdPlay3">▶ 섀도잉 시작</button>
-            <button class="rd-btn ghost" id="btnRdStop3">⏹ 멈춤</button>
-          </div>
-          <div class="rd-progress" id="rdProgress">0 / ${n} 문장</div>
         </div>`;
     }
   }
@@ -3374,6 +3578,8 @@ function bindReadingPlayer(){
   on('rdSpeed2c', ()=> rdSetSpeed1(1));
   on('btnRdKo2', ()=> rdToggleKo());
   on('btnRdMic', rdMicStart);
+  on('btnRdMyVoice', rdVoiceToggle);
+  on('btnRdNative', rdNativeReplay);
   on('btnRdSkip', rdSkipSentence);
   on('btnRdRepeatNext', rdRepeatNext);
   on('btnRdGo3', ()=> rdGoStage(3));
@@ -3415,6 +3621,7 @@ function rdPaint(){
   if(now) now.textContent = RS.waiting && p.sentences[RS.idx] ? ('“' + p.sentences[RS.idx].en + '”') : '';
   const nextBtn = document.getElementById('btnRdRepeatNext');
   const micBtn = document.getElementById('btnRdMic');
+  const voiceOn = rdVoiceHas();
   if(RS.stage === 2 && RS.mic){
     const m = RS.mic, st = m.state;
     const showMic = !!RS.waiting && (st === 'ready' || st === 'listening' || st === 'mismatch');
@@ -3422,7 +3629,11 @@ function rdPaint(){
       micBtn.classList.toggle('hidden', !showMic);
       micBtn.classList.toggle('listening', st === 'listening');
       micBtn.disabled = (st === 'listening');
-      micBtn.textContent = st === 'listening' ? '🎙️ 듣는 중… 읽어 보세요!' : (st === 'mismatch' ? '다시 말하기 🎤' : '🎤 눌러서 따라 읽기!');
+      let micLabel = '🎤 눌러서 따라 읽기!';
+      if(st === 'listening') micLabel = '🎙️ 듣는 중… 읽어 보세요!';
+      else if(st === 'mismatch') micLabel = voiceOn ? '🎤 다시 녹음' : '다시 말하기 🎤';
+      else if(st === 'ready' && voiceOn) micLabel = '🎤 다시 녹음';
+      micBtn.textContent = micLabel;
     }
     const heardEl = document.getElementById('rdMicHeard');
     if(heardEl){
@@ -3438,7 +3649,7 @@ function rdPaint(){
     }
     const noteEl = document.getElementById('rdMicNote');
     if(noteEl){
-      const txt = (m.fallback || st === 'fallback') ? '지금 기기에서는 마이크 인식이 어렵네요! 소리 내서 읽고 아래 버튼으로 넘어가요 🙂' : '';
+      const txt = (m.fallback || st === 'fallback') ? '지금 기기에서는 마이크 인식이 어렵네요! 소리 내서 읽고 아래 버튼으로 넘어가요 🙂' : (m.note || '');
       noteEl.textContent = txt;
       noteEl.classList.toggle('hidden', !txt);
     }
@@ -3449,9 +3660,27 @@ function rdPaint(){
     }
     const skipBtn = document.getElementById('btnRdSkip');
     if(skipBtn) skipBtn.classList.toggle('hidden', !(m.attempts >= 2 && !m.ok));
+    /* v7: 내 목소리 듣기(재생 중 ⏹ 멈추기) · 원어민 발음 나란히 비교 · 메모리 보관 안내 */
+    const voiceBtn = document.getElementById('btnRdMyVoice');
+    if(voiceBtn){
+      const showVoice = !!RS.waiting && voiceOn;
+      voiceBtn.classList.toggle('hidden', !showVoice);
+      voiceBtn.classList.toggle('playing', !!(RDV && RDV.state === 'playing'));
+      voiceBtn.textContent = (RDV && RDV.state === 'playing') ? '⏹ 멈추기' : '🔊 내 목소리 듣기';
+    }
+    const nativeBtn = document.getElementById('btnRdNative');
+    if(nativeBtn){
+      nativeBtn.classList.toggle('hidden', !(!!RS.waiting && voiceOn));
+      nativeBtn.textContent = '🔊 원어민 발음 (' + RS.speed1 + 'x)';
+    }
+    const voiceNote = document.getElementById('rdVoiceNote');
+    if(voiceNote) voiceNote.classList.toggle('hidden', !(!!RS.waiting && voiceOn));
   } else {
     if(micBtn) micBtn.classList.add('hidden');
     if(nextBtn) nextBtn.disabled = true;
+    const voiceBtn = document.getElementById('btnRdMyVoice'); if(voiceBtn) voiceBtn.classList.add('hidden');
+    const nativeBtn = document.getElementById('btnRdNative'); if(nativeBtn) nativeBtn.classList.add('hidden');
+    const voiceNote = document.getElementById('rdVoiceNote'); if(voiceNote) voiceNote.classList.add('hidden');
   }
   const play1 = document.getElementById('btnRdPlay1');
   if(play1) play1.textContent = (RS.playing && RS.stage === 1) ? '⏳ 흘려듣는 중…' : '▶ 흘려듣기 시작';
@@ -3501,7 +3730,7 @@ function rdFinishListen(){
 function rdStart2(){
   if(!RS) return;
   if(!readStageState(RS.p, 2).open){ toast('🔒 1단계 흘려듣기를 먼저 끝내면 열려요!'); return; }
-  rdKillTimer(); rdStopSoundOnly(); rdMicAbort();
+  rdKillTimer(); rdStopSoundOnly(); rdMicAbort(); rdRecRelease();
   RS.stage = 2; RS.playing = true; RS.waiting = false; RS.idx = 0; RS.count = 0; RS.reachedEnd = false;
   RS.mic = null; RS.micDown = false; RS.widx = -1;
   rdPaint();
@@ -3525,14 +3754,14 @@ function rdRepeatNext(){
   if(!RS || RS.stage !== 2 || !RS.playing || !RS.waiting) return;
   const m = RS.mic;
   if(!m || !(m.ok || m.fallback)) return;
-  rdMicAbort(); rdKillTimer();
+  rdMicAbort(); rdRecRelease(); rdKillTimer();
   RS.waiting = false; RS.idx++;
   rdPaint();
   RS.timer = setTimeout(rdStep2, 200);
 }
 function rdSkipSentence(){
   if(!RS || RS.stage !== 2 || !RS.playing || !RS.waiting) return;
-  rdMicAbort(); rdKillTimer();
+  rdMicAbort(); rdRecRelease(); rdKillTimer();
   RS.waiting = false; RS.idx++;
   rdPaint();
   RS.timer = setTimeout(rdStep2, 200);
@@ -3751,6 +3980,8 @@ buildKeypad(); renderPinDots();
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
 }
+// v7: 화면을 닫거나 앱을 벗어날 때도 내 목소리 녹음(메모리 Blob·objectUrl·마이크 트랙)을 즉시 해제
+window.addEventListener('pagehide', ()=>{ try{ rdRecRelease(); }catch(e){} });
 </script>
 </body>
 </html>
