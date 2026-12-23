@@ -4089,6 +4089,12 @@ function subwayColorDist(a, b){
   const x = subwayColorRgb(a), y = subwayColorRgb(b);
   return Math.sqrt(Math.pow(x[0] - y[0], 2) + Math.pow(x[1] - y[1], 2) + Math.pow(x[2] - y[2], 2));
 }
+function subwayJosa(word){
+  const c = String(word || '').slice(-1);
+  const code = c.charCodeAt(0);
+  if(code >= 0xAC00 && code <= 0xD7A3) return ((code - 0xAC00) % 28) > 0 ? '이' : '가';
+  return '가';
+}
 function subwayTypeName(t){
   return t === 1 ? '어디행 열차를 탈까?' : t === 2 ? '이 노선에 있는 역은?' : t === 3 ? '환승 노선 맞추기'
     : t === 4 ? '다음 역 / 사이 역' : t === 5 ? '노선 색깔·대표역' : t === 6 ? '최단 환승 루트' : '지하철 퀴즈';
@@ -4210,7 +4216,7 @@ function subwayBuildType3(){
     return {type: 3, key: key, prompt: stn + '역은 어느 노선들이 만나는 환승역일까?', routeBar: [stn], verify: {station: stn, ids: ids.slice()},
       options: shuffle([{text: correct, ok: true}, {text: sh[0], ok: false}, {text: sh[1], ok: false}]),
       answerText: correct,
-      explain: stn + '역은 ' + correct + '이(가) 만나는 환승역이에요!'};
+      explain: stn + '역은 ' + correct + subwayJosa(correct) + ' 만나는 환승역이에요!'};
   }
   return null;
 }
@@ -4340,7 +4346,8 @@ function subwayCardHTML(item, opts){
   const badge = item.badge ? `<span class="sub-badge" style="background:${esc(item.badge.color)};color:${esc(item.badge.ink || '#ffffff')}">${esc(item.badge.name)}</span>` : '';
   const label = opts.label || item.label || subwayTypeName(item.type);
   const sub = opts.sub || '';
-  const rb = (item.routeBar || []).map((x, i)=> (i ? '<span class="sub-arrow">→</span>' : '') + `<span class="sub-stn ${x === '?' ? 'dim' : ''}">${esc(x)}</span>`).join('');
+  const rbSep = item.colorChip ? '·' : '→';
+  const rb = (item.routeBar || []).map((x, i)=> (i ? `<span class="sub-arrow">${rbSep}</span>` : '') + `<span class="sub-stn ${x === '?' ? 'dim' : ''}">${esc(x)}</span>`).join('');
   const chip = item.colorChip ? `<div class="sub-colorchip" style="background:${esc(item.colorChip.color)};color:${esc(item.colorChip.ink)}">${esc(item.colorChip.text)}</div>` : '';
   const optsHtml = item.options.map((o, i)=>{
     const small = String(o.text).length > 16 ? 'font-size:15.5px;' : '';
@@ -4501,7 +4508,7 @@ function renderSubwayRun(){
   if(!item){ SUBWAY_RUN.idx = SUBWAY_RUN.total; return renderSubwayResult(); }
   SUBWAY_RUN.item = item;
   renderSubwayInto(document.getElementById('subRunCard'), item, {
-    label: '🚇 지하철 퀴즈 ' + no + '/' + SUBWAY_RUN.total, sub: '정답이면 🚇 지하철 스탬프 +1!',
+    label: subwayTypeName(item.type), sub: '정답이면 🚇 지하철 스탬프 +1!',
     continueText: no < SUBWAY_RUN.total ? '다음 문제 ▶' : '결과 보기 🏁',
     onAnswer: function(it, ok){ if(ok && SUBWAY_RUN) SUBWAY_RUN.right++; },
     onDone: function(){ if(SUBWAY_RUN){ SUBWAY_RUN.idx++; renderSubwayRun(); } }
