@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여준이 영어 1호선 · 중1-1 예습·복습</title>
+<meta name="theme-color" content="#1F3A68">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="영어 1호선">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#FFF8EC; --card:#FFFFFF; --ink:#1F2A44; --ink-soft:#5B6B86;
+  --navy:#1F3A68; --line:#E7DDCB; --primary:#3D6FE0; --primary-ink:#fff;
+  --ok:#19A974; --ok-soft:#E3F7EE; --warm:#F28B30; --warm-soft:#FFF1DF;
+  --purple:#B05CE6; --shadow:0 6px 18px rgba(31,58,104,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  font-size:18px; line-height:1.45; word-break:keep-all;}
+button{font-family:inherit; cursor:pointer}
+button:focus-visible{outline:3px solid #9BB8FF; outline-offset:2px}
+.wrap{max-width:560px; margin:0 auto; padding:0 16px 96px;}
+.hidden{display:none !important}
+
+/* ---------- PIN screen ---------- */
+#pinScreen{position:fixed; inset:0; background:linear-gradient(180deg,#1F3A68 0%,#2C4F8A 55%,#3D6FE0 100%); z-index:60; display:flex; align-items:center; justify-content:center; padding:18px;}
+.pin-box{width:100%; max-width:420px; background:var(--bg); border-radius:28px; padding:26px 22px 22px; box-shadow:0 16px 40px rgba(0,0,0,.25); text-align:center}
+.pin-box h1{font-size:24px; margin:0 0 4px}
+.pin-box .sub{color:var(--ink-soft); font-size:15px; margin-bottom:16px}
+.dots{display:flex; gap:16px; justify-content:center; margin:14px 0 8px}
+.dot{width:20px; height:20px; border-radius:50%; border:3px solid var(--navy); background:transparent}
+.dot.on{background:var(--navy)}
+.pin-msg{min-height:28px; font-size:16px; color:var(--warm); font-weight:600; margin:4px 0 10px}
+.keypad{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.keypad button{font-size:26px; font-weight:700; padding:18px 0; border-radius:18px; border:none; background:#fff; color:var(--ink); box-shadow:var(--shadow)}
+.keypad button:active{transform:scale(.97); background:#EEF3FF}
+.pin-hint{font-size:14px; color:var(--ink-soft); margin-top:12px}
+
+/* ---------- Header ---------- */
+header.top{position:sticky; top:0; z-index:20; background:linear-gradient(180deg, rgba(255,248,236,.98), rgba(255,248,236,.9)); backdrop-filter:blur(6px); padding:14px 16px 8px; margin:0 -16px;}
+.top-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.brand{display:flex; align-items:center; gap:10px}
+.brand .train{font-size:30px}
+.brand h1{font-size:20px; margin:0; letter-spacing:-.02em}
+.brand .small{font-size:12px; color:var(--ink-soft); margin-top:-2px}
+.top-btns{display:flex; gap:6px}
+.icon-btn{border:none; background:#fff; border-radius:14px; padding:10px 12px; font-size:14px; font-weight:700; color:var(--navy); box-shadow:var(--shadow)}
+.icon-btn:active{background:#EEF3FF}
+
+/* ---------- Home ---------- */
+.hero-stats{display:flex; gap:8px; margin-top:10px}
+.stat{flex:1; background:#fff; border-radius:16px; padding:10px 8px; text-align:center; box-shadow:var(--shadow)}
+.stat .num{font-size:22px; font-weight:800; color:var(--navy); line-height:1.1}
+.stat .lbl{font-size:12px; color:var(--ink-soft)}
+.stamp{margin-top:12px; background:linear-gradient(135deg,#E3F7EE,#FFF7DA); border:2px dashed var(--ok); border-radius:20px; padding:14px 16px; display:flex; align-items:center; gap:12px}
+.stamp .big{font-size:34px}
+.stamp b{font-size:19px; color:#0E7A54}
+.stamp span{display:block; font-size:14px; color:var(--ink-soft)}
+
+.mission-card{margin-top:14px; background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; border:2px solid #F0E6D2}
+.mission-title{font-size:19px; font-weight:800; margin:0 0 2px}
+.mission-sub{font-size:13px; color:var(--ink-soft); margin:0 0 12px}
+.mission-btn{display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:none; border-radius:18px; padding:14px 14px; margin-top:10px; min-height:72px; font-size:17px; font-weight:700; color:var(--ink); background:#F3F6FF}
+.mission-btn .ico{font-size:30px; width:44px; text-align:center}
+.mission-btn .sub{display:block; font-size:13px; font-weight:500; color:var(--ink-soft); margin-top:2px}
+.mission-btn.review{background:#EAF8F1}
+.mission-btn.new{background:#EEF3FF}
+.mission-btn.done{opacity:.75}
+.mission-btn:active{transform:scale(.99)}
+.mission-btn .go{margin-left:auto; font-size:20px; color:var(--navy)}
+
+.section-h{display:flex; align-items:center; justify-content:space-between; margin:22px 2px 8px}
+.section-h h2{font-size:18px; margin:0}
+.section-h .hint{font-size:12px; color:var(--ink-soft)}
+
+/* Subway line */
+.line{position:relative; padding-left:6px}
+.station{position:relative; display:flex; gap:12px; margin-bottom:12px}
+.station .rail{width:28px; display:flex; flex-direction:column; align-items:center; flex:none}
+.station .dotline{width:8px; height:8px; border-radius:50%; background:#C9D2E4; margin:4px 0}
+.station .road{width:6px; flex:1; background:#DDE4F2; border-radius:3px; margin-top:2px}
+.station:last-child .road{background:transparent}
+.station .badge{width:40px; height:40px; border-radius:50%; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:15px; flex:none; box-shadow:0 0 0 4px #fff, 0 0 0 6px rgba(31,58,104,.08)}
+.station-card{flex:1; background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:12px 14px 14px}
+.station-card h3{margin:0; font-size:16px; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.station-card h3 .en{font-weight:800}
+.station-card .ko{font-size:12.5px; color:var(--ink-soft); margin:2px 0 8px}
+.progress{height:10px; background:#EDF0F7; border-radius:6px; overflow:hidden; margin-bottom:8px}
+.progress i{display:block; height:100%; border-radius:6px}
+.st-line{display:flex; align-items:center; gap:8px; margin:8px 0}
+.st-line .tag{font-size:12px; color:var(--ink-soft); width:60px; flex:none}
+.st-line .bar{flex:1; height:8px; background:#EDF0F7; border-radius:5px; overflow:hidden}
+.st-line .bar i{display:block; height:100%; border-radius:5px}
+.st-line .val{font-size:12px; color:var(--ink-soft); width:48px; text-align:right}
+.st-btns{display:flex; gap:8px; margin-top:10px}
+.btn{border:none; border-radius:14px; padding:12px 14px; font-size:15px; font-weight:700; min-height:48px; background:#EEF3FF; color:var(--navy)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--primary); color:#fff}
+.btn.ok{background:var(--ok); color:#fff}
+.btn.warm{background:var(--warm); color:#fff}
+.btn.ghost{background:#fff; color:var(--navy); box-shadow:inset 0 0 0 2px #D9E0EF}
+.btn.big{font-size:18px; padding:16px 18px; min-height:60px; width:100%}
+.btn.grow{flex:1}
+.btn:disabled{opacity:.45}
+
+.home-guide{margin-top:16px; background:#FFF6E4; border-radius:18px; padding:12px 14px; font-size:13.5px; color:#6B4E1E; line-height:1.5}
+.foot-note{font-size:12px; color:var(--ink-soft); margin-top:18px; text-align:center}
+
+/* ---------- Session ---------- */
+#viewSession{padding-top:6px}
+.sess-head{display:flex; align-items:center; gap:10px; margin:6px 0 10px}
+.sess-head .back{border:none; background:#fff; border-radius:14px; padding:10px 12px; font-size:15px; font-weight:700; color:var(--navy); box-shadow:var(--shadow)}
+.sess-head .title{font-size:16px; font-weight:800}
+.sess-progress{display:flex; gap:6px; margin:0 0 12px}
+.sess-progress i{flex:1; height:8px; border-radius:5px; background:#E4E9F3}
+.sess-progress i.on{background:var(--primary)}
+.sess-progress i.now{background:var(--warm)}
+.sess-progress i.ok{background:var(--ok)}
+
+.panel{background:#fff; border-radius:26px; box-shadow:var(--shadow); padding:20px 18px}
+.panel.center{text-align:center}
+.q-label{font-size:14px; font-weight:700; color:var(--warm); margin-bottom:8px; letter-spacing:.01em}
+.emoji-big{font-size:46px; line-height:1}
+.word-big{font-size:42px; font-weight:800; letter-spacing:-.02em; margin:6px 0 2px; line-height:1.15; word-break:break-word}
+.pron{font-size:22px; color:var(--primary); font-weight:700; margin-bottom:8px}
+.badge{display:inline-block; background:#EEF3FF; color:var(--navy); border-radius:10px; padding:3px 10px; font-size:13px; font-weight:700; margin:0 3px}
+.badge.tier0{background:#FFF1DF; color:#9A5A10}
+.badge.tier1{background:#E3F7EE; color:#0E7A54}
+.meaning-big{font-size:30px; font-weight:800; margin:8px 0 4px}
+.tip{background:#FFF6E4; color:#6B4E1E; border-radius:16px; padding:12px 14px; font-size:16px; margin:12px 0}
+.example-box{background:#F3F6FF; border-radius:18px; padding:14px 14px; margin-top:12px; text-align:left}
+.example-box .en{font-size:21px; font-weight:600; line-height:1.4}
+.example-box .en mark{background:#FFE79A; color:var(--ink); padding:0 3px; border-radius:6px}
+.example-box .ko{font-size:15px; color:var(--ink-soft); margin-top:6px}
+.example-box .src{font-size:12px; color:var(--ink-soft); margin-top:8px}
+.sound-row{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+.sound-btn{flex:1; min-width:140px; border:none; border-radius:18px; padding:16px 12px; font-size:19px; font-weight:800; color:#fff; background:var(--primary); box-shadow:0 6px 0 #2E58BC; min-height:64px}
+.sound-btn.slow{background:#7C8FBF; box-shadow:0 6px 0 #5D6E99}
+.sound-btn.small{font-size:16px; padding:12px 10px; min-height:52px; box-shadow:0 5px 0 #2E58BC}
+.sound-btn:active{transform:translateY(3px); box-shadow:none}
+.say-line{margin-top:12px; font-size:16px; font-weight:700; color:#0E7A54; text-align:center}
+.note-box{background:#FFF6E4; border-radius:16px; padding:12px 14px; font-size:15px; color:#6B4E1E; margin-top:10px}
+
+.choices{display:flex; flex-direction:column; gap:12px; margin-top:16px}
+.choice{border:none; border-radius:20px; padding:18px 16px; font-size:23px; font-weight:800; background:#F3F6FF; color:var(--ink); min-height:68px; text-align:center; line-height:1.3}
+.choice:active{transform:scale(.99); background:#E6EEFF}
+.choice.ok{background:var(--ok-soft); color:#0E7A54; box-shadow:inset 0 0 0 3px var(--ok)}
+.choice.warmwrong{background:#FFF1DF; color:#8A4B08; box-shadow:inset 0 0 0 3px var(--warm)}
+.feedback{margin-top:14px; border-radius:18px; padding:14px 14px; font-size:17px; font-weight:700; text-align:center}
+.feedback.ok{background:var(--ok-soft); color:#0E7A54}
+.feedback.retry{background:var(--warm-soft); color:#8A4B08}
+
+/* matching */
+.match-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px}
+.match-btn{border:none; border-radius:18px; padding:16px 8px; font-size:19px; font-weight:800; background:#F3F6FF; color:var(--ink); min-height:64px; line-height:1.25}
+.match-btn.sel{background:#DCE8FF; box-shadow:inset 0 0 0 3px var(--primary)}
+.match-btn.done{background:var(--ok-soft); color:#0E7A54; box-shadow:inset 0 0 0 2px var(--ok); opacity:.85}
+.match-btn.shake{animation:shake .3s}
+@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}100%{transform:translateX(0)}}
+
+/* cloze */
+.cloze-en{font-size:24px; font-weight:700; line-height:1.45; text-align:left; background:#F3F6FF; border-radius:18px; padding:16px}
+.blank{display:inline-block; min-width:110px; border-bottom:4px solid var(--warm); color:var(--warm); text-align:center; font-weight:800}
+.cloze-ko{font-size:15px; color:var(--ink-soft); margin-top:8px; text-align:left}
+
+/* spelling blocks */
+.blocks{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px}
+.block{border:none; border-radius:14px; width:52px; height:56px; font-size:26px; font-weight:800; background:#F3F6FF; color:var(--navy); box-shadow:0 4px 0 #C9D6F5}
+.block:active{transform:translateY(2px); box-shadow:none}
+.block.used{opacity:.35}
+.block.next{box-shadow:0 0 0 3px var(--warm)}
+.answer-line{font-size:32px; font-weight:800; letter-spacing:.06em; text-align:center; min-height:44px; margin-top:10px}
+.answer-line i{font-style:normal; color:#C9D2E4}
+.answer-line b{color:var(--navy)}
+
+.finish-card{text-align:center; padding:26px 18px}
+.finish-card .stamp-big{font-size:64px}
+.finish-card h2{font-size:26px; margin:8px 0}
+.finish-card p{color:var(--ink-soft); font-size:16px}
+.finish-btns{display:flex; flex-direction:column; gap:10px; margin-top:18px}
+
+/* ---------- Listen (radio) ---------- */
+.listen-card{text-align:center}
+.listen-now{font-size:38px; font-weight:800; margin:8px 0 2px}
+.listen-sub{font-size:16px; color:var(--ink-soft)}
+.listen-ctrl{display:flex; gap:10px; margin-top:16px}
+.chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; justify-content:center}
+.chip{border:none; border-radius:999px; padding:10px 16px; font-size:15px; font-weight:700; background:#F3F6FF; color:var(--navy)}
+.chip.on{background:var(--primary); color:#fff}
+
+/* ---------- Settings ---------- */
+.set-card{background:#fff; border-radius:22px; box-shadow:var(--shadow); padding:16px; margin-top:12px}
+.set-card h3{font-size:17px; margin:0 0 10px}
+.field{display:flex; flex-direction:column; gap:6px; margin-top:10px}
+.field label{font-size:14px; color:var(--ink-soft); font-weight:600}
+.field input{border:2px solid #E0E6F2; border-radius:14px; padding:14px; font-size:20px; font-weight:700; letter-spacing:.2em; text-align:center; font-family:inherit}
+.row-between{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px}
+.toggle{width:54px; height:32px; border-radius:999px; background:#D9DFEB; border:none; position:relative}
+.toggle::after{content:''; position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%; background:#fff; transition:.15s}
+.toggle.on{background:var(--ok)}
+.toggle.on::after{left:25px}
+
+/* modal */
+.modal-bg{position:fixed; inset:0; background:rgba(20,30,55,.45); z-index:40; display:flex; align-items:flex-end; justify-content:center}
+.modal{background:var(--bg); width:100%; max-width:560px; max-height:88vh; overflow-y:auto; border-radius:26px 26px 0 0; padding:18px 18px 26px}
+.modal h2{font-size:20px; margin:4px 0 10px}
+.modal h3{font-size:16px; margin:16px 0 6px; color:var(--navy)}
+.modal p, .modal li{font-size:15px; color:var(--ink)}
+.modal ol, .modal ul{padding-left:20px; margin:6px 0}
+.modal .close{width:100%; margin-top:16px}
+
+.toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--navy); color:#fff; padding:12px 18px; border-radius:999px; font-size:15px; font-weight:600; z-index:80; box-shadow:0 10px 24px rgba(0,0,0,.2); max-width:90vw; text-align:center}
+@media (min-width:520px){
+  .word-big{font-size:46px}
+  .choices{flex-direction:row; flex-wrap:wrap}
+  .choice{flex:1; min-width:140px; font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PIN 화면 ============ -->
+<div id="pinScreen" class="hidden">
+  <div class="pin-box">
+    <div style="font-size:44px">🚆</div>
+    <h1>여준이 영어 1호선</h1>
+    <div class="sub">여준이한테만 가는 비밀 열차야.<br>비밀번호 4자리를 눌러 줘!</div>
+    <div class="dots" id="pinDots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <div class="pin-msg" id="pinMsg"></div>
+    <div class="keypad" id="keypad"></div>
+    <div class="pin-hint">처음 비밀번호는 <b>0000</b> 이에요. (설정에서 바꿀 수 있어요)</div>
+  </div>
+</div>
+
+<!-- ============ 앱 ============ -->
+<div id="app" class="hidden">
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <div class="brand">
+        <span class="train">🚆</span>
+        <div>
+          <h1>여준이 영어 1호선</h1>
+          <div class="small">동아 윤정미 중1 · Lesson 1~4</div>
+        </div>
+      </div>
+      <div class="top-btns">
+        <button class="icon-btn" id="btnGuide">🧭 학습 안내</button>
+        <button class="icon-btn" id="btnSettings">⚙️</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num" id="stStreak">0</div><div class="lbl">🔥 연속 학습일</div></div>
+      <div class="stat"><div class="num" id="stXp">0</div><div class="lbl">⭐ XP</div></div>
+      <div class="stat"><div class="num" id="stDone">0</div><div class="lbl">🚉 마친 역</div></div>
+    </div>
+  </header>
+
+  <!-- ---------- 홈 ---------- -->
+  <main id="viewHome">
+    <div id="stampBox" class="stamp hidden">
+      <span class="big">🛂</span>
+      <div><b>오늘 운행 완료!</b><span>오늘 미션 2개를 다 끝냈어요. 최고! 🌟</span></div>
+    </div>
+
+    <div class="mission-card">
+      <div class="mission-title">오늘의 미션 <span style="color:var(--warm)">(딱 2개만 하면 끝!)</span></div>
+      <div class="mission-sub">짧게 5~10분! 다 하면 ‘오늘 운행 완료’ 도장이 찍혀요.</div>
+      <button class="mission-btn review" id="btnReview">
+        <span class="ico">🔁</span>
+        <span>미션 1 · 오늘의 복습<span class="sub" id="reviewSub">—</span></span>
+        <span class="go">▶</span>
+      </button>
+      <button class="mission-btn new" id="btnNew">
+        <span class="ico">🎧</span>
+        <span>미션 2 · 새 단어 5개 예습<span class="sub" id="newSub">—</span></span>
+        <span class="go">▶</span>
+      </button>
+    </div>
+
+    <div class="section-h">
+      <h2>🚉 오늘의 노선</h2>
+      <span class="hint">누르면 다시 타요</span>
+    </div>
+    <div class="line" id="stationLine"></div>
+
+    <div class="section-h"><h2>🎧 반복 듣기</h2></div>
+    <button class="btn big ghost" id="btnRadioHome">🎧 노선 골라서 반복 듣기 (라디오처럼 자동 재생)</button>
+
+    <div class="home-guide">
+      🧭 <b>여준이의 1년 계획</b><br>
+      <b>1단계 · 겨울방학(1~2월)</b> 하루 5~10분, 귀·눈으로 1학기 단어 한 바퀴 예습(완벽 암기 X, “어, 들어 본 단어!”면 OK!). 2월 상하이 여행 기간엔 쉬어도 돼요 — 스트릭은 편하게!<br>
+      <b>2단계 · 학기 중(3월~)</b> 학교 진도보다 반 걸음~다음 과만 미리 듣고, 배운 단원은 자동 복습(1·3·7·14일)으로 가볍게 유지!
+    </div>
+    <div class="foot-note">지금 저장된 곳: 이 아이폰/아이패드의 브라우저 저장소 (설정에서 백업해 둘 수 있어요)</div>
+  </main>
+
+  <!-- ---------- 세션 ---------- -->
+  <main id="viewSession" class="hidden"></main>
+
+  <!-- ---------- 반복 듣기 ---------- -->
+  <main id="viewListen" class="hidden"></main>
+
+  <!-- ---------- 설정 ---------- -->
+  <main id="viewSettings" class="hidden"></main>
+</div>
+</div>
+
+<!-- ============ 안내 모달 ============ -->
+<div id="guideModal" class="modal-bg hidden">
+  <div class="modal">
+    <h2>🧭 학습 안내 (엄마용)</h2>
+    <p>여준이에게 맞춰 만든 <b>여준이 전용 영어 예습·복습 열차</b>예요. 파닉스 규칙은 하나도 넣지 않았어요.</p>
+    <h3>적용한 영어 학습 원리 5가지</h3>
+    <ol>
+      <li><b>소리 먼저, 글자 나중 (Audio-First)</b> — 카드가 열리면 소리 버튼이 가장 커요. 모든 단어에 한글 소리 가이드(<i>happy → 해피</i>)가 있고, 1.0x 보통 / 0.7x 느린 소리로 듣고 “따라 말하기”를 해요. 파닉스 규칙 설명은 없어요.</li>
+      <li><b>문장 속 맥락 청킹</b> — 단어만 외우지 않고 교과서 실제 문장 속에서 그 단어를 노란색으로 강조해 보여 주고, 예문 전체 듣기도 넣었어요. 언어이해 강점을 살려요.</li>
+      <li><b>작업기억·시공간·불안 보호</b> — 한 화면에 한 가지만, 타이머 없음, 빨간 X·부저음 없음. 틀리면 “괜찮아요, 다시 들어 볼까요?” + 바로 소리 다시 듣기. 퀴즈는 ① 소리 듣고 뜻 고르기(3지선다) → ② 뜻 듣고 단어 찾기(3지선다) → ③ 3쌍 짝 맞추기 → ④ 예문 빈칸 터치 순서이고, 스펠링 블록은 필수가 아닌 <b>보너스 도전</b>이에요(첫 글자/전체 힌트 있음).</li>
+      <li><b>간격 반복 + 하루 작은 미션 2개</b> — 홈 맨 위 “오늘의 미션(오늘의 복습 + 새 단어 5개 예습)”. 맞힌 단어는 1일 → 3일 → 7일 → 14일 → 마스터로 다시 만나요.</li>
+      <li><b>철도·버스 노선 테마</b> — 여준이 이름 黃輿儁의 ‘輿(수레)’처럼 1~4과가 1호선의 4개 역이에요. 스트릭·XP·별 도장으로 칭찬해요.</li>
+    </ol>
+    <h3>학습 운영 리듬 (2단계)</h3>
+    <ul>
+      <li><b>1단계 · 겨울방학(1~2월, 약 2개월)</b>: 1학기 단원 전체를 하루 5~10분(복습 + 새 단어 5개)으로 부담 없이 귀·눈으로 한 바퀴 예습. 목표는 “어, 나 이거 들어 본 단어!” 수준이지 완벽 암기가 아니에요. 2월 상하이 가족여행 기간에 쉬어도 스트릭이 스트레스가 되지 않게 따뜻하게 안내해요.</li>
+      <li><b>2단계 · 학기 중(3월~)</b>: 학교 진도보다 아주 살짝(반 걸음~다음 과) 미리 들어 두고, 배운 단원은 앱의 자동 복습(1·3·7·14일)으로 가볍게 유지해요.</li>
+    </ul>
+    <h3>단어 데이터</h3>
+    <p>0단계(초등 기초 필수, 부록에 없는 기초 단어)와 1단계(교과서 부록 New Words)로 나뉘어 있고, 예문은 모두 교과서 본문·대화문에 실제로 인쇄된 문장이에요.</p>
+    <button class="btn primary big close" id="guideClose">닫기</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script id="vocab-inline" type="application/json">{"meta":{"title":"여준이 중1-1 영어 예습·복습 (동아 윤정미 중학교 영어 1)","textbook":"동아출판 중학교 영어 1 (윤정미, 2022 개정)","scope":"Lesson 1~4 (교과서 p.10~73)","scopeBasis":"서울 상원중학교 2026학년도 1학기 영어과 교수·학습 및 평가 운영 계획(1학년, 총 51차시)에 Lesson 1~4가 1학기 범위로 명시됨(학교알리미 공시자료, trpak.kr/school/7591 미리보기로 확인).","lessons":[{"lesson":1,"title":"Happy Together","titleKo":"해피 투게더 (함께라서 행복해)","station":"1역","range":"p.10–25","color":"#6C63FF"},{"lesson":2,"title":"Eat, Play, and Live Well!","titleKo":"잘 먹고, 놀고, 건강하게 살자!","station":"2역","range":"p.26–41","color":"#19A974"},{"lesson":3,"title":"Let's Be Positive","titleKo":"긍정적으로 지내 보자","station":"3역","range":"p.42–57","color":"#F28B30"},{"lesson":4,"title":"The Joy of Traveling","titleKo":"여행의 즐거움","station":"4역","range":"p.58–73","color":"#B05CE6"}],"tierNotes":{"0":"0단계 · 초등 기초 필수: 해당 단원 교과서 본문·대화문에 실제로 나오지만 부록 New Words에는 없는 기초 단어","1":"1단계 · 교과서 New Words: 부록 New Words(교과서 p.156~158)에 해당 단원 쪽수로 실린 공식 단어"},"exampleRule":"예문은 모두 렌더링한 해당 단원 교과서 본문·대화문·활동 지면에 인쇄된 문장/표현을 그대로 전사. flag: text=본문·대화문 문장, exercise=교과서 빈칸 연습문제를 채운 문장, phrase=교과서에 인쇄된 제목·어구·단어 목록, note=부록 단어이나 인쇄 지면에서 문장 미확인(듣기 활동 등)","generated":"2026-12-23","rebuildCommand":"vocab_data.json을 고친 뒤 python3 _build/inject_inline.py 를 실행하면 data.js 와 index.html 인라인 데이터가 함께 업데이트됩니다.","studyPlan":["1단계 · 겨울방학(1~2월, 약 2개월): 1학기 단원 전체를 하루 5~10분(복습 + 새 단어 5개)으로 부담 없이 귀·눈으로 한 바퀴 예습. 목표는 '어, 나 이거 들어 본 단어!' 수준(완벽 암기 X). 2월 상하이 가족여행 기간엔 쉬어도 스트릭이 과하게 스트레스 주지 않도록 따뜻한 톤으로 안내.","2단계 · 학기 중(3월~): 학교 진도보다 아주 살짝(반 걸음~다음 과) 미리 들어 두고, 배운 단원은 앱의 자동 복습(1·3·7·14일)으로 가볍게 유지."],"principles":["소리 먼저, 글자 나중 (Audio-First): 파닉스 규칙 0%, 모든 단어에 pronKo 한글 소리 가이드, 1.0x/0.7x 소리 + 따라 말하기","문장 속 맥락 청킹: 교과서 실제 문장 속 단어 강조 표시 + 예문 전체 듣기","작업기억·시공간·불안 보호: 한 화면 한 가지, 타이머 없음, 빨간 X·부저음 없음, 3지선다, 3쌍 짝 맞추기, 스펠링 블록은 보너스(힌트 토글)","에빙하우스 간격 반복 + 하루 작은 미션 2개: 오늘의 복습 + 새 단어 5개 예습, 1일→3일→7일→14일→마스터","철도·버스 노선 테마: 1~4과 = 1호선 4개 역, 스트릭·XP·별 도장"]},"words":[{"id":"l1_t1_01","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"subject","posEasy":"이름","pos":"명사","meaning":"과목","pronKo":"서브젝트","emoji":"📚","example":"What's your favorite subject?","exampleWord":"subject","exampleKo":"네가 가장 좋아하는 과목은 뭐니?","page":10,"tip":"학교에서 배우는 '과목'! 제일 좋아하는 과목을 물어볼 때 써요.","flag":"text","exampleNote":""},{"id":"l1_t1_02","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"each","posEasy":"꾸밈","pos":"형용사·한정사","meaning":"각각의","pronKo":"이취","emoji":"🧑‍🤝‍🧑","example":"What does each person like?","exampleWord":"each","exampleKo":"각각의 사람은 무엇을 좋아할까?","page":12,"tip":"'하나하나 따로따로' = 각각!","flag":"text","exampleNote":""},{"id":"l1_t1_03","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"person","posEasy":"이름","pos":"명사","meaning":"사람, 개인","pronKo":"퍼슨","emoji":"🧍","example":"Who is special to each person?","exampleWord":"person","exampleKo":"누가 각 사람에게 특별할까?","page":15,"tip":"person = 사람 한 명!","flag":"text","exampleNote":""},{"id":"l1_t1_04","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"match","posEasy":"행동","pos":"동사","meaning":"연결시키다","pronKo":"매치","emoji":"🔗","example":"What is each person's favorite sport? Watch and match.","exampleWord":"match","exampleKo":"각 사람이 가장 좋아하는 운동은 뭐니? 보고 짝지어 보세요.","page":13,"tip":"짝을 지어 이어 줄 때 '매치!'","flag":"text","exampleNote":""},{"id":"l1_t1_05","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"memo","posEasy":"이름","pos":"명사","meaning":"메모","pronKo":"메모","emoji":"📝","example":"memo: (soccer / tennis) with Lucy","exampleWord":"memo","exampleKo":"메모: (축구 / 테니스) 루시와 함께","page":13,"tip":"잊지 않게 적어 두는 메모!","flag":"phrase","exampleNote":""},{"id":"l1_t1_06","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"practice","posEasy":"행동","pos":"동사·명사","meaning":"연습하다, 연습","pronKo":"프랙티스","emoji":"🔁","example":"Practice the dialog, and role-play with your partner.","exampleWord":"Practice","exampleKo":"대화문을 연습하고, 짝과 함께 역할극을 해 보세요.","page":13,"tip":"자꾸 해 보는 것 = 연습!","flag":"text","exampleNote":""},{"id":"l1_t1_07","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"gym","posEasy":"이름","pos":"명사","meaning":"체육관","pronKo":"짐","emoji":"🏟️","example":"in front of the (gym / school)","exampleWord":"gym","exampleKo":"체육관(학교) 앞에서","page":13,"tip":"실내에서 운동하는 곳!","flag":"phrase","exampleNote":""},{"id":"l1_t1_08","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"magic","posEasy":"이름","pos":"명사","meaning":"마술","pronKo":"매직","emoji":"✨","example":"Her cake is yummy, and I feel all right, like magic.","exampleWord":"magic","exampleKo":"그녀의 케이크는 맛있고, 마술처럼 기분이 괜찮아져.","page":17,"tip":"마술처럼 기분이 좋아질 때!","flag":"text","exampleNote":""},{"id":"l1_t1_09","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"neighbor","posEasy":"이름","pos":"명사","meaning":"이웃","pronKo":"네이버","emoji":"🏠","example":"Mrs. Schmidt, my neighbor, is a dear friend to me.","exampleWord":"neighbor","exampleKo":"우리 이웃 슈미트 부인은 나에게 소중한 친구야.","page":17,"tip":"바로 옆집에 사는 이웃!","flag":"text","exampleNote":""},{"id":"l1_t1_10","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"nod","posEasy":"행동","pos":"동사","meaning":"끄덕이다","pronKo":"나드","emoji":"🙂","example":"She just nods and smiles at me.","exampleWord":"nods","exampleKo":"그녀는 그저 내게 고개를 끄덕이고 미소 지어.","page":17,"tip":"고개를 끄덕끄덕 = nod!","flag":"text","exampleNote":""},{"id":"l1_t1_11","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"special","posEasy":"꾸밈","pos":"형용사","meaning":"특별한","pronKo":"스페셜","emoji":"⭐","example":"Who is special to each person?","exampleWord":"special","exampleKo":"누가 각 사람에게 특별할까?","page":15,"tip":"special = 특별한!","flag":"text","exampleNote":""},{"id":"l1_t1_12","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"laugh","posEasy":"행동","pos":"동사","meaning":"웃다","pronKo":"래프","emoji":"😄","example":"With Minsu, I laugh all the time.","exampleWord":"laugh","exampleKo":"민수와 함께면 나는 항상 웃어.","page":16,"tip":"하하 웃는 소리 '래프'!","flag":"text","exampleNote":""},{"id":"l1_t1_13","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"guide","posEasy":"이름","pos":"명사","meaning":"안내인","pronKo":"가이드","emoji":"🦮","example":"Hope is my guide dog and my best friend.","exampleWord":"guide","exampleKo":"호프는 나의 안내견이자 가장 친한 친구야.","page":18,"tip":"guide dog = 길을 안내해 주는 개!","flag":"text","exampleNote":""},{"id":"l1_t1_14","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"even","posEasy":"꾸밈","pos":"부사","meaning":"~도, 심지어","pronKo":"이븐","emoji":"➕","example":"She even goes to school with me.","exampleWord":"even","exampleKo":"그녀는 심지어 나와 함께 학교에도 가.","page":18,"tip":"'심지어 ~도!' 한 번 더 강조할 때!","flag":"text","exampleNote":""},{"id":"l1_t1_15","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"complete","posEasy":"행동","pos":"동사","meaning":"완성하다","pronKo":"컴플리트","emoji":"✅","example":"Read and Complete","exampleWord":"Complete","exampleKo":"읽고 완성하세요","page":19,"tip":"빈칸을 다 채워서 완성!","flag":"phrase","exampleNote":""},{"id":"l1_t1_16","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"wide","posEasy":"꾸밈","pos":"형용사","meaning":"넓은","pronKo":"와이드","emoji":"↔️","example":"It is big and wide.","exampleWord":"wide","exampleKo":"그것은 크고 넓어.","page":20,"tip":"와이드 = 넓다!","flag":"exercise","exampleNote":""},{"id":"l1_t1_17","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"create","posEasy":"행동","pos":"동사","meaning":"창조하다, 만들어 내다","pronKo":"크리에이트","emoji":"🎨","example":"STEP 2 Create","exampleWord":"Create","exampleKo":"2단계: 만들기","page":23,"tip":"없던 걸 새로 만들 때!","flag":"phrase","exampleNote":""},{"id":"l1_t1_18","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"share","posEasy":"행동","pos":"동사","meaning":"공유하다, 나눠 주다","pronKo":"셰어","emoji":"🤝","example":"STEP 3 Share","exampleWord":"Share","exampleKo":"3단계: 공유하기","page":23,"tip":"친구와 나눠 갖는 것!","flag":"phrase","exampleNote":""},{"id":"l1_t1_19","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":1,"word":"still","posEasy":"꾸밈","pos":"부사","meaning":"여전히, 아직도","pronKo":"스틸","emoji":"⏳","example":"How do you feel? Still sick?","exampleWord":"Still","exampleKo":"기분이 어때? 아직도 아파?","page":25,"tip":"'아직도 여전히' 그대로!","flag":"text","exampleNote":""},{"id":"l1_t0_01","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"happy","posEasy":"꾸밈","pos":"형용사","meaning":"행복한","pronKo":"해피","emoji":"😊","example":"Together, we are happy.","exampleWord":"happy","exampleKo":"함께라서 우리는 행복해.","page":16,"tip":"해피 = 행복!","flag":"text","exampleNote":""},{"id":"l1_t0_02","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"friend","posEasy":"이름","pos":"명사","meaning":"친구","pronKo":"프렌드","emoji":"🧑‍🤝‍🧑","example":"My best friend is Minsu.","exampleWord":"friend","exampleKo":"내 가장 친한 친구는 민수야.","page":16,"tip":"best friend = 가장 친한 친구!","flag":"text","exampleNote":""},{"id":"l1_t0_03","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"music","posEasy":"이름","pos":"명사","meaning":"음악","pronKo":"뮤직","emoji":"🎵","example":"Minsu and I love rock music.","exampleWord":"music","exampleKo":"민수와 나는 록 음악을 사랑해.","page":16,"tip":"듣는 음악!","flag":"text","exampleNote":""},{"id":"l1_t0_04","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"play","posEasy":"행동","pos":"동사","meaning":"놀다, 연주하다","pronKo":"플레이","emoji":"🎸","example":"I play the guitar, and Minsu plays the drums.","exampleWord":"play","exampleKo":"나는 기타를 치고, 민수는 드럼을 쳐.","page":16,"tip":"악기와 함께 쓰면 '연주하다'!","flag":"text","exampleNote":""},{"id":"l1_t0_05","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"love","posEasy":"행동","pos":"동사","meaning":"사랑하다, 정말 좋아하다","pronKo":"러브","emoji":"❤️","example":"Minsu and I love rock music.","exampleWord":"love","exampleKo":"민수와 나는 록 음악을 정말 좋아해.","page":16,"tip":"사랑!","flag":"text","exampleNote":""},{"id":"l1_t0_06","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"good","posEasy":"꾸밈","pos":"형용사","meaning":"좋은, 잘하는","pronKo":"굿","emoji":"👍","example":"We are not good players, but we have so much fun together.","exampleWord":"good","exampleKo":"우리는 잘하는 연주자는 아니지만, 함께라서 정말 즐거워.","page":16,"tip":"좋아!","flag":"text","exampleNote":""},{"id":"l1_t0_07","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"fun","posEasy":"이름","pos":"명사","meaning":"재미, 즐거움","pronKo":"펀","emoji":"🎉","example":"We have so much fun together.","exampleWord":"fun","exampleKo":"우리는 함께 정말 즐거워.","page":16,"tip":"have fun = 즐겁게 놀다!","flag":"text","exampleNote":""},{"id":"l1_t0_08","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"smile","posEasy":"행동","pos":"동사","meaning":"미소 짓다","pronKo":"스마일","emoji":"😊","example":"She just nods and smiles at me.","exampleWord":"smiles","exampleKo":"그녀는 그저 내게 고개를 끄덕이고 미소 지어.","page":17,"tip":"활짝 웃는 미소!","flag":"text","exampleNote":""},{"id":"l1_t0_09","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"cake","posEasy":"이름","pos":"명사","meaning":"케이크","pronKo":"케이크","emoji":"🍰","example":"Sometimes I'm sad, and she bakes a cake for me.","exampleWord":"cake","exampleKo":"가끔 내가 슬플 때 그녀는 나를 위해 케이크를 구워 줘.","page":17,"tip":"달콤한 케이크!","flag":"text","exampleNote":""},{"id":"l1_t0_10","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"feel","posEasy":"행동","pos":"동사","meaning":"느끼다","pronKo":"필","emoji":"💗","example":"With Mrs. Schmidt, I feel at home.","exampleWord":"feel","exampleKo":"슈미트 부인과 함께면 집에 있는 것처럼 느껴져.","page":17,"tip":"기분을 느낄 때!","flag":"text","exampleNote":""},{"id":"l1_t0_11","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"home","posEasy":"이름","pos":"명사","meaning":"집","pronKo":"홈","emoji":"🏡","example":"With Mrs. Schmidt, I feel at home.","exampleWord":"home","exampleKo":"슈미트 부인과 함께면 집처럼 편안해.","page":17,"tip":"feel at home = 집처럼 편안함을 느끼다!","flag":"text","exampleNote":""},{"id":"l1_t0_12","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"school","posEasy":"이름","pos":"명사","meaning":"학교","pronKo":"스쿨","emoji":"🏫","example":"She even goes to school with me.","exampleWord":"school","exampleKo":"그녀는 심지어 나와 함께 학교에도 가.","page":18,"tip":"학교!","flag":"text","exampleNote":""},{"id":"l1_t0_13","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"teacher","posEasy":"이름","pos":"명사","meaning":"선생님","pronKo":"티처","emoji":"👩‍🏫","example":"The teachers don't mind.","exampleWord":"teachers","exampleKo":"선생님들은 신경 쓰지 않으셔.","page":18,"tip":"가르치는 선생님!","flag":"text","exampleNote":""},{"id":"l1_t0_14","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"weekend","posEasy":"이름","pos":"명사","meaning":"주말","pronKo":"위켄드","emoji":"📅","example":"On weekends, we go to the park and play together.","exampleWord":"weekends","exampleKo":"주말마다 우리는 공원에 가서 함께 놀아.","page":18,"tip":"토요일·일요일 = 주말!","flag":"text","exampleNote":""},{"id":"l1_t0_15","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"park","posEasy":"이름","pos":"명사","meaning":"공원","pronKo":"파크","emoji":"🌳","example":"On weekends, we go to the park and play together.","exampleWord":"park","exampleKo":"주말마다 우리는 공원에 가서 함께 놀아.","page":18,"tip":"나무 많은 공원!","flag":"text","exampleNote":""},{"id":"l1_t0_16","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"free","posEasy":"꾸밈","pos":"형용사","meaning":"자유로운","pronKo":"프리","emoji":"🕊️","example":"With Hope, I feel free and strong.","exampleWord":"free","exampleKo":"호프와 함께면 나는 자유롭고 튼튼하게 느껴져.","page":18,"tip":"자유로운!","flag":"text","exampleNote":""},{"id":"l1_t0_17","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"strong","posEasy":"꾸밈","pos":"형용사","meaning":"힘센, 튼튼한","pronKo":"스트롱","emoji":"💪","example":"With Hope, I feel free and strong.","exampleWord":"strong","exampleKo":"호프와 함께면 나는 자유롭고 튼튼하게 느껴져.","page":18,"tip":"힘센!","flag":"text","exampleNote":""},{"id":"l1_t0_18","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"kind","posEasy":"꾸밈","pos":"형용사","meaning":"친절한","pronKo":"카인드","emoji":"🤗","example":"She is kind.","exampleWord":"kind","exampleKo":"그녀는 친절해.","page":22,"tip":"친절한!","flag":"text","exampleNote":""},{"id":"l1_t0_19","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"funny","posEasy":"꾸밈","pos":"형용사","meaning":"재미있는, 웃긴","pronKo":"퍼니","emoji":"😂","example":"She is very funny, too.","exampleWord":"funny","exampleKo":"그녀는 아주 재미있어.","page":22,"tip":"웃음이 나는 재미!","flag":"text","exampleNote":""},{"id":"l1_t0_20","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"favorite","posEasy":"꾸밈","pos":"형용사","meaning":"가장 좋아하는","pronKo":"페이버릿","emoji":"💖","example":"What's your favorite subject?","exampleWord":"favorite","exampleKo":"네가 가장 좋아하는 과목은 뭐니?","page":10,"tip":"가장 좋아하는 것!","flag":"text","exampleNote":""},{"id":"l1_t0_21","lesson":1,"lessonTitle":"Happy Together","lessonTitleKo":"해피 투게더 (함께라서 행복해)","tier":0,"word":"sport","posEasy":"이름","pos":"명사","meaning":"운동, 스포츠","pronKo":"스포츠","emoji":"⚽","example":"What is each person's favorite sport?","exampleWord":"sport","exampleKo":"각 사람이 가장 좋아하는 운동은 뭐니?","page":13,"tip":"몸을 움직이는 운동!","flag":"text","exampleNote":""},{"id":"l2_t1_01","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"once","posEasy":"꾸밈","pos":"부사","meaning":"한 번","pronKo":"원스","emoji":"1️⃣","example":"I exercise once a month.","exampleWord":"once","exampleKo":"나는 한 달에 한 번 운동해.","page":26,"tip":"once a month = 한 달에 한 번!","flag":"text","exampleNote":""},{"id":"l2_t1_02","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"skewer","posEasy":"이름","pos":"명사","meaning":"꼬치","pronKo":"스퀴어","emoji":"🍢","example":"I'm making caprese skewers.","exampleWord":"skewers","exampleKo":"나는 카프레제 꼬치를 만들고 있어.","page":26,"tip":"음식을 꼬챙이에 꿴 꼬치!","flag":"text","exampleNote":""},{"id":"l2_t1_03","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"healthy","posEasy":"꾸밈","pos":"형용사","meaning":"건강한","pronKo":"헬씨","emoji":"💚","example":"They'll become healthy snacks.","exampleWord":"healthy","exampleKo":"그것들은 건강한 간식이 될 거야.","page":26,"tip":"health(건강) + y = 건강한!","flag":"text","exampleNote":""},{"id":"l2_t1_04","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"jog","posEasy":"행동","pos":"동사","meaning":"조깅하다","pronKo":"조그","emoji":"🏃","example":"Junho jogs every day.","exampleWord":"jogs","exampleKo":"준호는 매일 조깅을 해.","page":27,"tip":"천천히 달리기 = 조깅!","flag":"text","exampleNote":""},{"id":"l2_t1_05","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"then","posEasy":"꾸밈","pos":"부사","meaning":"그 다음에, 그러면, 그때","pronKo":"뎬","emoji":"⏭️","example":null,"exampleWord":"then","exampleKo":"‘그 다음에, 그러면, 그때’라는 뜻의 단어예요.","page":29,"tip":"'그다음에' 순서를 이어 줄 때!","flag":"note","exampleNote":"교과서 인쇄 지면에서는 문장으로 확인되지 않았어요(듣기·영상 활동 단어). 소리로 단어와 뜻을 먼저 익혀요."},{"id":"l2_t1_06","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"fair","posEasy":"이름","pos":"명사","meaning":"박람회, 장","pronKo":"페어","emoji":"🎪","example":"fair, often, friend, family","exampleWord":"fair","exampleKo":"fair(박람회/공정한), often(자주), friend(친구), family(가족) — ㅍ 소리 연습","page":30,"tip":"science fair = 과학 박람회!","flag":"phrase","exampleNote":""},{"id":"l2_t1_07","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"prize","posEasy":"이름","pos":"명사","meaning":"상, 상품","pronKo":"프라이즈","emoji":"🏆","example":"pizza, play, prize, person, family","exampleWord":"prize","exampleKo":"피자, 놀다, 상, 사람, 가족 — ㅍ 소리 연습","page":30,"tip":"상 받을 때 'prize'!","flag":"phrase","exampleNote":""},{"id":"l2_t1_08","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"bowl","posEasy":"이름","pos":"명사","meaning":"그릇, 볼","pronKo":"볼","emoji":"🥣","example":"Put the vegetables in a bowl.","exampleWord":"bowl","exampleKo":"채소를 그릇에 담으세요.","page":31,"tip":"동그란 그릇 = bowl!","flag":"text","exampleNote":""},{"id":"l2_t1_09","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"flour","posEasy":"이름","pos":"명사","meaning":"밀가루","pronKo":"플라워","emoji":"🌾","example":"Let's make healthy food without flour.","exampleWord":"flour","exampleKo":"밀가루 없이 건강한 음식을 만들어 보자.","page":31,"tip":"빵·과자 만드는 밀가루!","flag":"text","exampleNote":""},{"id":"l2_t1_10","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"let","posEasy":"행동","pos":"동사","meaning":"~하게 하다, ~하자","pronKo":"렛","emoji":"🙌","example":"Let's make healthy food without flour.","exampleWord":"Let's","exampleKo":"밀가루 없이 건강한 음식을 만들자.","page":31,"tip":"Let's = '~하자!' 같이 하자고 말할 때!","flag":"text","exampleNote":""},{"id":"l2_t1_11","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"nut","posEasy":"이름","pos":"명사","meaning":"견과류","pronKo":"너트","emoji":"🥜","example":"Add some nuts.","exampleWord":"nuts","exampleKo":"견과류를 좀 넣으세요.","page":31,"tip":"딱딱한 껍데기 속 견과류!","flag":"text","exampleNote":""},{"id":"l2_t1_12","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"amazing","posEasy":"꾸밈","pos":"형용사","meaning":"놀라운","pronKo":"어메이징","emoji":"🤩","example":null,"exampleWord":"amazing","exampleKo":"‘놀라운’이라는 뜻의 단어예요.","page":32,"tip":"'와, 놀랍다!' 감탄할 때!","flag":"note","exampleNote":"교과서 인쇄 지면에서는 문장으로 확인되지 않았어요(듣기·영상 활동 단어). 소리로 단어와 뜻을 먼저 익혀요."},{"id":"l2_t1_13","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"host","posEasy":"이름","pos":"명사","meaning":"진행자, 주인","pronKo":"호스트","emoji":"🎙️","example":"Show Host","exampleWord":"Host","exampleKo":"쇼 진행자","page":32,"tip":"쇼를 진행하는 사람!","flag":"phrase","exampleNote":""},{"id":"l2_t1_14","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"teen","posEasy":"이름","pos":"명사","meaning":"10대, 십 대","pronKo":"틴","emoji":"🧑‍🎤","example":"Today, we have three teen chefs on the show.","exampleWord":"teen","exampleKo":"오늘 이 쇼에는 세 명의 십 대 요리사가 있어요.","page":32,"tip":"teenager 줄임말 = 10대!","flag":"text","exampleNote":""},{"id":"l2_t1_15","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"calorie","posEasy":"이름","pos":"명사","meaning":"칼로리","pronKo":"칼로리","emoji":"🔥","example":"Caprese skewers are low in calories, so I often eat them as a light snack.","exampleWord":"calories","exampleKo":"카프레제 꼬치는 칼로리가 낮아서 가벼운 간식으로 자주 먹어.","page":33,"tip":"음식의 에너지 양 = 칼로리!","flag":"text","exampleNote":""},{"id":"l2_t1_16","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"cherry tomato","posEasy":"이름","pos":"명사","meaning":"방울토마토","pronKo":"체리 토마토","emoji":"🍅","example":"You just need mozzarella cheese, cherry tomatoes, and basil leaves.","exampleWord":"cherry tomatoes","exampleKo":"모차렐라 치즈, 방울토마토, 바질 잎만 있으면 돼.","page":33,"tip":"체리처럼 작은 토마토!","flag":"text","exampleNote":""},{"id":"l2_t1_17","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"either","posEasy":"꾸밈","pos":"부사","meaning":"~도 (부정문에서)","pronKo":"아이더","emoji":"➕","example":"I don't use any flour, either.","exampleWord":"either","exampleKo":"밀가루도 전혀 쓰지 않아.","page":33,"tip":"'나도 안 해' 부정문 끝에 붙는 either!","flag":"text","exampleNote":""},{"id":"l2_t1_18","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"fry","posEasy":"행동","pos":"동사","meaning":"튀기다","pronKo":"프라이","emoji":"🍟","example":"I don't fry my chips but bake them.","exampleWord":"fry","exampleKo":"나는 칩을 튀기지 않고 구워.","page":33,"tip":"기름에 지글지글 튀기기!","flag":"text","exampleNote":""},{"id":"l2_t1_19","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"garlic","posEasy":"이름","pos":"명사","meaning":"마늘","pronKo":"갈릭","emoji":"🧄","example":"Eat the tofu chips with honey or garlic powder.","exampleWord":"garlic","exampleKo":"두부 칩을 꿀이나 마늘 가루와 함께 먹어 봐.","page":33,"tip":"냄새 강한 마늘!","flag":"text","exampleNote":""},{"id":"l2_t1_20","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"honey","posEasy":"이름","pos":"명사","meaning":"꿀","pronKo":"허니","emoji":"🍯","example":"Eat the tofu chips with honey or garlic powder.","exampleWord":"honey","exampleKo":"두부 칩을 꿀이나 마늘 가루와 함께 먹어 봐.","page":33,"tip":"달콤한 꿀!","flag":"text","exampleNote":""},{"id":"l2_t1_21","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"leaf","posEasy":"이름","pos":"명사","meaning":"잎 (복수: leaves)","pronKo":"리프","emoji":"🍃","example":"You just need mozzarella cheese, cherry tomatoes, and basil leaves.","exampleWord":"leaves","exampleKo":"모차렐라 치즈, 방울토마토, 바질 잎만 있으면 돼.","page":33,"tip":"나뭇잎 한 장은 leaf, 여러 장은 leaves!","flag":"text","exampleNote":""},{"id":"l2_t1_22","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"other","posEasy":"꾸밈","pos":"형용사","meaning":"다른","pronKo":"아더","emoji":"🔀","example":"Unlike other chips, my tofu chips are healthy.","exampleWord":"other","exampleKo":"다른 칩과 달리 내 두부 칩은 건강해.","page":33,"tip":"'다른' 것!","flag":"text","exampleNote":""},{"id":"l2_t1_23","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"powder","posEasy":"이름","pos":"명사","meaning":"가루","pronKo":"파우더","emoji":"🥄","example":"Eat the tofu chips with honey or garlic powder.","exampleWord":"powder","exampleKo":"두부 칩을 꿀이나 마늘 가루와 함께 먹어 봐.","page":33,"tip":"사르르 가루!","flag":"text","exampleNote":""},{"id":"l2_t1_24","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"berry","posEasy":"이름","pos":"명사","meaning":"베리, (작고 둥근) 열매","pronKo":"베리","emoji":"🫐","example":"It's a thick acai berry smoothie in a bowl.","exampleWord":"berry","exampleKo":"그건 그릇에 담긴 걸쭉한 아사이 베리 스무디야.","page":34,"tip":"작고 동그란 열매!","flag":"text","exampleNote":""},{"id":"l2_t1_25","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"enjoy","posEasy":"행동","pos":"동사","meaning":"즐기다","pronKo":"인조이","emoji":"😋","example":"Acai berries are a superfood, and people all over the world enjoy them.","exampleWord":"enjoy","exampleKo":"아사이 베리는 슈퍼푸드라서 전 세계 사람들이 즐겨 먹어.","page":34,"tip":"enjoy = 즐기다!","flag":"text","exampleNote":""},{"id":"l2_t1_26","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"really","posEasy":"꾸밈","pos":"부사","meaning":"정말로","pronKo":"리얼리","emoji":"❗","example":"You can add other healthy foods like nuts and bananas, and it'll taste really good.","exampleWord":"really","exampleKo":"견과류나 바나나 같은 다른 건강식품을 넣으면 정말 맛있을 거야.","page":34,"tip":"real + ly = 정말로!","flag":"text","exampleNote":""},{"id":"l2_t1_27","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"thick","posEasy":"꾸밈","pos":"형용사","meaning":"걸쭉한, 두꺼운","pronKo":"씩","emoji":"🥤","example":"It's a thick acai berry smoothie in a bowl.","exampleWord":"thick","exampleKo":"그건 그릇에 담긴 걸쭉한 아사이 베리 스무디야.","page":34,"tip":"물컹하지 않고 걸쭉!","flag":"text","exampleNote":""},{"id":"l2_t1_28","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"which","posEasy":"꾸밈","pos":"대명사·형용사","meaning":"어느 것(사람), 어느, 어떤","pronKo":"위치","emoji":"❓","example":"Which of the three snacks do you want to eat, and why?","exampleWord":"Which","exampleKo":"세 가지 간식 중 어떤 걸 먹고 싶니? 그리고 왜?","page":34,"tip":"여러 개 중 '어느 것?' 고를 때!","flag":"text","exampleNote":""},{"id":"l2_t1_29","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"correct","posEasy":"행동","pos":"동사·형용사","meaning":"올바르게 고치다, 올바른","pronKo":"커렉트","emoji":"✔️","example":"Read and Correct","exampleWord":"Correct","exampleKo":"읽고 바르게 고치세요","page":35,"tip":"틀린 걸 바르게 고치기!","flag":"phrase","exampleNote":""},{"id":"l2_t1_30","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"ride","posEasy":"행동","pos":"동사","meaning":"타다","pronKo":"라이드","emoji":"🚴","example":"Tim can ride a horse.","exampleWord":"ride","exampleKo":"팀은 말을 탈 수 있어.","page":36,"tip":"말·자전거·버스를 '타다'!","flag":"exercise","exampleNote":""},{"id":"l2_t1_31","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"sentence","posEasy":"이름","pos":"명사","meaning":"문장","pronKo":"센턴스","emoji":"📝","example":null,"exampleWord":"sentence","exampleKo":"‘문장’이라는 뜻의 단어예요.","page":36,"tip":"주어 + 동사가 있는 한 줄 = 문장!","flag":"note","exampleNote":"교과서 인쇄 지면에서는 문장으로 확인되지 않았어요(듣기·영상 활동 단어). 소리로 단어와 뜻을 먼저 익혀요."},{"id":"l2_t1_32","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"trash","posEasy":"이름","pos":"명사","meaning":"쓰레기","pronKo":"트래시","emoji":"🗑️","example":"Look at Kevin! He is picking up the trash.","exampleWord":"trash","exampleKo":"케빈 좀 봐! 그가 쓰레기를 줍고 있어.","page":36,"tip":"쓰레기통 = trash can!","flag":"exercise","exampleNote":""},{"id":"l2_t1_33","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"soon","posEasy":"꾸밈","pos":"부사","meaning":"곧","pronKo":"순","emoji":"⏰","example":"The train will come soon.","exampleWord":"soon","exampleKo":"기차가 곧 올 거야.","page":37,"tip":"'곧' 올 때 soon!","flag":"text","exampleNote":""},{"id":"l2_t1_34","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"different","posEasy":"꾸밈","pos":"형용사","meaning":"다른","pronKo":"디퍼런트","emoji":"🔄","example":"I'll Be a Different Person","exampleWord":"Different","exampleKo":"나는 다른 사람이 될 거야","page":38,"tip":"different = 다른!","flag":"phrase","exampleNote":""},{"id":"l2_t1_35","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"important","posEasy":"꾸밈","pos":"형용사","meaning":"중요한","pronKo":"임포턴트","emoji":"⭐","example":"Health is important, and I will change my bad habits.","exampleWord":"important","exampleKo":"건강은 중요해, 그래서 나는 나쁜 습관을 바꿀 거야.","page":38,"tip":"꼭 필요한 것 = 중요한!","flag":"text","exampleNote":""},{"id":"l2_t1_36","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"instead","posEasy":"꾸밈","pos":"부사","meaning":"대신에","pronKo":"인스테드","emoji":"🔁","example":"From now on, I won't drink soda, and I will drink water instead.","exampleWord":"instead","exampleKo":"이제부터 나는 탄산음료를 마시지 않고 대신 물을 마실 거야.","page":38,"tip":"A 대신 B! '대신에'","flag":"text","exampleNote":""},{"id":"l2_t1_37","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":1,"word":"regularly","posEasy":"꾸밈","pos":"부사","meaning":"규칙적으로","pronKo":"레귤러리","emoji":"📆","example":"exercise regularly","exampleWord":"regularly","exampleKo":"규칙적으로 운동하다","page":40,"tip":"규칙적으로 꾸준히!","flag":"phrase","exampleNote":""},{"id":"l2_t0_01","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"eat","posEasy":"행동","pos":"동사","meaning":"먹다","pronKo":"잇","emoji":"🍴","example":"Eat the tofu chips with honey or garlic powder.","exampleWord":"Eat","exampleKo":"두부 칩을 꿀이나 마늘 가루와 함께 먹어 봐.","page":33,"tip":"먹다!","flag":"text","exampleNote":""},{"id":"l2_t0_02","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"food","posEasy":"이름","pos":"명사","meaning":"음식","pronKo":"푸드","emoji":"🍽️","example":"Let's make healthy food without flour.","exampleWord":"food","exampleKo":"밀가루 없이 건강한 음식을 만들어 보자.","page":31,"tip":"음식!","flag":"text","exampleNote":""},{"id":"l2_t0_03","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"make","posEasy":"행동","pos":"동사","meaning":"만들다","pronKo":"메이크","emoji":"👩‍🍳","example":"I'm making caprese skewers.","exampleWord":"making","exampleKo":"나는 카프레제 꼬치를 만들고 있어.","page":33,"tip":"무언가를 만들다!","flag":"text","exampleNote":""},{"id":"l2_t0_04","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"snack","posEasy":"이름","pos":"명사","meaning":"간식","pronKo":"스낵","emoji":"🍿","example":"They're making healthy and delicious snacks","exampleWord":"snacks","exampleKo":"그들은 건강하고 맛있는 간식을 만들고 있어.","page":32,"tip":"간식!","flag":"text","exampleNote":""},{"id":"l2_t0_05","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"water","posEasy":"이름","pos":"명사","meaning":"물","pronKo":"워터","emoji":"💧","example":"Get enough water.","exampleWord":"water","exampleKo":"물을 충분히 마셔요.","page":29,"tip":"마시는 물!","flag":"exercise","exampleNote":""},{"id":"l2_t0_06","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"sleep","posEasy":"이름","pos":"명사","meaning":"잠","pronKo":"슬립","emoji":"😴","example":"Get enough sleep.","exampleWord":"sleep","exampleKo":"잠을 충분히 자요.","page":29,"tip":"푹 자는 잠!","flag":"exercise","exampleNote":""},{"id":"l2_t0_07","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"exercise","posEasy":"행동","pos":"동사","meaning":"운동하다","pronKo":"엑서사이즈","emoji":"🏃","example":"How often do you exercise?","exampleWord":"exercise","exampleKo":"얼마나 자주 운동하니?","page":26,"tip":"몸을 움직여 운동하다!","flag":"text","exampleNote":""},{"id":"l2_t0_08","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"often","posEasy":"꾸밈","pos":"부사","meaning":"자주, 흔히","pronKo":"오픈","emoji":"🔁","example":"How often do you exercise?","exampleWord":"often","exampleKo":"얼마나 자주 운동하니?","page":26,"tip":"how often = 얼마나 자주!","flag":"text","exampleNote":""},{"id":"l2_t0_09","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"drink","posEasy":"행동","pos":"동사","meaning":"마시다","pronKo":"드링크","emoji":"🥤","example":"I drink too much soda.","exampleWord":"drink","exampleKo":"나는 탄산음료를 너무 많이 마셔.","page":38,"tip":"마시다!","flag":"text","exampleNote":""},{"id":"l2_t0_10","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"soda","posEasy":"이름","pos":"명사","meaning":"탄산음료","pronKo":"소다","emoji":"🥤","example":"I drink too much soda.","exampleWord":"soda","exampleKo":"나는 탄산음료를 너무 많이 마셔.","page":38,"tip":"톡 쏘는 탄산음료!","flag":"text","exampleNote":""},{"id":"l2_t0_11","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"cheese","posEasy":"이름","pos":"명사","meaning":"치즈","pronKo":"치즈","emoji":"🧀","example":"You just need mozzarella cheese, cherry tomatoes, and basil leaves.","exampleWord":"cheese","exampleKo":"모차렐라 치즈, 방울토마토, 바질 잎만 있으면 돼.","page":33,"tip":"치즈!","flag":"text","exampleNote":""},{"id":"l2_t0_12","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"banana","posEasy":"이름","pos":"명사","meaning":"바나나","pronKo":"버내너","emoji":"🍌","example":"You can add other healthy foods like nuts and bananas","exampleWord":"bananas","exampleKo":"견과류나 바나나 같은 다른 건강식품을 넣을 수 있어.","page":34,"tip":"바나나!","flag":"text","exampleNote":""},{"id":"l2_t0_13","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"taste","posEasy":"행동","pos":"동사","meaning":"맛이 나다, 맛보다","pronKo":"테이스트","emoji":"😋","example":"They'll taste good.","exampleWord":"taste","exampleKo":"맛있을 거야.","page":33,"tip":"맛을 볼 때!","flag":"text","exampleNote":""},{"id":"l2_t0_14","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"like","posEasy":"꾸밈","pos":"전치사","meaning":"~처럼, ~같은","pronKo":"라이크","emoji":"🎯","example":"You can add other healthy foods like nuts and bananas","exampleWord":"like","exampleKo":"견과류나 바나나 같은 다른 건강식품을 넣을 수 있어.","page":34,"tip":"'~처럼' 비교할 때!","flag":"text","exampleNote":""},{"id":"l2_t0_15","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"show","posEasy":"이름","pos":"명사","meaning":"쇼, 공연, 방송","pronKo":"쇼","emoji":"🎬","example":"Today, we have three teen chefs on the show.","exampleWord":"show","exampleKo":"오늘 이 쇼에는 세 명의 십 대 요리사가 있어요.","page":32,"tip":"방송 쇼!","flag":"text","exampleNote":""},{"id":"l2_t0_16","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"today","posEasy":"꾸밈","pos":"부사·명사","meaning":"오늘","pronKo":"투데이","emoji":"📅","example":"Today, we have three teen chefs on the show.","exampleWord":"Today","exampleKo":"오늘 이 쇼에는 세 명의 십 대 요리사가 있어요.","page":32,"tip":"바로 오늘!","flag":"text","exampleNote":""},{"id":"l2_t0_17","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"everyone","posEasy":"이름","pos":"대명사","meaning":"모두, 여러분","pronKo":"에브리원","emoji":"👋","example":"Hello, everyone!","exampleWord":"everyone","exampleKo":"여러분, 안녕하세요!","page":32,"tip":"every + one = 모두!","flag":"text","exampleNote":""},{"id":"l2_t0_18","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"world","posEasy":"이름","pos":"명사","meaning":"세계","pronKo":"월드","emoji":"🌍","example":"Acai berries are a superfood, and people all over the world enjoy them.","exampleWord":"world","exampleKo":"아사이 베리는 슈퍼푸드라서 전 세계 사람들이 즐겨 먹어.","page":34,"tip":"all over the world = 전 세계!","flag":"text","exampleNote":""},{"id":"l2_t0_19","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"walk","posEasy":"이름","pos":"명사·동사","meaning":"산책, 걷기; 걷다","pronKo":"워크","emoji":"🚶","example":"I will also go out for a walk more often.","exampleWord":"walk","exampleKo":"산책도 더 자주 나갈 거야.","page":38,"tip":"go for a walk = 산책하러 가다!","flag":"text","exampleNote":""},{"id":"l2_t0_20","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"every","posEasy":"꾸밈","pos":"한정사","meaning":"매, 모든","pronKo":"에브리","emoji":"📆","example":"Eat breakfast every day.","exampleWord":"every","exampleKo":"매일 아침밥을 먹어요.","page":29,"tip":"every day = 매일!","flag":"exercise","exampleNote":""},{"id":"l2_t0_21","lesson":2,"lessonTitle":"Eat, Play, and Live Well!","lessonTitleKo":"잘 먹고, 놀고, 건강하게 살자!","tier":0,"word":"train","posEasy":"이름","pos":"명사","meaning":"기차","pronKo":"트레인","emoji":"🚆","example":"The train will come soon.","exampleWord":"train","exampleKo":"기차가 곧 올 거야.","page":37,"tip":"철길 위를 달리는 기차!","flag":"text","exampleNote":""},{"id":"l3_t1_01","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"attitude","posEasy":"이름","pos":"명사","meaning":"태도","pronKo":"애티튜드","emoji":"🧭","example":"Different Attitudes, Different Results","exampleWord":"Attitudes","exampleKo":"다른 태도, 다른 결과","page":42,"tip":"마음가짐·태도!","flag":"phrase","exampleNote":""},{"id":"l3_t1_02","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"hear","posEasy":"행동","pos":"동사","meaning":"듣다","pronKo":"히어","emoji":"👂","example":"I'm sorry to hear that.","exampleWord":"hear","exampleKo":"그 말을 들으니 유감이야.","page":42,"tip":"귀로 듣다!","flag":"text","exampleNote":""},{"id":"l3_t1_03","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"minute","posEasy":"이름","pos":"명사","meaning":"(시간 단위의) 분","pronKo":"미닛","emoji":"⏱️","example":"We still have one more minute.","exampleWord":"minute","exampleKo":"우리는 아직 1분이 더 남았어.","page":42,"tip":"시계의 1분!","flag":"text","exampleNote":""},{"id":"l3_t1_04","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"positive","posEasy":"꾸밈","pos":"형용사","meaning":"긍정적인","pronKo":"파지티브","emoji":"☀️","example":"Let's Be Positive","exampleWord":"Positive","exampleKo":"긍정적으로 지내 보자","page":42,"tip":"밝고 긍정적으로!","flag":"phrase","exampleNote":""},{"id":"l3_t1_05","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"result","posEasy":"이름","pos":"명사","meaning":"결과","pronKo":"리절트","emoji":"🏁","example":"Different Attitudes, Different Results","exampleWord":"Results","exampleKo":"다른 태도, 다른 결과","page":42,"tip":"노력 끝에 나오는 결과!","flag":"phrase","exampleNote":""},{"id":"l3_t1_06","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"excited","posEasy":"꾸밈","pos":"형용사","meaning":"신이 난, 들뜬","pronKo":"익사이티드","emoji":"🤩","example":"I got a new bike. I'm excited.","exampleWord":"excited","exampleKo":"새 자전거를 샀어. 신이 나!","page":42,"tip":"기대돼서 신이 날 때!","flag":"text","exampleNote":""},{"id":"l3_t1_07","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"half","posEasy":"이름","pos":"명사·형용사","meaning":"반, 반의","pronKo":"하프","emoji":"🥛","example":"The glass is half full.","exampleWord":"half","exampleKo":"컵에 물이 반이나 차 있어.","page":43,"tip":"반쪽 = half!","flag":"text","exampleNote":""},{"id":"l3_t1_08","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"nervous","posEasy":"꾸밈","pos":"형용사","meaning":"초조한, 긴장한","pronKo":"너버스","emoji":"😰","example":"I'm so nervous. I can never do this.","exampleWord":"nervous","exampleKo":"너무 긴장돼. 난 절대 못 할 거야.","page":43,"tip":"긴장돼서 초조할 때!","flag":"text","exampleNote":""},{"id":"l3_t1_09","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"speech","posEasy":"이름","pos":"명사","meaning":"연설, 말하기","pronKo":"스피치","emoji":"🎤","example":"There was an English speech contest today.","exampleWord":"speech","exampleKo":"오늘 영어 말하기 대회가 있었어.","page":56,"tip":"사람들 앞에서 말하는 연설!","flag":"text","exampleNote":""},{"id":"l3_t1_10","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"empty","posEasy":"꾸밈","pos":"형용사","meaning":"비어 있는","pronKo":"엠프티","emoji":"🫙","example":"The glass is half empty.","exampleWord":"empty","exampleKo":"컵에 물이 반밖에 없어.","page":43,"tip":"텅 비어 있는!","flag":"text","exampleNote":""},{"id":"l3_t1_11","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"angry","posEasy":"꾸밈","pos":"형용사","meaning":"화난","pronKo":"앵그리","emoji":"😠","example":"upset · happy · worried · angry · excited · surprised","exampleWord":"angry","exampleKo":"속상한 · 행복한 · 걱정하는 · 화난 · 신이 난 · 놀란","page":44,"tip":"부글부글 화났을 때!","flag":"phrase","exampleNote":""},{"id":"l3_t1_12","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"lose","posEasy":"행동","pos":"동사","meaning":"잃어버리다, (경기에) 지다","pronKo":"루즈","emoji":"😢","example":"I lost my earphones. I'm upset.","exampleWord":"lost","exampleKo":"이어폰을 잃어버렸어. 속상해.","page":44,"tip":"잃어버렸을 때 lose!","flag":"text","exampleNote":""},{"id":"l3_t1_13","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"situation","posEasy":"이름","pos":"명사","meaning":"상황","pronKo":"시추에이션","emoji":"🎬","example":"Situation 1: They didn't practice hard, and they just felt hopeless.","exampleWord":"Situation","exampleKo":"상황 1: 그들은 열심히 연습하지 않았고, 그저 절망감을 느꼈다.","page":51,"tip":"지금 벌어진 '상황'!","flag":"text","exampleNote":""},{"id":"l3_t1_14","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"surprised","posEasy":"꾸밈","pos":"형용사","meaning":"놀란","pronKo":"서프라이즈드","emoji":"😲","example":"upset · happy · worried · angry · excited · surprised","exampleWord":"surprised","exampleKo":"속상한 · 행복한 · 걱정하는 · 화난 · 신이 난 · 놀란","page":44,"tip":"깜짝 놀랐을 때!","flag":"phrase","exampleNote":""},{"id":"l3_t1_15","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"upset","posEasy":"꾸밈","pos":"형용사","meaning":"속상한","pronKo":"업셋","emoji":"😞","example":"I lost my earphones. I'm upset.","exampleWord":"upset","exampleKo":"이어폰을 잃어버렸어. 속상해.","page":44,"tip":"속이 상할 때!","flag":"text","exampleNote":""},{"id":"l3_t1_16","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"cheer","posEasy":"행동","pos":"동사","meaning":"응원하다","pronKo":"치어","emoji":"📣","example":"Cheer up! You can do it.","exampleWord":"Cheer","exampleKo":"힘내! 넌 할 수 있어.","page":50,"tip":"'힘내!' 응원할 때!","flag":"text","exampleNote":""},{"id":"l3_t1_17","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"happen","posEasy":"행동","pos":"동사","meaning":"일어나다, 발생하다","pronKo":"해픈","emoji":"❔","example":"What happened to Alex?","exampleWord":"happened","exampleKo":"앨릭스에게 무슨 일이 있었어?","page":45,"tip":"무슨 일이 일어났는지 물을 때!","flag":"text","exampleNote":""},{"id":"l3_t1_18","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"message","posEasy":"이름","pos":"명사","meaning":"메시지, 교훈","pronKo":"메시지","emoji":"💬","example":"\"Always Smile\" is our group's positive message.","exampleWord":"message","exampleKo":"\"Always Smile\"은 우리 모둠의 긍정 메시지야.","page":55,"tip":"마음에 전하는 말!","flag":"text","exampleNote":""},{"id":"l3_t1_19","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"text","posEasy":"행동","pos":"동사","meaning":"문자를 보내다","pronKo":"텍스트","emoji":"📱","example":"Well, he's sick. He texted me.","exampleWord":"texted","exampleKo":"그가 아파. 나에게 문자를 보냈어.","page":49,"tip":"문자 보내다!","flag":"text","exampleNote":""},{"id":"l3_t1_20","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"lead","posEasy":"행동","pos":"동사","meaning":"이끌다","pronKo":"리드","emoji":"🧭","example":"lead / read","exampleWord":"lead","exampleKo":"lead(이끌다) / read(읽다) — 소리 구별","page":46,"tip":"앞에서 이끌다!","flag":"phrase","exampleNote":""},{"id":"l3_t1_21","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"spin","posEasy":"행동","pos":"동사","meaning":"(빠르게) 돌다, 돌리다","pronKo":"스핀","emoji":"🌀","example":"Talk and Play — Spinning Game","exampleWord":"Spinning","exampleKo":"말하고 놀기 — 돌림판 게임","page":46,"tip":"빙글빙글 돌다!","flag":"phrase","exampleNote":""},{"id":"l3_t1_22","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"fault","posEasy":"이름","pos":"명사","meaning":"잘못","pronKo":"폴트","emoji":"🙅","example":"Don't worry. It's not your fault.","exampleWord":"fault","exampleKo":"걱정하지 마. 네 잘못이 아니야.","page":47,"tip":"네 잘못이 아니야 = It's not your fault!","flag":"text","exampleNote":""},{"id":"l3_t1_23","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"proud","posEasy":"꾸밈","pos":"형용사","meaning":"자랑스러운","pronKo":"프라우드","emoji":"🏅","example":"Good job. I'm proud of you.","exampleWord":"proud","exampleKo":"잘했어. 네가 자랑스러워.","page":47,"tip":"be proud of = ~이 자랑스럽다!","flag":"text","exampleNote":""},{"id":"l3_t1_24","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"quit","posEasy":"행동","pos":"동사","meaning":"그만두다","pronKo":"퀴트","emoji":"🚪","example":"Tim quit his job. He just texted me.","exampleWord":"quit","exampleKo":"팀이 일을 그만뒀어. 방금 문자를 보냈어.","page":47,"tip":"하던 걸 그만둘 때!","flag":"text","exampleNote":""},{"id":"l3_t1_25","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"support","posEasy":"이름","pos":"명사·동사","meaning":"지지, 응원; 지지하다","pronKo":"서포트","emoji":"🤝","example":"Thank you for your support.","exampleWord":"support","exampleKo":"응원해 줘서 고마워.","page":47,"tip":"힘을 보태 주는 것!","flag":"text","exampleNote":""},{"id":"l3_t1_26","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"interested","posEasy":"꾸밈","pos":"형용사","meaning":"관심 있는","pronKo":"인터레스티드","emoji":"👀","example":"I know, but I'm interested.","exampleWord":"interested","exampleKo":"알지만, 나는 관심 있어.","page":48,"tip":"'관심 있어!' 할 때!","flag":"text","exampleNote":""},{"id":"l3_t1_27","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"kid","posEasy":"행동","pos":"동사","meaning":"농담하다 (명사: 아이)","pronKo":"키드","emoji":"😜","example":"Are you kidding?","exampleWord":"kidding","exampleKo":"농담하는 거야?","page":48,"tip":"Are you kidding? = 농담이지?","flag":"text","exampleNote":""},{"id":"l3_t1_28","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"terrible","posEasy":"꾸밈","pos":"형용사","meaning":"끔찍한, 형편없는","pronKo":"테러블","emoji":"😱","example":"We're all terrible dancers.","exampleWord":"terrible","exampleKo":"우리는 다 끔찍한 댄서야.","page":48,"tip":"아주 형편없을 때!","flag":"text","exampleNote":""},{"id":"l3_t1_29","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"finally","posEasy":"꾸밈","pos":"부사","meaning":"마침내, 드디어","pronKo":"파이널리","emoji":"🏁","example":"After weeks of unhappy practices, they finally quit.","exampleWord":"finally","exampleKo":"몇 주간 즐겁지 않은 연습 끝에, 그들은 마침내 그만두었다.","page":49,"tip":"드디어! 마침내!","flag":"text","exampleNote":""},{"id":"l3_t1_30","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"waste","posEasy":"행동","pos":"동사","meaning":"낭비하다","pronKo":"웨이스트","emoji":"🗑️","example":"We're just wasting our time.","exampleWord":"wasting","exampleKo":"우리는 그냥 시간을 낭비하고 있어.","page":49,"tip":"시간을 허투루 쓰는 것!","flag":"text","exampleNote":""},{"id":"l3_t1_31","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"famous","posEasy":"꾸밈","pos":"형용사","meaning":"유명한","pronKo":"페이머스","emoji":"🌟","example":"They were famous.","exampleWord":"famous","exampleKo":"그들은 유명했다.","page":52,"tip":"많이 알려진!","flag":"text","exampleNote":""},{"id":"l3_t1_32","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"dish","posEasy":"이름","pos":"명사","meaning":"접시","pronKo":"디시","emoji":"🍽️","example":"I washed the dishes yesterday.","exampleWord":"dishes","exampleKo":"나 어제 설거지했어.","page":52,"tip":"설거지 = wash the dishes!","flag":"text","exampleNote":""},{"id":"l3_t1_33","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"seat","posEasy":"이름","pos":"명사","meaning":"좌석","pronKo":"시트","emoji":"💺","example":"the seat in front of you","exampleWord":"seat","exampleKo":"네 앞 좌석","page":53,"tip":"앉는 자리!","flag":"phrase","exampleNote":""},{"id":"l3_t1_34","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"throw","posEasy":"행동","pos":"동사","meaning":"던지다","pronKo":"쓰로우","emoji":"🗑️","example":"Throw your trash in the trash can.","exampleWord":"Throw","exampleKo":"쓰레기는 쓰레기통에 버리세요.","page":53,"tip":"휙 던지다!","flag":"exercise","exampleNote":""},{"id":"l3_t1_35","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"sign","posEasy":"이름","pos":"명사","meaning":"표지판, 신호","pronKo":"사인","emoji":"🪧","example":"The signs all have positive messages.","exampleWord":"signs","exampleKo":"그 표지판들은 모두 긍정적인 메시지를 담고 있어.","page":55,"tip":"길가에 세워진 표지판!","flag":"exercise","exampleNote":""},{"id":"l3_t1_36","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":1,"word":"hungry","posEasy":"꾸밈","pos":"형용사","meaning":"배고픈","pronKo":"헝그리","emoji":"🍔","example":"We were hungry after the game, so we ate hamburgers.","exampleWord":"hungry","exampleKo":"우리는 경기 후에 배가 고파서 햄버거를 먹었다.","page":56,"tip":"배가 꼬르륵!","flag":"exercise","exampleNote":""},{"id":"l3_t0_01","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"sorry","posEasy":"꾸밈","pos":"형용사","meaning":"미안한, 유감스러운","pronKo":"쏘리","emoji":"😔","example":"I'm sorry to hear that.","exampleWord":"sorry","exampleKo":"그 말을 들으니 유감이야.","page":44,"tip":"유감스러울 때!","flag":"text","exampleNote":""},{"id":"l3_t0_02","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"worry","posEasy":"행동","pos":"동사","meaning":"걱정하다","pronKo":"워리","emoji":"😟","example":"Don't worry.","exampleWord":"worry","exampleKo":"걱정하지 마.","page":42,"tip":"걱정하지 마!","flag":"text","exampleNote":""},{"id":"l3_t0_03","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"thank","posEasy":"행동","pos":"동사","meaning":"감사하다","pronKo":"땡크","emoji":"🙏","example":"Thank you for your support.","exampleWord":"Thank","exampleKo":"응원해 줘서 고마워.","page":47,"tip":"고마워!","flag":"text","exampleNote":""},{"id":"l3_t0_04","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"team","posEasy":"이름","pos":"명사","meaning":"팀, 모둠","pronKo":"팀","emoji":"👥","example":"Let's make a team and enter the contest.","exampleWord":"team","exampleKo":"팀을 만들어서 대회에 나가 보자.","page":48,"tip":"함께 하는 팀!","flag":"text","exampleNote":""},{"id":"l3_t0_05","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"dance","posEasy":"이름","pos":"명사","meaning":"춤, 댄스","pronKo":"댄스","emoji":"💃","example":"Every year, Yuna's school holds a dance contest.","exampleWord":"dance","exampleKo":"매년 유나의 학교는 춤 대회를 연다.","page":48,"tip":"춤!","flag":"text","exampleNote":""},{"id":"l3_t0_06","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"contest","posEasy":"이름","pos":"명사","meaning":"대회, 시합","pronKo":"콘테스트","emoji":"🏆","example":"This year's contest is next month.","exampleWord":"contest","exampleKo":"올해 대회는 다음 달이야.","page":48,"tip":"실력을 겨루는 대회!","flag":"text","exampleNote":""},{"id":"l3_t0_07","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"mistake","posEasy":"이름","pos":"명사","meaning":"실수","pronKo":"미스테이크","emoji":"❌","example":"We're making too many mistakes.","exampleWord":"mistakes","exampleKo":"우리는 실수를 너무 많이 하고 있어.","page":49,"tip":"make a mistake = 실수하다!","flag":"text","exampleNote":""},{"id":"l3_t0_08","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"tired","posEasy":"꾸밈","pos":"형용사","meaning":"피곤한","pronKo":"타이어드","emoji":"😪","example":"I'm so tired.","exampleWord":"tired","exampleKo":"나 너무 피곤해.","page":49,"tip":"피곤할 때!","flag":"text","exampleNote":""},{"id":"l3_t0_09","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"sick","posEasy":"꾸밈","pos":"형용사","meaning":"아픈","pronKo":"식","emoji":"🤒","example":"Well, he's sick. He texted me.","exampleWord":"sick","exampleKo":"그가 아파. 나에게 문자를 보냈어.","page":49,"tip":"몸이 아플 때!","flag":"text","exampleNote":""},{"id":"l3_t0_10","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"tomorrow","posEasy":"꾸밈","pos":"부사·명사","meaning":"내일","pronKo":"투모로우","emoji":"📅","example":"The contest is tomorrow, but Yuna and her teammates are not practicing.","exampleWord":"tomorrow","exampleKo":"대회는 내일이지만, 유나와 팀원들은 연습하지 않고 있다.","page":49,"tip":"바로 내일!","flag":"text","exampleNote":""},{"id":"l3_t0_11","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"test","posEasy":"이름","pos":"명사","meaning":"시험, 테스트","pronKo":"테스트","emoji":"📝","example":"I didn't do well on the test.","exampleWord":"test","exampleKo":"나는 시험을 잘 못 봤어.","page":44,"tip":"시험!","flag":"text","exampleNote":""},{"id":"l3_t0_12","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"win","posEasy":"행동","pos":"동사","meaning":"이기다, (상을) 받다","pronKo":"윈","emoji":"🏆","example":"I won the singing contest.","exampleWord":"won","exampleKo":"나는 노래 대회에서 이겼어.","page":44,"tip":"1등으로 이기다!","flag":"text","exampleNote":""},{"id":"l3_t0_13","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"best","posEasy":"꾸밈","pos":"형용사·부사","meaning":"최고의, 가장 잘","pronKo":"베스트","emoji":"🥇","example":"We did our best.","exampleWord":"best","exampleKo":"우리는 최선을 다했어.","page":50,"tip":"do one's best = 최선을 다하다!","flag":"text","exampleNote":""},{"id":"l3_t0_14","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"great","posEasy":"꾸밈","pos":"형용사","meaning":"훌륭한, 아주 좋은","pronKo":"그레이트","emoji":"👍","example":"That's great.","exampleWord":"great","exampleKo":"그거 아주 좋다!","page":44,"tip":"아주 좋아!","flag":"text","exampleNote":""},{"id":"l3_t0_15","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"job","posEasy":"이름","pos":"명사","meaning":"일, 직업","pronKo":"잡","emoji":"💼","example":"Good job!","exampleWord":"job","exampleKo":"잘했어!","page":50,"tip":"Good job! = 잘했어!","flag":"text","exampleNote":""},{"id":"l3_t0_16","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"help","posEasy":"행동","pos":"동사","meaning":"돕다","pronKo":"헬프","emoji":"🤝","example":"She was carrying a heavy bag, so I helped her.","exampleWord":"helped","exampleKo":"그녀는 무거운 가방을 들고 있어서, 내가 도와드렸다.","page":54,"tip":"도와주다!","flag":"text","exampleNote":""},{"id":"l3_t0_17","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"heavy","posEasy":"꾸밈","pos":"형용사","meaning":"무거운","pronKo":"헤비","emoji":"🏋️","example":"She was carrying a heavy bag, so I helped her.","exampleWord":"heavy","exampleKo":"그녀는 무거운 가방을 들고 있어서, 내가 도와드렸다.","page":54,"tip":"무거운!","flag":"text","exampleNote":""},{"id":"l3_t0_18","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"again","posEasy":"꾸밈","pos":"부사","meaning":"다시, 또","pronKo":"어게인","emoji":"🔁","example":"I made a mistake again. I'm sorry.","exampleWord":"again","exampleKo":"내가 또 실수했어. 미안해.","page":50,"tip":"한 번 더!","flag":"text","exampleNote":""},{"id":"l3_t0_19","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"birthday","posEasy":"이름","pos":"명사","meaning":"생일","pronKo":"벌스데이","emoji":"🎂","example":"Tomorrow is my birthday. I'm excited.","exampleWord":"birthday","exampleKo":"내일은 내 생일이야. 신이 나!","page":46,"tip":"태어난 날 = 생일!","flag":"text","exampleNote":""},{"id":"l3_t0_20","lesson":3,"lessonTitle":"Let's Be Positive","lessonTitleKo":"긍정적으로 지내 보자","tier":0,"word":"bus","posEasy":"이름","pos":"명사","meaning":"버스","pronKo":"버스","emoji":"🚌","example":"I missed the bus. I'm upset.","exampleWord":"bus","exampleKo":"버스를 놓쳤어. 속상해.","page":46,"tip":"버스를 놓치면 아쉽지!","flag":"text","exampleNote":""},{"id":"l4_t1_01","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"forward","posEasy":"꾸밈","pos":"부사","meaning":"앞으로","pronKo":"포워드","emoji":"⏩","example":"I'm looking forward to it.","exampleWord":"forward","exampleKo":"정말 기대돼!","page":58,"tip":"look forward to = ~을 기대하다!","flag":"text","exampleNote":""},{"id":"l4_t1_02","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"gate","posEasy":"이름","pos":"명사","meaning":"문, 대문","pronKo":"게이트","emoji":"🌉","example":"Golden Gate Bridge, USA","exampleWord":"Gate","exampleKo":"골든 게이트 브리지, 미국","page":58,"tip":"큰 대문!","flag":"phrase","exampleNote":""},{"id":"l4_t1_03","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"golden","posEasy":"꾸밈","pos":"형용사","meaning":"황금빛의, 금으로 만든","pronKo":"골든","emoji":"✨","example":"Golden Gate Bridge, USA","exampleWord":"Golden","exampleKo":"골든 게이트 브리지, 미국","page":58,"tip":"gold(금) + en = 황금빛!","flag":"phrase","exampleNote":""},{"id":"l4_t1_04","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"joy","posEasy":"이름","pos":"명사","meaning":"기쁨, 즐거움","pronKo":"조이","emoji":"😊","example":"The Joy of Traveling","exampleWord":"Joy","exampleKo":"여행의 즐거움","page":58,"tip":"기쁨과 즐거움!","flag":"phrase","exampleNote":""},{"id":"l4_t1_05","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"village","posEasy":"이름","pos":"명사","meaning":"마을","pronKo":"빌리지","emoji":"🏘️","example":"The Colorful Villages of the World","exampleWord":"Villages","exampleKo":"세계의 알록달록한 마을들","page":58,"tip":"작은 마을!","flag":"phrase","exampleNote":""},{"id":"l4_t1_06","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"opera","posEasy":"이름","pos":"명사","meaning":"오페라","pronKo":"오페라","emoji":"🎭","example":"Sydney Opera House, Australia","exampleWord":"Opera","exampleKo":"시드니 오페라 하우스, 호주","page":59,"tip":"노래로 하는 공연!","flag":"phrase","exampleNote":""},{"id":"l4_t1_07","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"tower","posEasy":"이름","pos":"명사","meaning":"탑","pronKo":"타워","emoji":"🗼","example":"Eiffel Tower, France","exampleWord":"Tower","exampleKo":"에펠탑, 프랑스","page":59,"tip":"높이 솟은 탑!","flag":"phrase","exampleNote":""},{"id":"l4_t1_08","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"information","posEasy":"이름","pos":"명사","meaning":"정보","pronKo":"인포메이션","emoji":"ℹ️","example":null,"exampleWord":"information","exampleKo":"‘정보’라는 뜻의 단어예요.","page":61,"tip":"알려 주는 내용 = 정보!","flag":"note","exampleNote":"교과서 인쇄 지면에서는 문장으로 확인되지 않았어요(듣기·영상 활동 단어). 소리로 단어와 뜻을 먼저 익혀요."},{"id":"l4_t1_09","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"museum","posEasy":"이름","pos":"명사","meaning":"박물관","pronKo":"뮤지엄","emoji":"🏛️","example":"visit the British Museum","exampleWord":"Museum","exampleKo":"대영박물관에 가다","page":61,"tip":"옛 물건을 보여 주는 곳!","flag":"phrase","exampleNote":""},{"id":"l4_t1_10","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"tour","posEasy":"이름","pos":"명사","meaning":"여행, 관광","pronKo":"투어","emoji":"🧭","example":"Listen to the tour guide.","exampleWord":"tour","exampleKo":"투어 가이드의 말을 들어 보세요.","page":61,"tip":"tour guide = 관광 안내원!","flag":"phrase","exampleNote":""},{"id":"l4_t1_11","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"cliff","posEasy":"이름","pos":"명사","meaning":"절벽","pronKo":"클리프","emoji":"⛰️","example":"Ronda is on cliffs, so the views are fantastic.","exampleWord":"cliffs","exampleKo":"론다는 절벽 위에 있어서 풍경이 환상적이야.","page":65,"tip":"깎아지른 낭떠러지!","flag":"text","exampleNote":""},{"id":"l4_t1_12","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"island","posEasy":"이름","pos":"명사","meaning":"섬","pronKo":"아일랜드","emoji":"🏝️","example":"I'm on Purple Island in Korea.","exampleWord":"Island","exampleKo":"나는 한국의 퍼플 아일랜드에 있어.","page":68,"tip":"바다에 둘러싸인 섬!","flag":"text","exampleNote":""},{"id":"l4_t1_13","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"narrow","posEasy":"꾸밈","pos":"형용사","meaning":"좁은","pronKo":"내로우","emoji":"↔️","example":"I also enjoyed walking through the narrow streets.","exampleWord":"narrow","exampleKo":"좁은 거리를 걸어 다니는 것도 즐거웠어.","page":67,"tip":"폭이 좁은!","flag":"text","exampleNote":""},{"id":"l4_t1_14","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"pearl","posEasy":"이름","pos":"명사","meaning":"진주","pronKo":"펄","emoji":"🫧","example":"I'm in Chefchaouen, the Blue Pearl of Morocco.","exampleWord":"Pearl","exampleKo":"나는 모로코의 푸른 진주, 셰프샤우엔에 있어.","page":67,"tip":"조개 안에서 나오는 보석!","flag":"text","exampleNote":""},{"id":"l4_t1_15","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"purple","posEasy":"꾸밈","pos":"형용사·명사","meaning":"보라색의, 보라색","pronKo":"퍼플","emoji":"💜","example":"Purple is my favorite color, so the island is just perfect for me.","exampleWord":"Purple","exampleKo":"보라색은 내가 가장 좋아하는 색이라 이 섬은 나에게 딱이야.","page":68,"tip":"보라색!","flag":"text","exampleNote":""},{"id":"l4_t1_16","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"souvenir","posEasy":"이름","pos":"명사","meaning":"기념품","pronKo":"수베니어","emoji":"🎁","example":"They were full of interesting shops, and I bought some souvenirs.","exampleWord":"souvenirs","exampleKo":"재미있는 가게들이 가득했고, 나는 기념품을 좀 샀어.","page":67,"tip":"여행지에서 사 오는 기념품!","flag":"text","exampleNote":""},{"id":"l4_t1_17","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"especially","posEasy":"꾸밈","pos":"부사","meaning":"특히","pronKo":"이스페셜리","emoji":"⭐","example":"All the food here is great, but I especially like the churros.","exampleWord":"especially","exampleKo":"여기 음식은 다 맛있지만, 나는 특히 추로스를 좋아해.","page":65,"tip":"여럿 중 '특히' 하나!","flag":"text","exampleNote":""},{"id":"l4_t1_18","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"fantastic","posEasy":"꾸밈","pos":"형용사","meaning":"환상적인, 굉장한","pronKo":"판타스틱","emoji":"🤩","example":"Ronda is on cliffs, so the views are fantastic.","exampleWord":"fantastic","exampleKo":"론다는 절벽 위에 있어서 풍경이 환상적이야.","page":65,"tip":"'와, 환상적!'","flag":"text","exampleNote":""},{"id":"l4_t1_19","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"spend","posEasy":"행동","pos":"동사","meaning":"(시간을) 보내다","pronKo":"스펜드","emoji":"⏳","example":"Hemingway loved Ronda and spent many summers here.","exampleWord":"spent","exampleKo":"헤밍웨이는 론다를 사랑했고 이곳에서 많은 여름을 보냈다.","page":65,"tip":"시간을 보내다!","flag":"text","exampleNote":""},{"id":"l4_t1_20","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"view","posEasy":"이름","pos":"명사","meaning":"경치, 전망","pronKo":"뷰","emoji":"🌄","example":"And the views!","exampleWord":"views","exampleKo":"그리고 이 경치 좀 봐!","page":65,"tip":"눈에 보이는 경치!","flag":"text","exampleNote":""},{"id":"l4_t1_21","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"local","posEasy":"이름","pos":"명사","meaning":"주민, 현지인","pronKo":"로컬","emoji":"🧑‍🌾","example":"Now, I'm drinking mint tea at a tea house, just like the locals.","exampleWord":"locals","exampleKo":"지금 나는 현지인들처럼 찻집에서 민트차를 마시고 있어.","page":67,"tip":"그 지역에 사는 현지인!","flag":"text","exampleNote":""},{"id":"l4_t1_22","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"bicycle","posEasy":"이름","pos":"명사","meaning":"자전거","pronKo":"바이시클","emoji":"🚲","example":"The island is not big, so I'm going to explore it by bicycle.","exampleWord":"bicycle","exampleKo":"섬이 크지 않아서 자전거로 둘러볼 거야.","page":68,"tip":"두 바퀴 자전거!","flag":"text","exampleNote":""},{"id":"l4_t1_23","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"explore","posEasy":"행동","pos":"동사","meaning":"탐험하다, 둘러보다","pronKo":"익스플로어","emoji":"🧭","example":"The island is not big, so I'm going to explore it by bicycle.","exampleWord":"explore","exampleKo":"섬이 크지 않아서 자전거로 둘러볼 거야.","page":68,"tip":"새 곳을 이리저리 둘러보기!","flag":"text","exampleNote":""},{"id":"l4_t1_24","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"fee","posEasy":"이름","pos":"명사","meaning":"요금","pronKo":"피","emoji":"💰","example":"I didn't even pay the entrance fee to the island.","exampleWord":"fee","exampleKo":"나는 섬 입장료조차 내지 않았어.","page":68,"tip":"entrance fee = 입장료!","flag":"text","exampleNote":""},{"id":"l4_t1_25","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"perfect","posEasy":"꾸밈","pos":"형용사","meaning":"완벽한, 딱 맞는","pronKo":"퍼펙트","emoji":"👌","example":"Purple is my favorite color, so the island is just perfect for me.","exampleWord":"perfect","exampleKo":"보라색은 내가 가장 좋아하는 색이라 이 섬은 나에게 딱이야.","page":68,"tip":"더할 나위 없이 딱!","flag":"text","exampleNote":""},{"id":"l4_t1_26","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":1,"word":"rental","posEasy":"이름","pos":"명사","meaning":"대여, 빌려주기","pronKo":"렌털","emoji":"🏪","example":"Now, I'm on my way to a bike rental shop.","exampleWord":"rental","exampleKo":"지금 나는 자전거 대여점으로 가는 길이야.","page":68,"tip":"빌려주는 가게 = rental shop!","flag":"text","exampleNote":""},{"id":"l4_t0_01","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"summer","posEasy":"이름","pos":"명사","meaning":"여름","pronKo":"서머","emoji":"☀️","example":"What are you going to do this summer?","exampleWord":"summer","exampleKo":"이번 여름에 뭐 할 거니?","page":60,"tip":"더운 여름!","flag":"text","exampleNote":""},{"id":"l4_t0_02","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"look","posEasy":"행동","pos":"동사","meaning":"보다","pronKo":"룩","emoji":"👀","example":"I'm looking forward to it.","exampleWord":"looking","exampleKo":"정말 기대돼!","page":60,"tip":"look forward to = 기대하다!","flag":"text","exampleNote":""},{"id":"l4_t0_03","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"trip","posEasy":"이름","pos":"명사","meaning":"여행","pronKo":"트립","emoji":"✈️","example":"I'm looking forward to my trip!","exampleWord":"trip","exampleKo":"내 여행이 정말 기대돼!","page":61,"tip":"신나는 여행!","flag":"text","exampleNote":""},{"id":"l4_t0_04","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"picture","posEasy":"이름","pos":"명사","meaning":"사진, 그림","pronKo":"픽처","emoji":"📷","example":"All day long, I enjoyed taking pictures of the blue streets and blue buildings.","exampleWord":"pictures","exampleKo":"하루 종일 파란 거리와 파란 건물들 사진 찍는 걸 즐겼어.","page":67,"tip":"take pictures = 사진 찍다!","flag":"text","exampleNote":""},{"id":"l4_t0_05","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"blue","posEasy":"꾸밈","pos":"형용사","meaning":"파란","pronKo":"블루","emoji":"💙","example":"Most buildings here are white, and they are so beautiful against the blue sky.","exampleWord":"blue","exampleKo":"여기 대부분 건물은 하얗고, 파란 하늘과 어우러져 정말 아름다워.","page":65,"tip":"파란색!","flag":"text","exampleNote":""},{"id":"l4_t0_06","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"white","posEasy":"꾸밈","pos":"형용사","meaning":"하얀","pronKo":"화이트","emoji":"🤍","example":"Most buildings here are white, and they are so beautiful against the blue sky.","exampleWord":"white","exampleKo":"여기 대부분 건물은 하얗고, 파란 하늘과 어우러져 정말 아름다워.","page":65,"tip":"하얀색!","flag":"text","exampleNote":""},{"id":"l4_t0_07","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"sky","posEasy":"이름","pos":"명사","meaning":"하늘","pronKo":"스카이","emoji":"🌤️","example":"Most buildings here are white, and they are so beautiful against the blue sky.","exampleWord":"sky","exampleKo":"여기 대부분 건물은 하얗고, 파란 하늘과 어우러져 정말 아름다워.","page":65,"tip":"머리 위 하늘!","flag":"text","exampleNote":""},{"id":"l4_t0_08","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"building","posEasy":"이름","pos":"명사","meaning":"건물","pronKo":"빌딩","emoji":"🏢","example":"Most buildings here are white, and they are so beautiful against the blue sky.","exampleWord":"buildings","exampleKo":"여기 대부분 건물은 하얗고, 파란 하늘과 어우러져 정말 아름다워.","page":65,"tip":"세워진 건물!","flag":"text","exampleNote":""},{"id":"l4_t0_09","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"street","posEasy":"이름","pos":"명사","meaning":"거리, 길","pronKo":"스트리트","emoji":"🛣️","example":"All day long, I enjoyed taking pictures of the blue streets and blue buildings.","exampleWord":"streets","exampleKo":"하루 종일 파란 거리와 파란 건물들 사진 찍는 걸 즐겼어.","page":67,"tip":"건물 사이의 거리!","flag":"text","exampleNote":""},{"id":"l4_t0_10","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"shop","posEasy":"이름","pos":"명사","meaning":"가게","pronKo":"샵","emoji":"🛍️","example":"They were full of interesting shops, and I bought some souvenirs.","exampleWord":"shops","exampleKo":"재미있는 가게들이 가득했고, 나는 기념품을 좀 샀어.","page":67,"tip":"물건 파는 가게!","flag":"text","exampleNote":""},{"id":"l4_t0_11","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"buy","posEasy":"행동","pos":"동사","meaning":"사다","pronKo":"바이","emoji":"🛒","example":"They were full of interesting shops, and I bought some souvenirs.","exampleWord":"bought","exampleKo":"재미있는 가게들이 가득했고, 나는 기념품을 좀 샀어.","page":67,"tip":"사다! (과거형 bought)","flag":"text","exampleNote":""},{"id":"l4_t0_12","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"morning","posEasy":"이름","pos":"명사","meaning":"아침","pronKo":"모닝","emoji":"🌅","example":"They are going to go to Tower Bridge in the morning.","exampleWord":"morning","exampleKo":"그들은 아침에 타워 브리지에 갈 거야.","page":61,"tip":"아침!","flag":"text","exampleNote":""},{"id":"l4_t0_13","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"bridge","posEasy":"이름","pos":"명사","meaning":"다리","pronKo":"브리지","emoji":"🌉","example":"Almost everything here is purple — the houses, the buses, and even the bridges.","exampleWord":"bridges","exampleKo":"여기 거의 모든 것이 보라색이야 — 집, 버스, 심지어 다리까지.","page":68,"tip":"강 위를 건너는 다리!","flag":"text","exampleNote":""},{"id":"l4_t0_14","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"house","posEasy":"이름","pos":"명사","meaning":"집","pronKo":"하우스","emoji":"🏠","example":"Almost everything here is purple — the houses, the buses, and even the bridges.","exampleWord":"houses","exampleKo":"여기 거의 모든 것이 보라색이야 — 집, 버스, 심지어 다리까지.","page":68,"tip":"사람이 사는 집!","flag":"text","exampleNote":""},{"id":"l4_t0_15","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"color","posEasy":"이름","pos":"명사","meaning":"색, 색깔","pronKo":"컬러","emoji":"🎨","example":"Purple is my favorite color, so the island is just perfect for me.","exampleWord":"color","exampleKo":"보라색은 내가 가장 좋아하는 색이라 이 섬은 나에게 딱이야.","page":68,"tip":"색깔!","flag":"text","exampleNote":""},{"id":"l4_t0_16","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"wear","posEasy":"행동","pos":"동사","meaning":"입다","pronKo":"웨어","emoji":"👕","example":"I was wearing a purple T-shirt.","exampleWord":"wearing","exampleKo":"나는 보라색 티셔츠를 입고 있었어.","page":68,"tip":"옷을 입다!","flag":"text","exampleNote":""},{"id":"l4_t0_17","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"pay","posEasy":"행동","pos":"동사","meaning":"내다, 지불하다","pronKo":"페이","emoji":"💳","example":"I didn't even pay the entrance fee to the island.","exampleWord":"pay","exampleKo":"나는 섬 입장료조차 내지 않았어.","page":68,"tip":"돈을 내다!","flag":"text","exampleNote":""},{"id":"l4_t0_18","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"restaurant","posEasy":"이름","pos":"명사","meaning":"식당","pronKo":"레스토랑","emoji":"🍽️","example":"Now, we're eating lunch on the terrace of a restaurant.","exampleWord":"restaurant","exampleKo":"지금 우리는 식당 테라스에서 점심을 먹고 있어.","page":65,"tip":"음식 파는 식당!","flag":"text","exampleNote":""},{"id":"l4_t0_19","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"big","posEasy":"꾸밈","pos":"형용사","meaning":"큰","pronKo":"빅","emoji":"🐘","example":"The island is not big, so I'm going to explore it by bicycle.","exampleWord":"big","exampleKo":"섬이 크지 않아서 자전거로 둘러볼 거야.","page":68,"tip":"큰!","flag":"text","exampleNote":""},{"id":"l4_t0_20","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"early","posEasy":"꾸밈","pos":"부사","meaning":"일찍","pronKo":"얼리","emoji":"🌄","example":"Tomorrow, I'm going to get up early and enjoy a beautiful sunrise.","exampleWord":"early","exampleKo":"내일 일찍 일어나서 아름다운 일출을 볼 거야.","page":67,"tip":"아침 일찍!","flag":"text","exampleNote":""},{"id":"l4_t0_21","lesson":4,"lessonTitle":"The Joy of Traveling","lessonTitleKo":"여행의 즐거움","tier":0,"word":"bus","posEasy":"이름","pos":"명사","meaning":"버스","pronKo":"버스","emoji":"🚌","example":"Almost everything here is purple — the houses, the buses, and even the bridges.","exampleWord":"buses","exampleKo":"여기 거의 모든 것이 보라색이야 — 집, 버스, 심지어 다리까지.","page":68,"tip":"이번엔 보라색 버스!","flag":"text","exampleNote":""}]}</script>
+<script>
+(function(){
+  if(!window.VOCAB_DATA){
+    try{ window.VOCAB_DATA = JSON.parse(document.getElementById('vocab-inline').textContent); }catch(e){}
+  }
+})();
+</script>
+<script>
+/* ================= 공통 ================= */
+const DATA = window.VOCAB_DATA;
+const WORDS = DATA.words;
+const LESSONS = DATA.meta.lessons;
+const byId = {}; WORDS.forEach(w=>byId[w.id]=w);
+
+const DEFAULT_SETTINGS = {pin:'0000', lockEnabled:true, xp:0, streak:0, lastStudyDate:null, done:{}, slowDefault:false};
+
+function todayStr(d){ d = d || new Date(); const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,'0'), dd=String(d.getDate()).padStart(2,'0'); return y+'-'+m+'-'+dd; }
+function addDays(dateStr, n){ const [y,m,d] = dateStr.split('-').map(Number); const dt = new Date(y, m-1, d); dt.setDate(dt.getDate()+n); return todayStr(dt); }
+function yesterdayStr(){ return addDays(todayStr(), -1); }
+function parseJSON(s, fb){ try{ return JSON.parse(s); }catch(e){ return fb; } }
+
+function getSettings(){ return Object.assign({}, DEFAULT_SETTINGS, parseJSON(localStorage.getItem('eng_settings'), {}) || {}); }
+function saveSettings(s){ localStorage.setItem('eng_settings', JSON.stringify(s)); }
+function getSrs(id){ return parseJSON(localStorage.getItem('eng_srs_'+id), null) || {seen:false, level:0, next:null, correct:0, wrong:0, last:null}; }
+function setSrs(id, v){ localStorage.setItem('eng_srs_'+id, JSON.stringify(v)); }
+
+let settings = getSettings();
+let audioUnlocked = false;
+
+/* ================= 소리 ================= */
+let voices = [];
+function loadVoices(){ if(window.speechSynthesis){ voices = speechSynthesis.getVoices() || []; } }
+if(window.speechSynthesis){
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+let speakSeq = 0;
+function stopSpeak(){ try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){} speakSeq++; }
+function pickVoice(lang){
+  const pre = lang.split('-')[0];
+  let v = voices.find(x=>x.lang && x.lang.toLowerCase()===lang.toLowerCase());
+  if(!v) v = voices.find(x=>x.lang && x.lang.toLowerCase().startsWith(pre));
+  return v || null;
+}
+function toast(msg, ms){
+  const old = document.querySelector('.toast'); if(old) old.remove();
+  const t = document.createElement('div'); t.className='toast'; t.textContent = msg; document.body.appendChild(t);
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.remove(), ms||3200);
+}
+function speak(text, opt){
+  opt = opt || {};
+  return new Promise(resolve=>{
+    if(!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance){
+      toast('이 브라우저에서는 소리를 못 내요. 아이폰 사파리나 크롬에서 열어 주세요.');
+      resolve(false); return;
+    }
+    const lang = opt.lang || 'en-US';
+    const rate = opt.rate || 1;
+    const mySeq = ++speakSeq;
+    try{ speechSynthesis.cancel(); }catch(e){}
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = rate; u.pitch = 1;
+    const v = pickVoice(lang); if(v) u.voice = v;
+    let done = false;
+    const fin = ok =>{ if(done) return; done=true; resolve(ok); };
+    u.onend = ()=>fin(true);
+    u.onerror = (e)=>{
+      if(mySeq !== speakSeq) { fin(true); return; }
+      fin(false);
+      if(opt.showError !== false) toast('소리를 못 들려줬어요. 다시 한 번 눌러 볼까요? (아이폰 사파리가 가장 잘 나와요)');
+    };
+    try{ speechSynthesis.speak(u); }catch(e){ fin(false); }
+    setTimeout(()=>fin(true), Math.max(6000, text.length*110/rate + 2500));
+  });
+}
+function speakWord(w, slow){ return speak(w, {lang:'en-US', rate: slow?0.7:1}); }
+function speakKo(text){ return speak(text, {lang:'ko-KR', rate:0.95, showError:false}); }
+
+/* ================= PIN ================= */
+let pinBuf = '';
+function renderPinDots(){
+  document.querySelectorAll('#pinDots .dot').forEach((d,i)=> d.classList.toggle('on', i<pinBuf.length));
+}
+function buildKeypad(){
+  const kp = document.getElementById('keypad'); kp.innerHTML='';
+  ['1','2','3','4','5','6','7','8','9','⌫','0','지움'].forEach(k=>{
+    const b = document.createElement('button');
+    b.textContent = k;
+    b.style.fontSize = (k.length>1)? '18px' : '26px';
+    b.addEventListener('click', ()=>{
+      if(k==='⌫'){ pinBuf = pinBuf.slice(0,-1); renderPinDots(); return; }
+      if(k==='지움'){ pinBuf=''; renderPinDots(); return; }
+      if(pinBuf.length>=4) return;
+      pinBuf += k; renderPinDots();
+      if(pinBuf.length===4) setTimeout(checkPin, 150);
+    });
+    kp.appendChild(b);
+  });
+}
+function checkPin(){
+  const s = getSettings();
+  if(pinBuf === s.pin){
+    pinBuf=''; document.getElementById('pinMsg').textContent='';
+    document.getElementById('pinScreen').classList.add('hidden');
+    document.getElementById('app').classList.remove('hidden');
+    unlockAudio();
+    refreshHome();
+  } else {
+    pinBuf=''; renderPinDots();
+    document.getElementById('pinMsg').textContent = '앗, 번호가 맞지 않았어요. 괜찮아요, 다시 한 번 눌러 볼까요? 🙂';
+  }
+}
+function unlockAudio(){ audioUnlocked = true; try{ if(window.speechSynthesis){ loadVoices(); } }catch(e){} }
+function lockScreen(){
+  pinBuf=''; renderPinDots(); document.getElementById('pinMsg').textContent='';
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('pinScreen').classList.remove('hidden');
+}
+
+/* ================= 홈 ================= */
+function dueWords(){
+  const t = todayStr();
+  return WORDS.filter(w=>{ const s = getSrs(w.id); return s.seen && s.level>0 && s.level<5 && s.next && s.next <= t; });
+}
+function unseenWords(){ return WORDS.filter(w=> !getSrs(w.id).seen ); }
+function masteredCount(lesson){ return WORDS.filter(w=> w.lesson===lesson && getSrs(w.id).level>=5).length; }
+function seenCount(lesson){ return WORDS.filter(w=> w.lesson===lesson && getSrs(w.id).seen).length; }
+function lessonTotal(lesson){ return WORDS.filter(w=> w.lesson===lesson).length; }
+function todayDone(){ const s=getSettings(); return (s.done && s.done[todayStr()]) || {}; }
+
+function refreshHome(){
+  settings = getSettings();
+  const t = todayStr();
+  const done = todayDone();
+  document.getElementById('stStreak').textContent = settings.streak || 0;
+  document.getElementById('stXp').textContent = settings.xp || 0;
+  document.getElementById('stDone').textContent = LESSONS.filter(l=> masteredCount(l.lesson)===lessonTotal(l.lesson)).length;
+
+  document.getElementById('stampBox').classList.toggle('hidden', !(done.review && done.new));
+
+  const due = dueWords();
+  const unseen = unseenWords();
+  const reviewBtn = document.getElementById('btnReview'), newBtn = document.getElementById('btnNew');
+  document.getElementById('reviewSub').textContent = due.length ? (due.length + '개 단어가 기다리고 있어요!') : (done.review ? '오늘 복습 완료! ✅' : '오늘 복습할 단어가 없어요. 복습 완료!');
+  document.getElementById('newSub').textContent = unseen.length ? ('다음 새 단어 5개 · 아직 안 본 단어 ' + unseen.length + '개') : '모든 단어를 한 바퀴 다 탔어요! 🎉';
+  reviewBtn.classList.toggle('done', !!done.review);
+  newBtn.classList.toggle('done', !!done.new);
+
+  // station line
+  const line = document.getElementById('stationLine'); line.innerHTML='';
+  LESSONS.forEach((L, idx)=>{
+    const total = lessonTotal(L.lesson), seen = seenCount(L.lesson), mast = masteredCount(L.lesson);
+    const visTotal = WORDS.filter(w=> w.lesson===L.lesson).length;
+    const st = document.createElement('div'); st.className='station';
+    st.innerHTML = `
+      <div class="rail"><div class="badge" style="background:${L.color}">${L.lesson}</div><div class="road"></div></div>
+      <div class="station-card">
+        <h3><span style="color:${L.color}">${L.station}</span> <span class="en">${L.title}</span></h3>
+        <div class="ko">${L.titleKo} · ${L.range}</div>
+        <div class="progress"><i style="width:${Math.round(mast/total*100)}%; background:${L.color}"></i></div>
+        <div class="st-line"><span class="tag">외운 단어</span><span class="bar"><i style="width:${Math.round(mast/total*100)}%; background:${L.color}"></i></span><span class="val">${mast}/${total}</span></div>
+        <div class="st-line"><span class="tag">만나 본 단어</span><span class="bar"><i style="width:${Math.round(seen/total*100)}%; background:#9DB2E8"></i></span><span class="val">${seen}/${total}</span></div>
+        <div class="st-btns">
+          <button class="btn primary grow" data-act="ride" data-lesson="${L.lesson}">🚆 이어 타기</button>
+          <button class="btn warm grow" data-act="retake" data-lesson="${L.lesson}">🔁 다시 타기</button>
+        </div>
+        <div class="st-btns" style="margin-top:8px">
+          <button class="btn ghost grow" data-act="radio" data-lesson="${L.lesson}">🎧 반복 듣기</button>
+        </div>
+      </div>`;
+    line.appendChild(st);
+  });
+  line.querySelectorAll('button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const lesson = Number(b.dataset.lesson);
+      if(b.dataset.act==='ride') startNewBatchForLesson(lesson);
+      else if(b.dataset.act==='retake') startRetake(lesson);
+      else if(b.dataset.act==='radio') openListen(lesson);
+    });
+  });
+}
+
+function lessonWords(lesson){ return WORDS.filter(w=> w.lesson===lesson); }
+
+function startNewBatchForLesson(lesson){
+  // 이 역의 다음 새 단어 5개 (공식 순서: tier1 먼저, tier0 나중)
+  const un = lessonWords(lesson).filter(w=> !getSrs(w.id).seen).slice(0,5);
+  if(un.length===0){
+    const w = lessonWords(lesson);
+    if(confirm('이 역의 단어를 모두 만나 봤어요! 가볍게 다시 타 볼까요? (복습 모드)')) startRetake(lesson);
+    return;
+  }
+  startSession('new', un, lesson);
+}
+function startNewMission(){
+  const un = unseenWords().slice(0,5);
+  if(un.length===0){ toast('모든 단어를 한 바퀴 다 탔어요! 🎉 다시 타기로 복습해도 좋아요.'); return; }
+  startSession('new', un, null);
+}
+function startReviewMission(){
+  const due = dueWords();
+  if(due.length===0){
+    const s=getSettings(); s.done[s.done? todayStr(): todayStr()] = Object.assign({}, s.done && s.done[todayStr()] ? s.done[todayStr()] : {}, {review:true});
+    saveSettings(s);
+    toast('오늘 복습할 단어가 없어요! 복습 완료 ✅');
+    refreshHome(); return;
+  }
+  startSession('review', due.slice(0,8), null);
+}
+function startRetake(lesson){
+  const ws = lessonWords(lesson).slice().sort((a,b)=>{
+    const sa=getSrs(a.id), sb=getSrs(b.id);
+    return (sa.last||'').localeCompare(sb.last||'');
+  }).slice(0,5);
+  if(ws.length===0){ toast('이 역에는 아직 단어가 없어요.'); return; }
+  startSession('retake', ws, lesson);
+}
+
+/* ================= 세션 ================= */
+let S = null;
+const viewHome = document.getElementById('viewHome');
+const viewSession = document.getElementById('viewSession');
+const viewListen = document.getElementById('viewListen');
+const viewSettings = document.getElementById('viewSettings');
+
+function showOnly(view){
+  [viewHome, viewSession, viewListen, viewSettings].forEach(v=> v.classList.toggle('hidden', v!==view));
+  window.scrollTo(0,0);
+}
+function backHome(){ S=null; stopSpeak(); showOnly(viewHome); refreshHome(); }
+
+function startSession(type, words, lesson){
+  const ids = words.map(w=>w.id);
+  S = {type, words: words.slice(), lesson, i:0, missed:new Set(), firstTry:new Set(), right:new Set(),
+       phase:'', matchRounds:[], roundIdx:0, solvedMatch:new Set(), xpGain:0, order: ids};
+  if(type==='new'){ S.phase='cards'; S.i=0; renderCard(); }
+  else { S.phase='meaning'; S.i=0; renderMeaning(); }
+  showOnly(viewSession);
+}
+
+function sessHeader(titleText){
+  const steps = ['cards','meaning','word','match','cloze','retry','finish'];
+  const names = {cards:'예습 카드', meaning:'소리→뜻', word:'뜻→단어', match:'짝 맞추기', cloze:'예문 빈칸', retry:'헷갈린 단어 한 번 더', finish:'도착!'};
+  const order = ['cards','meaning','word','match','cloze','retry'];
+  const curIdx = order.indexOf(S.phase==='finish'?'cloze':S.phase);
+  let bars = '';
+  order.forEach((p, ii)=>{
+    let cls = '';
+    if(p===S.phase) cls='now'; else if(S.phase!=='finish' && ii<curIdx) cls='ok'; else if(S.phase==='finish') cls='ok';
+    if(S.type!=='new' && p==='cards') cls = 'ok';
+    bars += '<i class="'+cls+'"></i>';
+  });
+  const typeLabel = S.type==='new' ? '새 단어 예습' : (S.type==='review' ? '오늘의 복습' : '다시 타기');
+  return `<div class="sess-head"><button class="back" id="sessBack">⬅ 그만두기</button><div class="title">${typeLabel} · ${names[S.phase]||''} (${Math.min(S.i+1, S.words.length)}/${S.words.length})</div></div><div class="sess-progress">${bars}</div>`;
+}
+function bindSessBack(){
+  const b = document.getElementById('sessBack');
+  if(b) b.addEventListener('click', ()=>{ if(confirm('여기서 잠깐 멈출까요? (지금까지 한 것은 저장돼요)')) backHome(); });
+}
+
+/* ---- 예습 카드 ---- */
+function renderCard(){
+  const w = S.words[S.i];
+  const tierLabel = w.tier===1 ? '1단계 · 교과서 New Words' : '0단계 · 초등 기초 필수';
+  viewSession.innerHTML = sessHeader() + `
+    <div class="panel center">
+      <div class="q-label">예습 카드 ${S.i+1} / ${S.words.length} · ${S.lesson ? (LESSONS.find(l=>l.lesson===S.lesson)||{}).station+'' : '1학기 1~4역'}</div>
+      <div class="emoji-big">${w.emoji||'🔤'}</div>
+      <div class="word-big" id="cardWord">${w.word}</div>
+      <div class="pron">🗣️ ${w.pronKo}</div>
+      <div>
+        <span class="badge">${w.posEasy} · ${w.pos}</span>
+        <span class="badge tier${w.tier}">${tierLabel}</span>
+      </div>
+      <div class="meaning-big">${w.meaning}</div>
+      <div class="tip">💡 ${w.tip}</div>
+      <div class="sound-row">
+        <button class="sound-btn" id="btnSayNorm">🔊 보통 (1.0x)</button>
+        <button class="sound-btn slow" id="btnSaySlow">🐢 느리게 (0.7x)</button>
+      </div>
+      <div class="say-line">🗣️ 따라 말하기! 크게 한 번 소리 내어 읽어 보자!</div>
+      ${w.example ? `
+      <div class="example-box">
+        <div class="en">${highlightExample(w)}</div>
+        <div class="ko">${w.exampleKo}</div>
+        <div class="src">교과서 p.${w.page} ${flagNote(w.flag)}</div>
+        <div class="sound-row" style="margin-top:10px">
+          <button class="sound-btn small" id="btnSayExNorm">🔊 예문 듣기</button>
+          <button class="sound-btn small slow" id="btnSayExSlow">🐢 예문 느리게</button>
+        </div>
+      </div>` : `<div class="note-box">📝 이 단어는 교과서 듣기·영상 활동에서 만나는 단어예요. 소리로 먼저 귀에 익혀 두어요!</div>`}
+      <div style="margin-top:16px">
+        <button class="btn primary big" id="btnCardNext">${S.i < S.words.length-1 ? '좋아! 다음 단어 ▶' : '예습 끝! 퀴즈로 가자 ▶'}</button>
+      </div>
+    </div>`;
+  bindSessBack();
+  document.getElementById('btnSayNorm').addEventListener('click', ()=>speakWord(w.word, false));
+  document.getElementById('btnSaySlow').addEventListener('click', ()=>speakWord(w.word, true));
+  const ex = document.getElementById('btnSayExNorm'); if(ex) ex.addEventListener('click', ()=>speak(w.example, {lang:'en-US', rate:0.95}));
+  const exs = document.getElementById('btnSayExSlow'); if(exs) exs.addEventListener('click', ()=>speak(w.example, {lang:'en-US', rate:0.72}));
+  document.getElementById('btnCardNext').addEventListener('click', ()=>{
+    if(S.i < S.words.length-1){ S.i++; renderCard(); }
+    else { S.phase='meaning'; S.i=0; renderMeaning(); }
+  });
+  // 카드가 열리면 소리 버튼이 가장 먼저! (자동 재생은 첫 터치 뒤에만 확실히 됨)
+  setTimeout(()=>{ speakWord(w.word, false); }, 250);
+}
+
+function flagNote(f){
+  if(f==='exercise') return '빈칸 연습문제를 채운 문장';
+  if(f==='phrase') return '교과서에 인쇄된 표현/제목/어구';
+  return '';
+}
+function highlightExample(w){
+  const ex = w.example || '';
+  const t = w.exampleWord || w.word;
+  if(!t) return esc(ex);
+  const idx = ex.toLowerCase().indexOf(t.toLowerCase());
+  if(idx<0) return esc(ex);
+  return esc(ex.slice(0, idx)) + '<mark>' + esc(ex.slice(idx, idx+t.length)) + '</mark>' + esc(ex.slice(idx+t.length));
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ---- 공통: 선택지 만들기 ---- */
+function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+function makeMeaningChoices(w){
+  const pool = WORDS.filter(x=> x.id!==w.id && x.meaning!==w.meaning);
+  const same = pool.filter(x=> x.lesson===w.lesson);
+  const others = shuffle(pool.filter(x=> x.lesson!==w.lesson));
+  const picks = shuffle(same).slice(0,2);
+  let i=0; while(picks.length<2 && i<others.length){ picks.push(others[i++]); }
+  return shuffle([w, ...picks]);
+}
+function makeWordChoices(w){
+  const pool = WORDS.filter(x=> x.id!==w.id && x.word!==w.word);
+  const same = pool.filter(x=> x.lesson===w.lesson && x.posEasy===w.posEasy);
+  let picks = shuffle(same).slice(0,2);
+  if(picks.length<2){ const all = shuffle(pool.filter(x=> !picks.includes(x))); picks = picks.concat(all.slice(0, 2-picks.length)); }
+  return shuffle([w, ...picks]);
+}
+
+/* ---- 1) 소리 듣고 뜻 고르기 ---- */
+function renderMeaning(){
+  const w = S.words[S.i];
+  const choices = makeMeaningChoices(w);
+  viewSession.innerHTML = sessHeader() + `
+    <div class="panel center">
+      <div class="q-label">① 소리 듣고 뜻 고르기 · ${S.i+1} / ${S.words.length}</div>
+      <div class="sound-row">
+        <button class="sound-btn" id="btnPlayQ">🔊 다시 듣기 (보통)</button>
+        <button class="sound-btn slow" id="btnPlayQSlow">🐢 느리게</button>
+      </div>
+      <div style="margin-top:10px; font-size:15px; color:var(--ink-soft)">소리를 듣고, 이 단어의 뜻을 골라 봐! (시간 제한 없어요)</div>
+      <div class="choices" id="choiceBox">
+        ${choices.map(c=>`<button class="choice" data-id="${c.id}">${c.emoji||''} ${esc(c.meaning)}</button>`).join('')}
+      </div>
+      <div id="fbBox"></div>
+    </div>`;
+  bindSessBack();
+  document.getElementById('btnPlayQ').addEventListener('click', ()=>speakWord(w.word, false));
+  document.getElementById('btnPlayQSlow').addEventListener('click', ()=>speakWord(w.word, true));
+  setTimeout(()=>speakWord(w.word, false), 250);
+  document.querySelectorAll('#choiceBox .choice').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const cid = b.dataset.id;
+      if(cid === w.id){
+        b.classList.add('ok'); b.disabled = true;
+        if(S.firstTry.has(w.id)===false && !S.missed.has(w.id)) S.firstTry.add(w.id);
+        S.right.add(w.id);
+        document.querySelectorAll('#choiceBox .choice').forEach(x=>x.disabled=true);
+        document.getElementById('fbBox').innerHTML = '<div class="feedback ok">맞아요! 👏 “' + esc(w.word) + '” = ' + esc(w.meaning) + '</div><div style="margin-top:12px"><button class="btn primary big" id="btnNextQ">다음 ▶</button></div>';
+        speakWord(w.word, false);
+        document.getElementById('btnNextQ').addEventListener('click', nextMeaning);
+      } else {
+        S.missed.add(w.id); S.firstTry.delete(w.id);
+        b.classList.add('warmwrong'); b.disabled = true;
+        document.getElementById('fbBox').innerHTML = '<div class="feedback retry">괜찮아요, 다시 들어 볼까요? 🙂<div style="margin-top:10px"><button class="sound-btn small" id="btnReplay">🔊 다시 듣기</button></div></div>';
+        document.getElementById('btnReplay').addEventListener('click', ()=>speakWord(w.word, true));
+        setTimeout(()=>speakWord(w.word, true), 500);
+      }
+    });
+  });
+}
+function nextMeaning(){
+  if(S.i < S.words.length-1){ S.i++; renderMeaning(); }
+  else { S.phase='word'; S.i=0; renderWordQuiz(); }
+}
+
+/* ---- 2) 뜻 듣고 영어 단어 찾기 ---- */
+function renderWordQuiz(){
+  const w = S.words[S.i];
+  const choices = makeWordChoices(w);
+  viewSession.innerHTML = sessHeader() + `
+    <div class="panel center">
+      <div class="q-label">② 뜻을 듣고 영어 단어 찾기 · ${S.i+1} / ${S.words.length}</div>
+      <div class="meaning-big">${w.meaning}</div>
+      <div style="font-size:14px; color:var(--ink-soft)">‘${esc(w.meaning)}’이라는 뜻의 영어 단어를 찾아 봐!</div>
+      <div class="choices" id="choiceBox">
+        ${choices.map(c=>`<button class="choice" data-id="${c.id}">${c.emoji||''} ${esc(c.word)}</button>`).join('')}
+      </div>
+      <div id="fbBox"></div>
+    </div>`;
+  bindSessBack();
+  setTimeout(()=>speakKo(w.meaning), 250);
+  document.querySelectorAll('#choiceBox .choice').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const cid = b.dataset.id;
+      if(cid === w.id){
+        b.classList.add('ok'); document.querySelectorAll('#choiceBox .choice').forEach(x=>x.disabled=true);
+        S.right.add(w.id);
+        document.getElementById('fbBox').innerHTML = '<div class="feedback ok">맞아요! 👏 ' + esc(w.word) + ' = ' + esc(w.meaning) + '</div><div style="margin-top:12px"><button class="btn primary big" id="btnNextQ">다음 ▶</button></div>';
+        speakWord(w.word, false);
+        document.getElementById('btnNextQ').addEventListener('click', nextWordQuiz);
+      } else {
+        S.missed.add(w.id);
+        b.classList.add('warmwrong'); b.disabled = true;
+        document.getElementById('fbBox').innerHTML = '<div class="feedback retry">괜찮아요, 다시 들어 볼까요? 🙂<div style="margin-top:10px"><button class="sound-btn small" id="btnReplay">🔊 다시 듣기</button></div></div>';
+        document.getElementById('btnReplay').addEventListener('click', ()=>speakWord(w.word, true));
+        setTimeout(()=>speakWord(w.word, true), 500);
+      }
+    });
+  });
+}
+function nextWordQuiz(){
+  if(S.i < S.words.length-1){ S.i++; renderWordQuiz(); }
+  else { S.phase='match'; S.roundIdx=0; S.solvedMatch=new Set(); renderMatch(); }
+}
+
+/* ---- 3) 3쌍 짝 맞추기 ---- */
+function renderMatch(){
+  const chunks = []; for(let i=0;i<S.words.length;i+=3) chunks.push(S.words.slice(i,i+3));
+  const chunk = chunks[S.roundIdx];
+  const left = shuffle(chunk); const right = shuffle(chunk);
+  S.matchSel = null; S.solvedRound = new Set();
+  viewSession.innerHTML = sessHeader() + `
+    <div class="panel center">
+      <div class="q-label">③ 짝 맞추기 (${S.roundIdx+1}/${chunks.length}판)</div>
+      <div style="font-size:15px; color:var(--ink-soft)">영어 단어와 뜻을 하나씩 짝지어 눌러 봐!</div>
+      <div class="match-grid" id="matchGrid">
+        <div style="display:flex; flex-direction:column; gap:10px">
+          ${left.map(w=>`<button class="match-btn" data-side="w" data-id="${w.id}">${esc(w.word)}</button>`).join('')}
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px">
+          ${right.map(w=>`<button class="match-btn" data-side="m" data-id="${w.id}">${esc(w.meaning)}</button>`).join('')}
+        </div>
+      </div>
+      <div id="fbBox"></div>
+    </div>`;
+  bindSessBack();
+  document.querySelectorAll('#matchGrid .match-btn').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      if(b.classList.contains('done')) return;
+      const side = b.dataset.side, id = b.dataset.id;
+      if(side==='w'){
+        document.querySelectorAll('#matchGrid .match-btn[data-side="w"]').forEach(x=>x.classList.remove('sel'));
+        b.classList.add('sel'); S.matchSel = id; return;
+      }
+      // meaning tapped
+      if(!S.matchSel){ b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'), 350); return; }
+      const wid = S.matchSel;
+      if(wid === id){
+        document.querySelectorAll('#matchGrid .match-btn[data-id="'+id+'"]').forEach(x=>{ x.classList.add('done'); x.classList.remove('sel'); x.disabled = true; });
+        S.solvedRound.add(id); S.right.add(id); S.matchSel = null;
+        const w = byId[id]; speakWord(w.word, false);
+        if(S.solvedRound.size === chunk.length){
+          document.getElementById('fbBox').innerHTML = '<div class="feedback ok">짝짝짝! 다 맞췄어요 👏</div><div style="margin-top:12px"><button class="btn primary big" id="btnNextMatch">다음 ▶</button></div>';
+          document.getElementById('btnNextMatch').addEventListener('click', ()=>{
+            if(S.roundIdx < chunks.length-1){ S.roundIdx++; renderMatch(); }
+            else { startCloze(); }
+          });
+        }
+      } else {
+        b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'), 350);
+        S.missed.add(wid); S.missed.add(id);
+        document.getElementById('fbBox').innerHTML = '<div class="feedback retry">괜찮아요, 다시 한 번 찾아볼까요? 🙂</div>';
+        const w = byId[wid]; speak(w.word, {lang:'en-US', rate:0.75});
+      }
+    });
+  });
+}
+
+/* ---- 4) 예문 속 빈칸 터치 ---- */
+function clozeList(){ return S.words.filter(w=> w.example); }
+function startCloze(){
+  S.clozeWords = clozeList();
+  if(S.clozeWords.length===0){ afterCloze(); return; }
+  S.phase='cloze'; S.i=0; renderCloze();
+}
+function renderCloze(){
+  const w = S.clozeWords[S.i];
+  const ex = w.example, t = w.exampleWord || w.word;
+  const idx = ex.toLowerCase().indexOf(t.toLowerCase());
+  const before = idx>=0 ? ex.slice(0, idx) : ex;
+  const after = idx>=0 ? ex.slice(idx + t.length) : '';
+  const choices = makeWordChoices(w);
+  viewSession.innerHTML = sessHeader() + `
+    <div class="panel center">
+      <div class="q-label">④ 예문 속 빈칸 터치 · ${S.i+1} / ${S.clozeWords.length}</div>
+      <div class="cloze-en">${esc(before)}<span class="blank" id="blankSpan">______</span>${esc(after)}</div>
+      <div class="cloze-ko">${esc(w.exampleKo)} <span style="color:#9AA6BC">(교과서 p.${w.page} ${flagNote(w.flag)})</span></div>
+      <div class="sound-row" style="margin-top:12px">
+        <button class="sound-btn small" id="btnSayCloze">🔊 예문 듣기</button>
+      </div>
+      <div class="choices" id="choiceBox">
+        ${choices.map(c=>`<button class="choice" data-id="${c.id}">${esc(c.word)}</button>`).join('')}
+      </div>
+      <div id="fbBox"></div>
+    </div>`;
+  bindSessBack();
+  document.getElementById('btnSayCloze').addEventListener('click', ()=>speak(ex, {lang:'en-US', rate:0.9}));
+  setTimeout(()=>speak(ex, {lang:'en-US', rate:0.9}), 250);
+  document.querySelectorAll('#choiceBox .choice').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const cid = b.dataset.id;
+      if(cid === w.id){
+        b.classList.add('ok'); document.querySelectorAll('#choiceBox .choice').forEach(x=>x.disabled=true);
+        S.right.add(w.id);
+        document.getElementById('blankSpan').textContent = t;
+        document.getElementById('blankSpan').style.color = 'var(--ok)';
+        document.getElementById('fbBox').innerHTML = '<div class="feedback ok">문장 완성! 👏 “' + esc(ex) + '”</div><div style="margin-top:12px"><button class="btn primary big" id="btnNextCloze">다음 ▶</button></div>';
+        speak(ex, {lang:'en-US', rate:0.92});
+        document.getElementById('btnNextCloze').addEventListener('click', ()=>{
+          if(S.i < S.clozeWords.length-1){ S.i++; renderCloze(); } else { afterCloze(); }
+        });
+      } else {
+        S.missed.add(w.id);
+        b.classList.add('warmwrong'); b.disabled = true;
+        document.getElementById('fbBox').innerHTML = '<div class="feedback retry">괜찮아요, 예문을 다시 들어 볼까요? 🙂<div style="margin-top:10px"><button class="sound-btn small" id="btnReplayCloze">🔊 예문 다시 듣기</button></div></div>';
+        document.getElementById('btnReplayCloze').addEventListener('click', ()=>speak(ex, {lang:'en-US', rate:0.75}));
+        setTimeout(()=>speak(ex, {lang:'en-US', rate:0.8}), 500);
+      }
+    });
+  });
+}
+function afterCloze(){
+  if(S.missed.size === 0){ finishSession(); }
+  else { S.phase='retry'; S.retryWords = WORDS.filter(w=> S.missed.has(w.id) && S.words.some(x=>x.id===w.id)); S.i=0; renderRetry(); }
+}
+
+/* ---- 헷갈린 단어 한 번 더 ---- */
+function renderRetry(){
+  const w = S.retryWords[S.i];
+  const choices = makeMeaningChoices(w);
+  viewSession.innerHTML = sessHeader() + `
+    <div class="panel center">
+      <div class="q-label">방금 헷갈린 단어 한 번 더! · ${S.i+1} / ${S.retryWords.length}</div>
+      <div class="emoji-big">${w.emoji||'🔤'}</div>
+      <div class="word-big">${esc(w.word)}</div>
+      <div class="pron">🗣️ ${w.pronKo}</div>
+      <div class="sound-row">
+        <button class="sound-btn" id="btnSayNorm">🔊 보통 (1.0x)</button>
+        <button class="sound-btn slow" id="btnSaySlow">🐢 느리게 (0.7x)</button>
+      </div>
+      <div class="meaning-big" style="margin-top:14px">${esc(w.meaning)}</div>
+      <div class="tip">💡 ${esc(w.tip)}</div>
+      <div class="choices" id="choiceBox">
+        ${choices.map(c=>`<button class="choice" data-id="${c.id}">${c.emoji||''} ${esc(c.meaning)}</button>`).join('')}
+      </div>
+      <div id="fbBox"></div>
+    </div>`;
+  bindSessBack();
+  document.getElementById('btnSayNorm').addEventListener('click', ()=>speakWord(w.word,false));
+  document.getElementById('btnSaySlow').addEventListener('click', ()=>speakWord(w.word,true));
+  setTimeout(()=>speakWord(w.word, false), 250);
+  document.querySelectorAll('#choiceBox .choice').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      if(b.dataset.id === w.id){
+        b.classList.add('ok'); document.querySelectorAll('#choiceBox .choice').forEach(x=>x.disabled=true);
+        S.missed.delete(w.id); // 이제 맞혔으니 해결!
+        document.getElementById('fbBox').innerHTML = '<div class="feedback ok">좋았어! 이제 기억에 자리 잡았어요 👏</div><div style="margin-top:12px"><button class="btn primary big" id="btnNextRetry">다음 ▶</button></div>';
+        document.getElementById('btnNextRetry').addEventListener('click', ()=>{
+          if(S.i < S.retryWords.length-1){ S.i++; renderRetry(); } else finishSession();
+        });
+      } else {
+        b.classList.add('warmwrong'); b.disabled = true;
+        document.getElementById('fbBox').innerHTML = '<div class="feedback retry">괜찮아요, 다시 들어 볼까요? 🙂<div style="margin-top:10px"><button class="sound-btn small" id="btnReplay">🔊 다시 듣기</button></div></div>';
+        document.getElementById('btnReplay').addEventListener('click', ()=>speakWord(w.word, true));
+      }
+    });
+  });
+}
+
+/* ---- 세션 마무리: SRS 저장 + XP/스트릭 ---- */
+function finishSession(){
+  S.phase = 'finish';
+  const t = todayStr();
+  const st = getSettings();
+  let gained = 0;
+  S.words.forEach(w=>{
+    const s = getSrs(w.id);
+    const missed = S.missed.has(w.id);
+    const wasSeen = s.seen;
+    s.seen = true;
+    if(missed){
+      // 이번에 헷갈린 단어: 레벨은 유지(최소 1), 내일 다시 복습 예정
+      s.level = Math.max(1, Math.min(5, s.level||1));
+      s.next = addDays(t, 1); s.wrong = (s.wrong||0)+1;
+    } else {
+      const nl = Math.min(5, (s.level||0)+1);
+      s.level = nl;
+      s.next = nl>=5 ? null : addDays(t, [0,1,3,7,14][nl]);
+      s.correct = (s.correct||0)+1;
+      gained += 2;
+    }
+    s.last = t;
+    setSrs(w.id, s);
+  });
+  gained += 10;
+  st.xp = (st.xp||0) + gained;
+  if(st.lastStudyDate !== t){
+    st.streak = (st.lastStudyDate === yesterdayStr()) ? ((st.streak||0)+1) : 1;
+    st.lastStudyDate = t;
+  }
+  st.done = st.done || {};
+  const d = Object.assign({}, st.done[t] || {});
+  if(S.type==='new') d.new = true;
+  if(S.type==='review') d.review = true;
+  st.done[t] = d;
+  saveSettings(st); settings = st; S.xpGain = gained;
+
+  const both = d.review && d.new;
+  viewSession.innerHTML = sessHeader() + `
+    <div class="panel finish-card">
+      <div class="stamp-big">${both ? '🛂' : '🚉'}</div>
+      <h2>${both ? '오늘 운행 완료!' : '역에 도착했어요!'}</h2>
+      <p>${both ? '오늘 미션 2개를 모두 끝냈어요. 도장 쾅! 🌟' : '오늘 할 일을 하나 끝냈어요. 수고했어요!'}</p>
+      <p style="font-size:18px; color:var(--ink)"><b>+${gained} XP</b> · 연속 ${st.streak}일 🔥</p>
+      <p style="font-size:15px">${S.missed.size ? ('헷갈린 단어 ' + S.missed.size + '개는 내일 다시 만나요.') : '이번 단어는 모두 잘 기억했어요!'}</p>
+      <div class="finish-btns">
+        <button class="btn ghost big" id="btnBonus">🧩 보너스 도전! 스펠링 블록</button>
+        ${S.type==='new' ? '<button class="btn primary big" id="btnMoreNew">다음 새 단어 5개 더 탈까? (선택)</button>' : ''}
+        <button class="btn big ok" id="btnFinishHome">🏠 홈으로</button>
+      </div>
+    </div>`;
+  bindSessBack();
+  document.getElementById('btnFinishHome').addEventListener('click', backHome);
+  document.getElementById('btnBonus').addEventListener('click', ()=>{ S.bonusIdx = 0; renderBonus(); });
+  const more = document.getElementById('btnMoreNew');
+  if(more) more.addEventListener('click', ()=>{
+    const un = unseenWords().slice(0,5);
+    if(un.length===0){ toast('모든 단어를 다 만났어요! 🎉'); return; }
+    startSession('new', un, null);
+  });
+}
+
+/* ---- 보너스: 스펠링 블록 (필수 아님) ---- */
+function renderBonus(){
+  S.bonusTyped = '';
+  S.bonusHint = '';
+  S.bonusTiles = null;
+  S.bonusUsedTiles = [];
+  drawBonus();
+}
+function drawBonus(keepTiles){
+  const w = S.words[S.bonusIdx % S.words.length];
+  const letters = w.word.replace(/\s/g,'').toUpperCase().split('');
+  if(!S.bonusTiles || !keepTiles){ S.bonusTiles = shuffle(letters.map((ch,i)=>({ch, i}))); S.bonusUsedTiles = []; }
+  const tiles = S.bonusTiles;
+    viewSession.innerHTML = sessHeader() + `
+      <div class="panel center">
+        <div class="q-label">🧩 보너스 도전! 스펠링 블록 (${(S.bonusIdx % S.words.length)+1}/${S.words.length})</div>
+        <div style="font-size:15px; color:var(--ink-soft)">글자 블록을 왼쪽부터 순서대로 눌러 단어를 완성해 봐! (필수 아니야 😊)</div>
+        <div class="emoji-big" style="margin-top:8px">${w.emoji||'🔤'}</div>
+        <div class="pron">🗣️ ${w.pronKo} · ${esc(w.meaning)}</div>
+        <div class="answer-line" id="ansLine">${letters.map((ch,i)=>{
+          const typed = S.bonusTyped[i];
+          let show = typed ? '<b>'+typed+'</b>' : '<i>'+(S.bonusHint==='all' ? ch : (S.bonusHint==='first' && i===0 ? ch : '_'))+'</i>';
+          return show;
+        }).join(' ')}</div>
+        <div class="blocks" id="blockBox">
+          ${tiles.map((t,ti)=>`<button class="block ${S.bonusUsedTiles.includes(ti)?'used':''}" data-ti="${ti}" data-ch="${t.ch}">${t.ch}</button>`).join('')}
+        </div>
+        <div class="sound-row" style="margin-top:14px">
+          <button class="sound-btn small" id="btnBonusSay">🔊 듣기</button>
+          <button class="sound-btn small slow" id="btnHintFirst">첫 글자 힌트</button>
+          <button class="sound-btn small slow" id="btnHintAll">전체 힌트</button>
+        </div>
+        <div id="fbBox"></div>
+        <div style="margin-top:14px"><button class="btn primary big" id="btnBonusNext">${S.bonusIdx < S.words.length-1 ? '다음 단어 ▶' : '보너스 끝! 홈으로 🏠'}</button></div>
+      </div>`;
+    bindSessBack();
+    document.getElementById('btnBonusSay').addEventListener('click', ()=>speakWord(w.word,false));
+    document.getElementById('btnHintFirst').addEventListener('click', ()=>{ S.bonusHint = 'first'; drawBonus(true); });
+    document.getElementById('btnHintAll').addEventListener('click', ()=>{ S.bonusHint = 'all'; drawBonus(true); });
+    document.getElementById('btnBonusNext').addEventListener('click', ()=>{
+      if(S.bonusIdx < S.words.length-1){ S.bonusIdx++; renderBonus(); } else backHome();
+    });
+    document.querySelectorAll('#blockBox .block').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const ti = Number(b.dataset.ti);
+        if(S.bonusUsedTiles.includes(ti)) return;
+        const need = letters[S.bonusTyped.length];
+        if(!need) return;
+        if(b.dataset.ch === need){
+          S.bonusTyped += b.dataset.ch; S.bonusUsedTiles.push(ti);
+          if(S.bonusTyped.length === letters.length){
+            S.bonusHint = 'all';
+            drawBonus(true);
+            const fb = document.getElementById('fbBox');
+            if(fb) fb.innerHTML = '<div class="feedback ok">짝짝짝! 완성했어요 👏 ' + esc(w.word) + '</div>';
+            speakWord(w.word, false);
+            return;
+          }
+          drawBonus(true);
+        } else {
+          b.classList.add('shake'); setTimeout(()=>b.classList.remove('shake'), 350);
+          document.getElementById('fbBox').innerHTML = '<div class="feedback retry">천천히! 소리를 떠올리며 다시 눌러 볼까요? 🙂</div>';
+        }
+      });
+    });
+  setTimeout(()=>speakWord(w.word, false), 250);
+}
+
+/* ================= 반복 듣기 (라디오) ================= */
+let radio = {queue:[], idx:0, playing:false, lesson:'all', slow:false, seq:0};
+function openListen(lesson){
+  radio.playing = false; radio.lesson = lesson || 'all'; radio.idx = 0;
+  stopSpeak();
+  renderListen();
+  showOnly(viewListen);
+}
+function renderListen(){
+  const opts = [{v:'all', t:'전체 1~4과'}].concat(LESSONS.map(L=>({v:String(L.lesson), t:L.station+' '+L.title})));
+  let q = radio.lesson==='all' ? WORDS : WORDS.filter(w=> w.lesson===Number(radio.lesson));
+  viewListen.innerHTML = `
+    <div class="sess-head"><button class="back" id="listenBack">⬅ 홈으로</button><div class="title">🎧 반복 듣기 (라디오)</div></div>
+    <div class="panel listen-card">
+      <div style="font-size:15px; color:var(--ink-soft)">손 안 대고 소리로 여러 번 흘려들어요. 단어 → 예문 순서로 계속 재생!</div>
+      <div class="chips" id="listenChips">
+        ${opts.map(o=>`<button class="chip ${String(radio.lesson)===o.v?'on':''}" data-v="${o.v}">${esc(o.t)}</button>`).join('')}
+      </div>
+      <div style="margin-top:18px; font-size:44px" id="radioEmoji">🎧</div>
+      <div class="listen-now" id="radioWord">—</div>
+      <div class="listen-sub" id="radioPron"></div>
+      <div class="listen-sub" id="radioMeaning"></div>
+      <div class="note-box hidden" id="radioEx" style="text-align:left"></div>
+      <div class="sound-row" style="margin-top:16px">
+        <button class="sound-btn" id="btnRadioPlay">▶ 반복 듣기 시작</button>
+        <button class="sound-btn slow" id="btnRadioStop">⏹ 멈춤</button>
+      </div>
+      <div class="row-between" style="justify-content:center; margin-top:14px">
+        <span style="font-size:15px; font-weight:700">🐢 느리게 재생</span>
+        <button class="toggle ${radio.slow?'on':''}" id="radioSlow"></button>
+      </div>
+      <div style="font-size:13px; color:var(--ink-soft); margin-top:10px">총 ${q.length}개 단어 · 소리가 안 나면 한 번 눌러 준 뒤 다시 시작해요.</div>
+    </div>`;
+  document.getElementById('listenBack').addEventListener('click', ()=>{ radioStop(); backHome(); });
+  document.querySelectorAll('#listenChips .chip').forEach(c=> c.addEventListener('click', ()=>{
+    radio.lesson = c.dataset.v; radio.idx = 0; radioStop(); renderListen();
+  }));
+  document.getElementById('radioSlow').addEventListener('click', ()=>{
+    radio.slow = !radio.slow; const b=document.getElementById('radioSlow'); b.classList.toggle('on', radio.slow);
+  });
+  document.getElementById('btnRadioPlay').addEventListener('click', ()=>{ if(!radio.playing) radioStart(); else radioTick(); });
+  document.getElementById('btnRadioStop').addEventListener('click', radioStop);
+}
+function radioQueue(){ return radio.lesson==='all' ? WORDS : WORDS.filter(w=> w.lesson===Number(radio.lesson)); }
+function radioShow(w){
+  const em = document.getElementById('radioEmoji'), wd = document.getElementById('radioWord'), pr = document.getElementById('radioPron'), mn = document.getElementById('radioMeaning'), ex = document.getElementById('radioEx');
+  if(!wd) return;
+  em.textContent = w.emoji || '🎧';
+  wd.textContent = w.word;
+  pr.textContent = '🗣️ ' + w.pronKo + ' · ' + w.posEasy;
+  mn.textContent = w.meaning;
+  if(w.example){ ex.classList.remove('hidden'); ex.innerHTML = '<b>“' + esc(w.example) + '”</b><br>' + esc(w.exampleKo) + ' <span style="font-size:12px;color:#9AA6BC">(p.'+w.page+')</span>'; }
+  else { ex.classList.remove('hidden'); ex.innerHTML = '📝 교과서 듣기·영상 활동에서 만나는 단어예요.'; }
+}
+function radioStart(){
+  const q = radioQueue();
+  if(!q.length) return;
+  radio.playing = true; radio.seq++;
+  const my = radio.seq;
+  document.getElementById('btnRadioPlay').textContent = '⏳ 재생 중… (한 번 더 누르면 다음)';
+  const run = async ()=>{
+    if(!radio.playing || my !== radio.seq) return;
+    const q2 = radioQueue();
+    if(!q2.length) return;
+    if(radio.idx >= q2.length) radio.idx = 0;
+    const w = q2[radio.idx];
+    radioShow(w);
+    await speak(w.word, {lang:'en-US', rate: radio.slow?0.7:1});
+    if(!radio.playing || my !== radio.seq) return;
+    await wait(700);
+    if(!radio.playing || my !== radio.seq) return;
+    if(w.example){ await speak(w.example, {lang:'en-US', rate: radio.slow?0.7:0.92}); }
+    if(!radio.playing || my !== radio.seq) return;
+    await wait(1100);
+    if(!radio.playing || my !== radio.seq) return;
+    radio.idx++;
+    if(radio.idx >= q2.length) { radio.idx = 0; await wait(400); }
+    run();
+  };
+  run();
+}
+function radioTick(){
+  // 재생 중에 버튼을 누르면 → 멈추고 다음 단어로 넘어가 시작
+  radio.seq++;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  radio.idx = (radio.idx + 1) % Math.max(1, radioQueue().length);
+  radio.playing = false;
+  document.getElementById('btnRadioPlay').textContent = '▶ 이어서';
+  radioStart();
+}
+function radioStop(){
+  radio.playing = false; radio.seq++;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const b = document.getElementById('btnRadioPlay'); if(b) b.textContent = '▶ 반복 듣기 시작';
+}
+function wait(ms){ return new Promise(r=>setTimeout(r, ms)); }
+
+/* ================= 설정 ================= */
+function renderSettings(){
+  const st = getSettings();
+  viewSettings.innerHTML = `
+    <div class="sess-head"><button class="back" id="setBack">⬅ 홈으로</button><div class="title">⚙️ 설정</div></div>
+    <div class="set-card">
+      <h3>🔒 잠금 (여준이 전용 PIN)</h3>
+      <div class="row-between"><span>앱을 열 때 PIN 묻기</span><button class="toggle ${st.lockEnabled?'on':''}" id="tglLock"></button></div>
+      <div class="field"><label>현재 PIN</label><input id="pinCur" inputmode="numeric" maxlength="4" placeholder="••••"></div>
+      <div class="field"><label>새 PIN (숫자 4자리)</label><input id="pinNew" inputmode="numeric" maxlength="4" placeholder="••••"></div>
+      <div style="margin-top:12px"><button class="btn primary big" id="btnSavePin">PIN 바꾸기</button></div>
+    </div>
+    <div class="set-card">
+      <h3>💾 백업 / 복원</h3>
+      <div style="font-size:14px; color:var(--ink-soft)">여준이가 공부한 기록(단어별 진도·XP·스트릭·PIN)을 파일로 저장해 둘 수 있어요. 새 기기(아이패드 등)로 옮길 때도 써요.</div>
+      <div style="margin-top:12px"><button class="btn ok big" id="btnBackup">⬇️ JSON 백업 다운로드</button></div>
+      <div style="margin-top:10px"><button class="btn big ghost" id="btnRestore">⬆️ JSON 복원하기 (파일 고르기)</button><input id="fileRestore" type="file" accept=".json,application/json" class="hidden"></div>
+    </div>
+    <div class="set-card">
+      <h3>🧹 기록</h3>
+      <div style="font-size:14px; color:var(--ink-soft)">XP ${st.xp||0} · 연속 ${st.streak||0}일 · 마지막 학습 ${st.lastStudyDate||'아직 없음'}</div>
+      <div style="margin-top:12px"><button class="btn big ghost" id="btnReset">전체 진도 처음으로 되돌리기</button></div>
+    </div>
+    <div class="set-card">
+      <h3>ℹ️ 정보</h3>
+      <div style="font-size:14px; color:var(--ink-soft)">여준이 영어 1호선 · ${esc(DATA.meta.textbook)}<br>${esc(DATA.meta.scope)} · 단어 ${WORDS.length}개 (1단계 ${WORDS.filter(w=>w.tier===1).length} · 0단계 ${WORDS.filter(w=>w.tier===0).length})</div>
+    </div>`;
+  document.getElementById('setBack').addEventListener('click', ()=>{ showOnly(viewHome); refreshHome(); });
+  document.getElementById('tglLock').addEventListener('click', ()=>{
+    const s = getSettings(); s.lockEnabled = !s.lockEnabled; saveSettings(s);
+    document.getElementById('tglLock').classList.toggle('on', s.lockEnabled);
+    toast(s.lockEnabled ? '이제 앱을 열 때 PIN을 물어봐요.' : '잠금을 잠시 꺼 두었어요.');
+  });
+  document.getElementById('btnSavePin').addEventListener('click', ()=>{
+    const s = getSettings();
+    const cur = document.getElementById('pinCur').value.trim(), nw = document.getElementById('pinNew').value.trim();
+    if(cur !== s.pin){ toast('현재 PIN이 맞지 않아요. 🙂'); return; }
+    if(!/^[0-9]{4}$/.test(nw)){ toast('새 PIN은 숫자 4자리로 정해 주세요.'); return; }
+    s.pin = nw; saveSettings(s);
+    document.getElementById('pinCur').value=''; document.getElementById('pinNew').value='';
+    toast('PIN을 바꿨어요! 🔒');
+  });
+  document.getElementById('btnBackup').addEventListener('click', doBackup);
+  document.getElementById('btnRestore').addEventListener('click', ()=> document.getElementById('fileRestore').click());
+  document.getElementById('fileRestore').addEventListener('change', doRestore);
+  document.getElementById('btnReset').addEventListener('click', ()=>{
+    if(!confirm('정말 모든 진도(단어 기록·XP·연속일)를 처음으로 되돌릴까요? (PIN은 그대로)')){
+      return;
+    }
+    const cur = getSettings();
+    const keys = []; for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.startsWith('eng_')) keys.push(k); }
+    keys.forEach(k=> localStorage.removeItem(k));
+    const s = Object.assign({}, DEFAULT_SETTINGS, {pin: cur.pin, lockEnabled: cur.lockEnabled});
+    saveSettings(s);
+    toast('처음 상태로 되돌렸어요.');
+    renderSettings();
+  });
+}
+function doBackup(){
+  const out = {app:'yeojun-english-1sem', exportedAt:new Date().toISOString(), settings:getSettings(), srs:{}};
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k && k.startsWith('eng_srs_')) out.srs[k.replace('eng_srs_','')] = parseJSON(localStorage.getItem(k), null);
+  }
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'yeojun-english-backup-' + todayStr().replace(/-/g,'') + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href), 3000);
+  toast('백업 파일을 만들었어요. 다운로드 폴더를 확인해 주세요!');
+}
+function doRestore(ev){
+  const f = ev.target.files && ev.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    const d = parseJSON(r.result, null);
+    if(!d || !d.srs || !d.settings){ toast('백업 파일을 읽지 못했어요. 파일을 다시 확인해 주세요.'); return; }
+    if(!confirm('이 백업으로 지금 기록을 바꿀까요?')) return;
+    Object.keys(d.srs).forEach(id=>{ if(byId[id]) setSrs(id, d.srs[id]); });
+    saveSettings(Object.assign({}, DEFAULT_SETTINGS, d.settings));
+    toast('백업을 복원했어요! ⬆️');
+    renderSettings();
+  };
+  r.readAsText(f);
+  ev.target.value = '';
+}
+
+/* ================= 이벤트 연결 & 시작 ================= */
+document.getElementById('btnReview').addEventListener('click', startReviewMission);
+document.getElementById('btnNew').addEventListener('click', startNewMission);
+document.getElementById('btnRadioHome').addEventListener('click', ()=>openListen('all'));
+document.getElementById('btnGuide').addEventListener('click', ()=> document.getElementById('guideModal').classList.remove('hidden'));
+document.getElementById('guideClose').addEventListener('click', ()=> document.getElementById('guideModal').classList.add('hidden'));
+document.getElementById('guideModal').addEventListener('click', (e)=>{ if(e.target.id==='guideModal') e.currentTarget.classList.add('hidden'); });
+document.getElementById('btnSettings').addEventListener('click', ()=>{ renderSettings(); showOnly(viewSettings); });
+
+buildKeypad(); renderPinDots();
+(function boot(){
+  const s = getSettings();
+  if(s.lockEnabled){ document.getElementById('pinScreen').classList.remove('hidden'); document.getElementById('app').classList.add('hidden'); }
+  else { document.getElementById('app').classList.remove('hidden'); refreshHome(); }
+})();
+
+// Service worker (https/GitHub Pages 에서만)
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
+}
+</script>
+</body>
+</html>

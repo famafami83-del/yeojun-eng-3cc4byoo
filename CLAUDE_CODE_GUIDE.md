@@ -1,0 +1,161 @@
+# 🧰 클로드코드 수정 안내서 — 여준이 영어 1호선
+
+이 문서는 혜경님이 **클로드코드(Claude Code)** 로 앱을 고칠 때 그대로 복사해 붙여넣는 지시문 모음이에요.
+(아이폰에서는 화면을 길게 눌러 복사 → 클로드코드에 붙여넣기)
+
+## 0. 이 앱이 만들어진 원리 (꼭 기억해 주세요)
+
+- 대상: 여준(예비 중1) **전용** · 교과서 **동아출판 중학교 영어 1(윤정미)** · **Lesson 1~4 (p.10~73)**
+- 여준이 특성: 언어이해 강점 / 시공간·유동추론·작업기억·시공간운동(VMI) 약함 / 부주의·불안 민감 / **파닉스 규칙 불가(통째로 소리로 익힘)** / 듀오링고 300일 연속 / **철도·버스 좋아함** / 반복 학습이 잘 맞음 / 손쓰기 싫어함
+- 적용한 영어 학습 원리 5가지 (앱 안 🧭 학습 안내·홈 한 줄 가이드에도 그대로 들어 있음):
+  1. **소리 먼저, 글자 나중 (Audio-First)** — 파닉스 규칙 설명 0%. 모든 단어에 한글 소리 가이드 `pronKo`(예: happy → 해피), `🔊 보통(1.0x)` / `🐢 느리게(0.7x)` / `🗣️ 따라 말하기!`
+  2. **문장 속 맥락 청킹** — 교과서 실제 예문 속 해당 단어를 `<mark>` 노란색 강조 + 예문 전체 듣기
+  3. **작업기억·시공간·불안 보호** — 한 화면에 1개, 타이머 없음, 빨간 X·부저음 없음. 오답은 “괜찮아요, 다시 들어 볼까요?” + 바로 다시 듣기. 퀴즈 순서: ① 소리 듣고 뜻 고르기(3지선다) → ② 뜻 듣고 영어 단어 찾기(3지선다) → ③ 3쌍 짝 맞추기 → ④ 예문 속 빈칸 터치. **알파벳 블록(스펠링)은 보너스 도전**으로만(첫 글자/전체 힌트).
+  4. **에빙하우스 간격 반복 + 하루 작은 미션 2개** — 홈 맨 위 “오늘의 미션(오늘의 복습 + 새 단어 5개 예습)”. 맞힌 단어 `level 1(1일)→2(3일)→3(7일)→4(14일)→5(마스터)`.
+  5. **철도·버스 노선 테마(黃輿儁의 輿=수레)** — 1~4과 = 1호선 4개 역, 스트릭·XP·도장. 각 역 카드에 **다시 타기(반복 학습)** 버튼, **반복 듣기(라디오)** 모드(단어→예문 자동 연속 재생).
+- 운영 리듬 2단계:
+  - **1단계 · 겨울방학(1~2월)**: 하루 5~10분으로 1학기 단어 한 바퀴 귀·눈 예습 (“어, 들어 본 단어!” 수준, 완벽 암기 X). 2월 상하이 여행 땐 쉬어도 스트릭이 부담 되지 않게 따뜻하게.
+  - **2단계 · 학기 중(3월~)**: 학교 진도보다 반 걸음~다음 과만 미리, 배운 단원은 자동 복습(1·3·7·14일).
+
+## 1. 파일 구조와 “꼭 지킬 규칙”
+
+```
+yeojun-english-1sem/
+├─ index.html            ← 앱 본체 (CSS·JS·데이터 인라인 전부 들어 있음, 단독 실행 가능)
+├─ data.js               ← window.VOCAB_DATA (vocab_data.json을 JS로 바꾼 것)
+├─ vocab_data.json       ← ⭐ 단어 데이터 원본 (UTF-8 JSON)
+├─ manifest.json         ← 홈 화면 추가(PWA) 설정
+├─ sw.js                 ← 오프라인 캐시(https에서만 동작)
+├─ icon-180/192/512.png  ← 아이콘
+├─ _build/
+│   ├─ vocab_source.py   ← (참고) 처음 데이터를 만든 원본 목록
+│   ├─ build_vocab.py    ← vocab_source.py → vocab_data.json, data.js 생성 (초기 생성용)
+│   └─ inject_inline.py  ← ⭐ vocab_data.json → data.js + index.html 인라인 JSON 반영
+├─ CLAUDE_CODE_GUIDE.md  ← 이 문서
+└─ README.md
+```
+
+- **단어 추가·수정은 `vocab_data.json`만 고치고, 반드시 아래를 실행**해야 `data.js`와 `index.html` 인라인에 같이 반영돼요:
+  ```
+  python3 _build/inject_inline.py
+  ```
+- `_build/vocab_source.py`·`build_vocab.py`는 **처음 만들 때만** 쓴 것이에요. 나중에 `build_vocab.py`를 다시 돌리면 `vocab_data.json`의 수정이 덮어써지니 **다시 돌리지 마세요**(필요하면 vocab_source.py도 같이 고치기).
+- 앱은 `file://`로 열어도 되고 GitHub Pages/Cloudflare Pages에 올려도 돼요. **서버·로그인 없음**, 학습 기록은 그 기기 브라우저 `localStorage`에만 저장:
+  - 단어별: 키 `eng_srs_{id}` → `{seen, level(1~5), next:'YYYY-MM-DD', correct, wrong, last}`
+  - 설정: 키 `eng_settings` → `{pin:'0000', lockEnabled, xp, streak, lastStudyDate, done:{'YYYY-MM-DD':{review:true,new:true}}, slowDefault}`
+- `mini-apps/yeojun-eng-l1/`(예전 피클 미니앱)은 **절대 건드리지 말 것**.
+
+## 2. vocab_data.json 항목 형식
+
+```json
+{
+  "id": "l1_t1_01",
+  "lesson": 1,
+  "lessonTitle": "Happy Together",
+  "lessonTitleKo": "해피 투게더 (함께라서 행복해)",
+  "tier": 1,
+  "word": "subject",
+  "posEasy": "이름",
+  "pos": "명사",
+  "meaning": "과목",
+  "pronKo": "서브젝트",
+  "emoji": "📚",
+  "example": "What's your favorite subject?",
+  "exampleWord": "subject",
+  "exampleKo": "네가 가장 좋아하는 과목은 뭐니?",
+  "page": 10,
+  "tip": "학교에서 배우는 '과목'! 제일 좋아하는 과목을 물어볼 때 써요.",
+  "flag": "text",
+  "exampleNote": ""
+}
+```
+
+- `id`: `l{과}_t{0|1}_{번호2자리}` (localStorage 키 `eng_srs_{id}`에 쓰이니 중복 금지)
+- `tier`: `1` = 교과서 부록 New Words / `0` = 초등 기초 필수(부록에 없는 기초 단어)
+- `posEasy`: `이름` / `행동` / `꾸밈` 중 하나 (아이에게 보여 주는 쉬운 품사 배지)
+- `pronKo`: **한글 소리 가이드** (파닉스를 몰라도 바로 따라 읽게)
+- `emoji`: 직관적 이미지 1개
+- `example`: **교과서에 실제로 인쇄된 문장/표현 그대로** (지어낸 예문 금지!)
+- `exampleWord`: 예문 안에서 실제로 쓰인 형태(예: `smile` → `smiles`, `buy` → `bought`) — 앱이 이 부분을 형광펜 강조하고 빈칸 문제로 만듦
+- `flag`: `text`(본문·대화문 문장) / `exercise`(교과서 빈칸 연습문제 채운 문장) / `phrase`(교과서 제목·어구·단어 목록) / `note`(부록 단어인데 인쇄 지면에서 문장 미확인 → `example:null`, `exampleNote` 사용)
+- `page`: 예문이 있는 교과서 쪽수 (정수)
+
+---
+
+## 3. 복사해서 쓰는 지시문
+
+### 🎨 A. 색감·분위기 바꾸기
+
+```
+yeojun-english-1sem/index.html 의 <style> 맨 위 :root 변수만 고쳐서 앱 색감을 바꿔 줘.
+- 지금은 크림 배경(#FFF8EC) + 네이비(#1F3A68) + 파랑(#3D6FE0) + 주황(#F28B30) 이고, 여준이가 좋아하는 철도 느낌이야.
+- 바꿀 방향: "____" (예: "밝은 하늘색 + 기차 파란색", "봄 벚꽃 파스텔", "밤 기차역 느낌의 짙은 남색+노란 조명")
+- --bg, --ink, --navy, --primary, --warm, --ok, --line, --card 값과, 각 과 색(LESSONS의 color: #6C63FF, #19A974, #F28B30, #B05CE6)을 어울리게 바꿔 줘.
+- 글자 크기(단어 42px 이상, 터치 버튼 44px 이상)와 레이아웃은 그대로 유지해 줘. 바꾼 색의 대비가 충분한지도 확인해 줘.
+```
+
+### 📖 B. 단어·예문 추가/수정 (vocab_data.json)
+
+```
+여준이 영어 1호선의 vocab_data.json 에 단어를 추가/수정한 뒤 반영해 줘.
+- 고칠 단어: (예) Lesson 2의 l2_t1_05 "then"
+- 바꿀 내용: meaning(뜻), pronKo(한글 소리 가이드), emoji, tip(여준이용 한 줄 이미지 힌트), example/exampleWord/exampleKo/page
+- 예문은 반드시 내가 주는 교과서 문장만 그대로 써 줘. 지어낸 예문은 금지.
+- 새 항목은 같은 과의 기존 id 규칙(l{과}_t{0|1}_{번호})을 이어서 붙이고, id가 겹치지 않게 해 줘.
+- 수정 후 python3 _build/inject_inline.py 를 실행해서 data.js 와 index.html 인라인 JSON을 갱신하고,
+  python3 -c "import json; json.load(open('vocab_data.json', encoding='utf-8'))" 로 문법을 확인해 줘.
+- _build/build_vocab.py 는 다시 실행하지 마 (vocab_data.json이 덮어써져).
+```
+
+### 🚉 C. 2학기 단원(Lesson 5~8) 추가하기
+
+```
+여준이 영어 1호선에 2학기 단원을 추가할게. 아래를 해 줘.
+1. vocab_data.json의 meta.lessons 배열에 아래 과를 이어 붙여 (lesson:5~8, title, titleKo, station:"5역"..., range, color는 기존과 겹치지 않는 색).
+2. words 배열에 lesson 5~8 단어를 tier1(부록 New Words) → tier0(교과서 본문에 나오지만 부록에 없는 기초 단어) 순서로 추가해 줘.
+   - 내가 줄 자료: (교과서 2학기 스캔 PDF / 단어 목록 / 예문)
+   - 예문은 교과서에 실제로 인쇄된 문장 그대로, exampleWord는 예문에 쓰인 형태 그대로.
+   - 각 단어에 pronKo(한글 소리 가이드), emoji, tip(한 줄 이미지 힌트)도 꼭 넣어 줘.
+   - id는 l5_t1_01 ... 처럼 규칙대로, 중복 없이.
+3. 홈 노선도·역 카드·반복 듣기 칩은 LESSONS와 WORDS를 읽어서 자동으로 늘어나니, 코드가 과 개수를 고정해서 쓴 곳이 있으면 일반화해 줘. (index.html의 ‘Lesson 1~4’ 라고 적힌 문구도 2학기까지 맞게 다듬어 줘)
+4. 수정 후 python3 _build/inject_inline.py 실행 + JSON 문법 검사. 화면 다시 열었을 때 5역부터 잘 보이는지도 점검해 줘.
+```
+
+### 🔐 D. PIN·문구·안내 바꾸기
+
+```
+여준이 영어 1호선에서 아래를 바꿔 줘.
+- 기본 PIN: (예) "0000" → "____"  (index.html 맨 위 JS의 DEFAULT_SETTINGS.pin 값. 이미 기기에 저장된 PIN은 사용자가 ⚙️ 설정에서 바꿔야 해)
+- PIN 틀렸을 때 문구: "____"
+- 홈 한 줄 가이드 / 🧭 학습 안내(엄마용) 내용: "____" 을 반영해
+- 바꾼 뒤 python3 _build/inject_inline.py 는 안 필요하지만(데이터 아님), index.html이 깨지지 않았는지 확인해 줘.
+```
+
+### 🔊 E. 퀴즈 순서·소리·화면 바꾸기
+
+```
+yeojun-english-1sem/index.html 에서 아래를 바꿔 줘.
+- (예) "소리 듣고 뜻 고르기"에서 오답 선택지 수를 3개 → 3개 유지하되 뜻 대신 이모지 추가
+- (예) 느리게 속도 0.7 → 0.65
+- (예) 단어 글씨 더 크게(42px → 48px), 짝 맞추기 3쌍 → 2쌍
+- 주의: 타이머·빨간 X·부저음·필수 스펠링 문제는 절대 넣지 마(여준이 불안·작업기억 보호). 한 화면에 질문은 하나만.
+- 바꾼 뒤 JS 구문 오류가 없는지 확인하고(브라우저에서 열어 보거나, node --check 등), 반복 듣기·보너스 블록이 그대로 동작하는지도 점검해 줘.
+```
+
+### 📦 F. 압축본·배포 다시 하기
+
+```
+yeojun-english-1sem 폴더를 수정한 뒤 downloads/yeojun-english-1sem.zip 으로 다시 압축해 줘 (index.html, data.js, vocab_data.json, manifest.json, sw.js, icon-*.png, README.md, CLAUDE_CODE_GUIDE.md, _build/ 포함).
+그리고 GitHub Pages(famafami83-del 저장소)에 올릴 파일 목록을 알려 줘.
+```
+
+---
+
+## 4. 수정 후 체크리스트
+
+1. `python3 -c "import json; json.load(open('vocab_data.json', encoding='utf-8'))"` → 오류 없음
+2. `python3 _build/inject_inline.py` → `injected inline ...` 출력
+3. `index.html`의 `<script>` 부분에 구문 오류 없음 (`node --check` 또는 브라우저 개발자도구)
+4. 단어 수 세기: `python3 -c "import json; d=json.load(open('vocab_data.json', encoding='utf-8')); print(len(d['words']))"`
+5. 앱을 열어: 홈 → 미션 2개 → 역 카드(이어 타기 / 다시 타기 / 반복 듣기) → 설정(백업·PIN)이 보이는지 확인
+6. `flag:"note"` 단어(현재 4개: then, amazing, sentence, information)는 예문 없이 안내 문구만 나와요. 나중에 교과서 문장을 찾으면 `example`을 채워 주면 돼요.
