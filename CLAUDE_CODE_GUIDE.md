@@ -3,6 +3,8 @@
 이 문서는 혜경님이 **클로드코드(Claude Code)** 로 앱을 고칠 때 그대로 복사해 붙여넣는 지시문 모음이에요.
 (아이폰에서는 화면을 길게 눌러 복사 → 클로드코드에 붙여넣기)
 
+> **v8 (2026-12-24)**: 검증된 수도권 전철 18개 노선 데이터(`_build/subway_data.py` → `subway_data.json` → `subway_data.js` + `#subway-inline`)로 6가지 지하철 퀴즈를 추가. 시작 전 🎫 입장 티켓(1문제) · 미션 중간 🎁 보너스(세션 큐 `t:'subway'`, 3번째 단어쯤, 트랙 +1칸) · 도착 화면 🏆 종점 보스(+5 XP·스탬프) · 노선도 화면 🚇 지하철 퀴즈 도전(10문제 회전). 저장 키 `eng_subway_stats`(recent 48·스탬프·typeIdx), `sw.js` 캐시 v8 + `./subway_data.js`.
+
 ## 0. 이 앱이 만들어진 원리 (꼭 기억해 주세요)
 
 - 대상: 여준(예비 중1) **전용** · 교과서 **동아출판 중학교 영어 1(윤정미)** · **Lesson 1~4 (p.10~73)**
@@ -53,7 +55,7 @@ yeojun-english-1sem/
 - `mini-apps/yeojun-eng-l1/`(예전 피클 미니앱)은 **절대 건드리지 말 것**.
 - 게임형 업그레이드(2026-12-23) 검증: `python3 _build/smoke_game_test.py` (QuickJS + `_build/smoke_dom_stub.js` 미니 DOM). 전체 게임 세션 + 소문자 스펠링 + 수행평가 5개 미션 완주 + 201단어 전체 큐 감사를 돌려요.
 - 설정(`eng_settings`)에 `muted`(효과음 끄기, 기본 false)와 `readAllOpen`(본문 단계 전체 열어두기 엄마용, 기본 false)이 들어 있어요. 나머지 키(`eng_srs_{id}`, `eng_settings`, `eng_perf_{id}`, `eng_read_{id}`)는 예전과 그대로 호환. JSON 백업(`doBackup`)·복원(`doRestore`)·초기화(`eng_*` 키 삭제)에 `eng_perf_*`·`eng_read_*`도 포함돼요(백업 JSON의 `perf`·`read` 필드).
-- 캐시 버전: `sw.js`의 `CACHE = 'yeojun-eng-1sem-v7'` (배포 후 폰에서 새 버전 받게 하려면 v8·v9…로 올리기).
+- 캐시 버전: `sw.js`의 `CACHE = 'yeojun-eng-1sem-v8'` (배포 후 폰에서 새 버전 받게 하려면 v9·v10…으로 올리기).
 
 ## 2. vocab_data.json 항목 형식
 
