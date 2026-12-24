@@ -629,8 +629,75 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
 .field input{font-size:20px}
 .keypad button, .block, .block-choice, .build-blk, .build-ans, .choice, .match-btn, .ox-btn, .trans-choice,
 .icon-btn, .mission-btn, .today-go, .menu-pill, .map-back, .sound-btn, .btn, .btn-go, .fb-go, .fb-replay, .p-say-btn, .chip, .toggle,
-.rd-item, .rd-btn, .rd-chip, .rd-schip, .rd-mic-btn, .rd-voice-btn, .rd-skip-link{
+.rd-item, .rd-btn, .rd-chip, .rd-schip, .rd-mic-btn, .rd-voice-btn, .rd-skip-link,
+.stamp-entry, .stamp-cell, .stamp-reset-link{
   touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent}
+
+/* ============================================================
+   🎫 40일 도장판 (v9) — 40일 기차표 스탬프 달력
+   ============================================================ */
+.stamp-entry{display:flex; align-items:center; gap:12px; width:100%; margin-top:14px; padding:12px 14px; border:2px solid #F2D48A; border-radius:22px;
+  background:linear-gradient(135deg,#FFFDF5,#FFF4DC); box-shadow:var(--shadow); text-align:left; color:var(--navy); min-height:66px}
+.stamp-entry:active{transform:scale(.99); background:#FFF7DE}
+.stamp-entry .se-ico{flex:none; width:44px; height:44px; border-radius:14px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:25px; box-shadow:inset 0 0 0 2px #F2D48A}
+.stamp-entry .se-txt{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.stamp-entry .se-txt b{font-size:18px; font-weight:800; line-height:1.2; letter-spacing:-.01em}
+.stamp-entry .se-sub{font-size:12.5px; font-weight:700; color:var(--ink-soft); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.stamp-entry .se-bar{display:block; height:6px; border-radius:4px; background:#F3E6C4; overflow:hidden; margin-top:4px}
+.stamp-entry .se-bar i{display:block; height:100%; width:0%; border-radius:4px; background:linear-gradient(90deg,#F28B30,#C0392B)}
+.stamp-entry .se-count{flex:none; font-size:15.5px; font-weight:800; color:#fff; background:linear-gradient(135deg,#D64545,#B83232); border-radius:999px; padding:5px 11px; box-shadow:0 3px 0 #8F2525; letter-spacing:-.01em; white-space:nowrap}
+.map-stamp-entry{margin:0 0 10px}
+
+#viewStamp{padding-top:6px}
+.stamp-summary{background:#fff; border-radius:24px; box-shadow:var(--shadow); padding:16px 16px 14px; border:2px solid #F4E3BE}
+.stamp-sum-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.stamp-sum-big{font-size:17px; font-weight:800; color:var(--navy); line-height:1.1}
+.stamp-sum-big b{font-size:36px; line-height:1; color:#C0392B; letter-spacing:-.02em; vertical-align:-3px}
+.stamp-sum-streak{font-size:13.5px; font-weight:800; color:#8A4B08; background:#FFF1DF; border-radius:999px; padding:6px 12px; white-space:nowrap}
+.stamp-progress{height:14px; background:#F3E9D6; border-radius:999px; overflow:hidden; margin:12px 0}
+.stamp-progress i{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#F28B30,#E05252)}
+.stamp-miles{display:grid; grid-template-columns:repeat(4,1fr); gap:7px}
+.milestone{display:flex; flex-direction:column; align-items:center; gap:1px; padding:7px 4px 6px; border-radius:16px; background:#F5F6FA; color:#9AA6BC; box-shadow:inset 0 0 0 2px #E4E9F3; font-weight:800}
+.milestone .ms-ico{font-size:19px; line-height:1.1; filter:grayscale(1); opacity:.5}
+.milestone .ms-lbl{font-size:12.5px; letter-spacing:-.01em}
+.milestone.on{background:linear-gradient(180deg,#FFF8E6,#FFEFC7); color:#8A4B08; box-shadow:inset 0 0 0 2px #F2C14E}
+.milestone.on .ms-ico{filter:none; opacity:1}
+.stamp-banner{margin-top:11px; border-radius:16px; padding:10px 12px; text-align:center; font-size:14.5px; font-weight:800; color:#8A4B08; background:linear-gradient(135deg,#FFF6DC,#FFE9BC); border:2px dashed #F2C14E; line-height:1.4}
+.stamp-banner.just{animation:stampBannerPop .55s cubic-bezier(.2,1.5,.4,1)}
+.stamp-banner.full{color:#0E7A54; background:linear-gradient(135deg,#E3F7EE,#FFF7DA); border-color:var(--ok)}
+@keyframes stampBannerPop{0%{transform:scale(.88)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.stamp-hint{font-size:12.5px; color:var(--ink-soft); text-align:center; margin:10px 4px 0; line-height:1.5}
+
+.stamp-sec{background:#fff; border-radius:22px; box-shadow:var(--shadow); padding:12px 10px 12px; margin-top:12px; border-top:6px solid var(--sec)}
+.stamp-sec-head{display:flex; align-items:center; gap:7px; margin:0 3px 10px; flex-wrap:wrap}
+.stamp-sec-head .ss-badge{flex:none; background:var(--sec); color:#fff; border-radius:999px; padding:2px 9px; font-size:12.5px; font-weight:800}
+.stamp-sec-head b{font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.01em}
+.stamp-sec-head .ss-range{margin-left:auto; font-size:11.5px; font-weight:700; color:var(--ink-soft); white-space:nowrap}
+.stamp-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:7px}
+.stamp-cell{position:relative; min-height:76px; min-width:0; padding:5px 1px 4px; border:none; border-radius:16px; background:#F7F9FE;
+  box-shadow:inset 0 0 0 2px #E4E9F3; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:2px; color:var(--ink)}
+.stamp-cell:active{transform:scale(.96)}
+.stamp-cell .sc-day{font-size:10.5px; font-weight:800; color:#8391AA; letter-spacing:-.01em; line-height:1.2; white-space:nowrap}
+.stamp-cell .sc-plus{font-size:18px; font-weight:700; color:#CBD4E4; line-height:1; margin-top:10px}
+.stamp-cell.next{box-shadow:none; border:2px dashed var(--warm); background:#FFFBF2}
+.stamp-cell.next .sc-day{color:#B45309}
+.stamp-cell .sc-now{font-size:9.5px; font-weight:800; color:#B45309; background:#FFE8C4; border-radius:999px; padding:1px 6px; margin-top:10px; white-space:nowrap}
+.stamp-cell.stamped{background:#FFF7F2; box-shadow:inset 0 0 0 2px #F1CFC7}
+.stamp-cell.stamped .sc-day{color:#A0645A}
+.stamp-cell .sc-stamp{width:48px; height:48px; border-radius:50%; margin-top:1px; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.05;
+  color:#C0392B; border:2px solid #C0392B; box-shadow:inset 0 0 0 2px #FFF7F2, inset 0 0 0 3.5px rgba(192,57,43,.8);
+  transform:rotate(-7deg); background:rgba(192,57,43,.06)}
+.stamp-cell .sc-stamp .sc-check{font-size:13px; font-weight:900; line-height:1}
+.stamp-cell .sc-stamp .sc-done{font-size:9.5px; font-weight:900; letter-spacing:.02em}
+.stamp-cell .sc-stamp .sc-date{font-size:8.5px; font-weight:800; letter-spacing:-.01em}
+.stamp-cell.pop .sc-stamp{animation:stampPop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes stampPop{0%{transform:rotate(-7deg) scale(1.35); opacity:.15} 55%{transform:rotate(-7deg) scale(.92); opacity:1} 100%{transform:rotate(-7deg) scale(1); opacity:1}}
+
+.stamp-reset-row{text-align:center; margin-top:16px}
+.stamp-reset-link{border:none; background:none; font-size:12.5px; font-weight:700; color:#9AA6BC; text-decoration:underline; padding:10px 14px; min-height:44px}
+.stamp-reset-link:active{color:var(--ink-soft)}
+.finish-stamp-note{margin:10px auto 0; display:inline-block; background:linear-gradient(135deg,#FFF6DC,#FFE9BC); color:#8A4B08; border:2px dashed #F2C14E; border-radius:16px; padding:8px 14px; font-size:15px; font-weight:800}
+.rd-master-stamp{margin:8px auto 2px; display:inline-block; background:linear-gradient(135deg,#FFF6DC,#FFE9BC); color:#8A4B08; border:2px dashed #F2C14E; border-radius:14px; padding:7px 12px; font-size:14px; font-weight:800}
 </style>
 </head>
 <body>
@@ -703,6 +770,16 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
       <button class="today-go review" id="btnReview">복습 출발! ▶</button>
     </section>
 
+    <button class="stamp-entry" id="btnStampHome" type="button" aria-label="40일 도장판 열기">
+      <span class="se-ico" aria-hidden="true">🎫</span>
+      <span class="se-txt">
+        <b>40일 도장판</b>
+        <span class="se-sub" id="stampHomeSub">Day 1 차례 · 도장 찍으러 가기</span>
+        <span class="se-bar"><i id="stampHomeBar"></i></span>
+      </span>
+      <span class="se-count" id="stampHomeCount">0/40</span>
+    </button>
+
     <nav class="home-menu" aria-label="조용한 메뉴">
       <button class="menu-pill" id="btnMap">
         <span class="mp-ico">🗺️</span>
@@ -747,6 +824,9 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
 
   <!-- ---------- 🚇 지하철 퀴즈 (v8) ---------- -->
   <main id="viewSubway" class="hidden"></main>
+
+  <!-- ---------- 🎫 40일 도장판 (v9) ---------- -->
+  <main id="viewStamp" class="hidden"></main>
 </div>
 </div>
 
@@ -775,6 +855,8 @@ input, textarea, select{font-size:16px; touch-action:manipulation}
     <p>홈 아래 <b>📖 본문 통읽기</b>를 누르면 교과서 1~4과 Reading 본문 전체(<b>15개 본문 · 106문장</b>)를 세 단계로 통째로 읽어요: <b>① 🔁 흘려듣기</b>(지금 읽는 문장이 노란 테두리로 표시되고, 그 안의 <b>단어 하나씩 노란색</b>이 소리를 따라가며 끊김 없이 연속 재생 · 기본 0.7x, 0.85x/1.0x 선택 · 한글 해석 보기/숨기기) → <b>② 🗣️ 따라 읽기</b>(한 문장을 듣고 나면 <b>🎤 눌러서 따라 읽기!</b> 큰 버튼이 떠요. 버튼을 누르고 소리 내서 읽으면 갤럭시 크롬/사파리 음성 인식이 내가 읽은 말을 화면에 보여 주고, 문장 속 단어를 45% 이상 알아들으면 “잘 읽었어요! 🎤✨” + 띠링! 하고 다음 문장으로 넘어가요 · 기본 0.7x, 0.85x/1.0x 선택. <b>🎙️ 내 목소리도 이 기기 메모리에만 잠깐 녹음</b>돼서 <b>🔊 원어민 발음</b>과 <b>🔊 내 목소리 듣기</b>를 나란히 번갈아 눌러 들어 보며 비교할 수 있어요(서버 전송 0% · 저장 0% · 다음 문장이나 화면을 나갈 때 즉시 삭제, 재생 중에는 ⏹ 멈추기 · 다시 녹음으로 교체 · 녹음이 안 되는 기기에서는 조용히 버튼만 숨김). 마이크를 못 쓰는 기기이거나 2번 넘게 못 알아들으면 “소리 내서 읽었어요! 다음 ▶” 버튼과 작은 ‘이번 문장 건너뛰기’가 열려 절대 갇히지 않아요) → <b>③ 👤 섀도잉</b>(0.7x 느린 속도가 기본, 0.85x/1.0x 선택 · 노란 단어 표시를 따라 소리와 동시에 읽기). <b>앞 단계를 끝내야 다음 단계가 열려요(🔒→🔓)</b>. 섀도잉 한 바퀴를 마치면 <b>🏅 본문 마스터 도장</b>과 +15 XP·연속일이 반영되고, 본문별 진도는 이 기기의 <code>eng_read_*</code>에, 백업/복원/초기화에도 함께 저장돼요. 소리가 안 들리는 상황(폰 무음·지하철)이나 이미 엄마와 책으로 읽은 본문은 <b>⚙️ 설정 → 📖 본문 통읽기 (엄마용) → ‘본문 단계 전체 열어두기 (엄마용)’</b>로만 잠금을 열 수 있어요(기본은 꺼짐). <b>5단어 미션(새 단어·복습·다시 타기)을 끝낸 도착 화면 맨 위의 <code>📖 이 단원 본문 통읽기 출발! →</code> 큰 버튼</b>을 누르면 방금 배운 과의 본문 3단계 화면으로 바로 이어져요. (갤럭시 크롬 기준으로 확인했어요. 홈 화면에 추가하면 앱처럼 열려요.)</p>
     <h3>🚇 지하철 퀴즈 (v8 · 수도권 전철 18개 노선)</h3>
     <p>홈 아래 <b>🗺️ 전체 노선도 → 🚇 지하철 퀴즈 도전</b>에서 6가지 유형(행선지·노선 역·환승역·다음 역/사이 역·노선 색과 대표역·최단 환승 루트)을 마음껏 풀 수 있어요. 영어 미션을 시작할 때는 <b>🎫 오늘의 열차 입장 티켓</b>으로 1문제, 5단어 미션 세 번째 단어쯤에 <b>🎁 휴식 보너스</b> 1문제, 역에 도착하면 <b>🏆 종점 보스 퀴즈</b> 1문제가 나와요(보스 정답 시 +5 XP·지하철 스탬프). 1~9호선과 경춘선·경의중앙선·수인분당선·신분당선·공항철도·우이신설선·신림선·경강선·서해선의 실제 역 순서·환승역·공식 노선색을 2026년 12월 기준 자료로 검증해 넣었어요. 틀려도 빨간 X 없이 정답 이유를 한 줄로 알려 주고 바로 넘어가요.</p>
+    <h3>🎫 40일 도장판 (v9)</h3>
+    <p>홈 화면과 🗺️ 전체 노선도 화면의 <b>🎫 40일 도장판</b> 버튼을 누르면 40일 기차표 도장판이 열려요. Day 1~40칸이 1~4과(1역~4역) 노선 색깔로 10일씩 4구간으로 나뉘어 있고, 칸을 누르면 <b>직접 도장을 찍거나 지울 수 있어요</b>. 오늘의 새 단어 미션·본문 통읽기·수행평가를 끝내면 <b>오늘 차례 칸에 자동으로 도장이 찍혀요</b>(하루에 자동 도장은 1개). 10·20·30·40일을 채우면 마일스톤 배지가 켜지고 짧은 축하 배너가 떠요. 도장은 이 기기의 <code>yeojun_stamp40_v1</code>에 저장되고 JSON 백업·복원에도 함께 담겨요.</p>
     <h3>단어 데이터</h3>
     <p>0단계(초등 기초 필수, 부록에 없는 기초 단어)와 1단계(교과서 부록 New Words)로 나뉘어 있고, 예문은 모두 교과서 본문·대화문에 실제로 인쇄된 문장이에요.</p>
     <button class="btn primary big close" id="guideClose">닫기</button>
@@ -989,6 +1071,15 @@ function refreshHome(){
   }
   const readSub = document.getElementById('readSub');
   if(readSub) readSub.textContent = readMasteredCount() + '/' + READINGS.length + ' 완주';
+
+  // 4) 🎫 40일 도장판 입구 (v9)
+  const stampSm = stamp40Summary();
+  const stampCnt = document.getElementById('stampHomeCount');
+  if(stampCnt) stampCnt.textContent = stampSm.count + '/40';
+  const stampSub = document.getElementById('stampHomeSub');
+  if(stampSub) stampSub.textContent = stamp40EntrySub(stampSm);
+  const stampBar = document.getElementById('stampHomeBar');
+  if(stampBar) stampBar.style.width = stampSm.pct + '%';
 }
 
 /* ================= 🗺️ 전체 노선도 (지하철 노선도 SVG + 역별 카드) ================= */
@@ -1072,6 +1163,7 @@ function buildStationCards(container){
 function renderMap(){
   settings = getSettings();
   const g = globalProgress();
+  const smp = stamp40Summary();
   const total = g.total, seenAll = g.seen, mastAll = g.mast;
   const remainDays = Math.max(0, Math.ceil((total - seenAll) / 5));
   const frac = Math.max(0, Math.min(1, seenAll / Math.max(1, total)));
@@ -1167,6 +1259,15 @@ function renderMap(){
       <div class="map-title">🗺️ 전체 노선도</div>
     </div>
     <div class="map-summary" id="mapSummary">전체 ${total}단어 중 ${seenAll}개 만났어요 · ${mastAll}개 마스터 (${g.pct}%) · 예상 남은 날 약 ${remainDays}일</div>
+    <button class="stamp-entry map-stamp-entry" id="btnStampMap" type="button" aria-label="40일 도장판 열기">
+      <span class="se-ico" aria-hidden="true">🎫</span>
+      <span class="se-txt">
+        <b>40일 도장판</b>
+        <span class="se-sub" id="stampMapSub">${esc(stamp40EntrySub(smp))}</span>
+        <span class="se-bar"><i id="stampMapBar" style="width:${smp.pct}%"></i></span>
+      </span>
+      <span class="se-count" id="stampMapCount">${smp.count}/40</span>
+    </button>
     <div class="map-card">
       ${svg}
       <div class="map-legend"><span><i></i>지나온 길</span><span><i class="future"></i>아직 안 간 길</span></div>
@@ -1189,6 +1290,8 @@ function renderMap(){
   if(mb) mb.addEventListener('click', backHome);
   const sbq = document.getElementById('btnSubwayQuiz');
   if(sbq) sbq.addEventListener('click', openSubwayQuiz);
+  const smBtn = document.getElementById('btnStampMap');
+  if(smBtn) smBtn.addEventListener('click', ()=> openStampBoard('map'));
 }
 function openMap(){ S = null; stopSpeak(); hideFeedback(); renderMap(); showOnly(viewMap); }
 
@@ -1237,9 +1340,10 @@ const viewSettings = document.getElementById('viewSettings');
 const viewPerf = document.getElementById('viewPerf');
 const viewMap = document.getElementById('viewMap');
 const viewReading = document.getElementById('viewReading');
+const viewStamp = document.getElementById('viewStamp');
 
 function showOnly(view){
-  [viewHome, viewSession, viewListen, viewSettings, viewPerf, viewMap, viewReading, viewSubway].forEach(v=> v.classList.toggle('hidden', v!==view));
+  [viewHome, viewSession, viewListen, viewSettings, viewPerf, viewMap, viewReading, viewSubway, viewStamp].forEach(v=> v.classList.toggle('hidden', v!==view));
   try{ window.scrollTo(0,0); }catch(e){}
 }
 function backHome(){ S=null; stopSpeak(); hideFeedback(); rdStopAll(); RS=null; SUBWAY_RUN=null; SUBWAY_GATE=null; showOnly(viewHome); refreshHome(); }
@@ -2119,6 +2223,7 @@ function finishSession(){
   if(S.type === 'review') d.review = true;
   st.done[t] = d;
   saveSettings(st); settings = st; S.xpGain = gained;
+  const stampRes = stamp40Auto('words');                // v9: 하루치 학습 완료 → 오늘 차례 칸에 자동 도장
   const reviewFree = dueWords().length === 0;            // 오늘 복습할 단어가 없으면 복습은 저절로 끝!
   const both = d.new && (d.review || reviewFree);
   const onlyNew = both && !d.review;
@@ -2134,6 +2239,7 @@ function finishSession(){
         <div>🔥 연속 ${st.streak}일</div>
         <div>🏆 최고 ${S.bestCombo}콤보</div>
       </div>
+      ${stampRes.stamped ? `<div class="finish-stamp-note" id="finishStampNote">🎫 40일 도장판 Day ${stampRes.day} 도장 쾅!${stampRes.milestone ? ` · 🎉 ${stampRes.milestone}일 달성!` : ''}</div>` : ''}
       <p style="font-size:15px">${S.missed.size ? ('헷갈린 단어 ' + S.missed.size + '개는 내일 다시 만나요.') : '이번 단어는 모두 잘 기억했어요!'}</p>
       <div id="subBossWrap" class="sub-boss"></div>
       <div class="finish-btns">
@@ -2163,6 +2269,7 @@ function finishSession(){
     if(un.length === 0){ toast('모든 단어를 다 만났어요! 🎉'); return; }
     startSession('new', un, null);
   });
+  if(stampRes.stamped){ stamp40Toast(stampRes); if(stampRes.milestone) celebrate(3); }
 }
 
 /* ---- 보너스: 스펠링 블록 (필수 아님) ---- */
@@ -2762,6 +2869,7 @@ function finishPerfSession(){
     st.lastStudyDate = t;
   }
   saveSettings(st); settings = st; S.xpGain = gained;
+  const stampRes = stamp40Auto('perf');                   // v9: 수행평가 완료도 하루치 학습 → 자동 도장
   SFX.fanfare();
   celebrate(3);
   const idx = PERF_MISSIONS.indexOf(m);
@@ -2777,6 +2885,7 @@ function finishPerfSession(){
         <div><b>+${gained} XP</b></div>
         <div>🏆 최고 ${S.bestCombo}콤보</div>
       </div>
+      ${stampRes.stamped ? `<div class="finish-stamp-note" id="finishStampNote">🎫 40일 도장판 Day ${stampRes.day} 도장 쾅!${stampRes.milestone ? ` · 🎉 ${stampRes.milestone}일 달성!` : ''}</div>` : ''}
       <p style="font-size:15px">${repeats === 0 ? '한 번에 모두 맞혔어요! 별 3개 도장 쾅! 🌟' : ('다시 만난 문제 ' + repeats + '개를 고쳐서 끝까지 해냈어요. 별 ' + rec.stars + '개 획득! 👏')}</p>
       <div class="finish-btns">
         ${nextM ? `<button class="btn primary big" id="btnPerfNext">다음 미션 · ${esc(nextM.month)} ${esc(nextM.area)} ▶</button>` : ''}
@@ -2789,6 +2898,7 @@ function finishPerfSession(){
   document.getElementById('btnPerfRedo').addEventListener('click', ()=> startPerfMission(m.id));
   const nx = document.getElementById('btnPerfNext');
   if(nx) nx.addEventListener('click', ()=> startPerfMission(nextM.id));
+  if(stampRes.stamped){ stamp40Toast(stampRes); if(stampRes.milestone) celebrate(3); }
 }
 
 /* ================= 반복 듣기 (라디오) ================= */
@@ -3476,6 +3586,7 @@ function renderReadingPlayer(){
         <h3>본문 마스터 도장!</h3>
         <p>“${esc(p.title)}” 한 바퀴 완주! <b>+15 XP</b></p>
         <div class="rd-master-stats"><span>🔥 연속 ${st.streak || 0}일</span><span>🏅 ${r.repeats}번 완주</span><span>⭐ ${st.xp || 0} XP</span></div>
+        ${RS.stampRes && RS.stampRes.stamped ? `<div class="rd-master-stamp" id="rdMasterStamp">🎫 40일 도장판 Day ${RS.stampRes.day} 도장 쾅!${RS.stampRes.milestone ? ` · 🎉 ${RS.stampRes.milestone}일 달성!` : ''}</div>` : ''}
         <div class="rd-ctrl">
           <button class="rd-btn ghost" id="btnRdAgain">👤 섀도잉 한 번 더</button>
           <button class="rd-btn ok" id="btnRdMasterList">📖 본문 목록으로</button>
@@ -3876,8 +3987,10 @@ function rdFinishShadow(){
   }
   saveSettings(st); settings = st;
   RS.mastered = true; RS.justMastered = true;
+  RS.stampRes = stamp40Auto('reading');                  // v9: 본문 통읽기 완주도 하루치 학습 → 자동 도장
   SFX.fanfare(); celebrate(3);
   renderReadingPlayer();
+  if(RS.stampRes.stamped) stamp40Toast(RS.stampRes);
 }
 
 /* ---- 📖 도착 화면에서 이 단원 본문 통읽기로 바로 이어 가기 ---- */
@@ -3925,7 +4038,7 @@ function renderSettings(){
     </div>
     <div class="set-card">
       <h3>💾 백업 / 복원</h3>
-      <div style="font-size:14px; color:var(--ink-soft)">여준이가 공부한 기록(단어별 진도·XP·스트릭·PIN·수행평가 별 도장)을 파일로 저장해 둘 수 있어요. 새 기기(아이패드 등)로 옮길 때도 써요.</div>
+      <div style="font-size:14px; color:var(--ink-soft)">여준이가 공부한 기록(단어별 진도·XP·스트릭·PIN·수행평가 별 도장·본문 통읽기·40일 도장판)을 파일로 저장해 둘 수 있어요. 새 기기(아이패드 등)로 옮길 때도 써요.</div>
       <div style="margin-top:12px"><button class="btn ok big" id="btnBackup">⬇️ JSON 백업 다운로드</button></div>
       <div style="margin-top:10px"><button class="btn big ghost" id="btnRestore">⬆️ JSON 복원하기 (파일 고르기)</button><input id="fileRestore" type="file" accept=".json,application/json" class="hidden"></div>
     </div>
@@ -3968,12 +4081,13 @@ function renderSettings(){
   document.getElementById('btnRestore').addEventListener('click', ()=> document.getElementById('fileRestore').click());
   document.getElementById('fileRestore').addEventListener('change', doRestore);
   document.getElementById('btnReset').addEventListener('click', ()=>{
-    if(!confirm('정말 모든 진도(단어 기록·XP·연속일·수행평가·본문 통읽기)를 처음으로 되돌릴까요? (PIN은 그대로)')){
+    if(!confirm('정말 모든 진도(단어 기록·XP·연속일·수행평가·본문 통읽기·40일 도장판)를 처음으로 되돌릴까요? (PIN은 그대로)')){
       return;
     }
     const cur = getSettings();
     const keys = []; for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.startsWith('eng_')) keys.push(k); }
     keys.forEach(k=> localStorage.removeItem(k));
+    stamp40Clear();
     const s = Object.assign({}, DEFAULT_SETTINGS, {pin: cur.pin, lockEnabled: cur.lockEnabled});
     saveSettings(s);
     toast('처음 상태로 되돌렸어요.');
@@ -3981,7 +4095,7 @@ function renderSettings(){
   });
 }
 function doBackup(){
-  const out = {app:'yeojun-english-1sem', exportedAt:new Date().toISOString(), settings:getSettings(), srs:{}, perf:{}, read:{}, subway:parseJSON(localStorage.getItem('eng_subway_stats'), null)};
+  const out = {app:'yeojun-english-1sem', exportedAt:new Date().toISOString(), settings:getSettings(), srs:{}, perf:{}, read:{}, subway:parseJSON(localStorage.getItem('eng_subway_stats'), null), stamp40:parseJSON(localStorage.getItem(STAMP40_KEY), null)};
   for(let i=0;i<localStorage.length;i++){
     const k = localStorage.key(i);
     if(k && k.startsWith('eng_srs_')) out.srs[k.replace('eng_srs_','')] = parseJSON(localStorage.getItem(k), null);
@@ -4011,6 +4125,7 @@ function doRestore(ev){
       READINGS.forEach(p=>{ if(d.read[p.id]) setRead(p.id, d.read[p.id]); });
     }
     if(d.subway && typeof d.subway === 'object') localStorage.setItem('eng_subway_stats', JSON.stringify(d.subway));
+    if(d.stamp40 && typeof d.stamp40 === 'object' && d.stamp40.stamps) localStorage.setItem(STAMP40_KEY, JSON.stringify(d.stamp40));
     saveSettings(Object.assign({}, DEFAULT_SETTINGS, d.settings));
     toast('백업을 복원했어요! ⬆️');
     renderSettings();
@@ -4533,11 +4648,221 @@ function renderSubwayResult(){
   document.getElementById('btnSubHub').addEventListener('click', ()=>{ SUBWAY_RUN = null; renderSubwayHub(); });
 }
 
+/* ================= 🎫 40일 도장판 (v9 · 40일 기차표 스탬프 달력) =================
+   - 40칸(Day 1~40)을 1~4과(1역~4역) 노선 색깔로 10일씩 4구간 × 5열 × 2행
+   - 저장: localStorage yeojun_stamp40_v1 = { v:1, stamps:{ "1":{date:"2026-12-25", src:"auto"|"manual"} } } (기존 eng_* 키와 분리)
+   - 자동: 하루치 학습(5단어 미션 완료·본문 통읽기 완료·수행평가 완료) → 오늘 차례 칸에 도장 1개 (같은 날 중복 자동 도장 없음)
+   - 수동: 칸을 탭하면 도장 찍기 ↔ 취소 토글
+   - 마일스톤: 10·20·30·40일 배지 + 짧은 축하 배너
+==================================================================================================== */
+const STAMP40_KEY = 'yeojun_stamp40_v1';
+const STAMP40_TOTAL = 40;
+const STAMP40_MILESTONES = [10, 20, 30, 40];
+let STAMP_POP_DAY = 0;
+let STAMP_JUST_MILESTONE = 0;
+let STAMP_ORIGIN = 'home';
+
+function stamp40Get(){
+  const v = parseJSON(localStorage.getItem(STAMP40_KEY), null);
+  if(!v || typeof v !== 'object' || !v.stamps || typeof v.stamps !== 'object') return { v:1, stamps:{} };
+  const out = { v:1, stamps:{} };
+  Object.keys(v.stamps).forEach(k=>{
+    const n = Number(k);
+    if(!(n >= 1 && n <= STAMP40_TOTAL)) return;
+    const s = v.stamps[k];
+    const date = (s && typeof s === 'object') ? String(s.date || '') : String(s || '');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    out.stamps[n] = { date: date, src: (s && s.src === 'auto') ? 'auto' : 'manual' };
+  });
+  return out;
+}
+function stamp40Save(data){ try{ localStorage.setItem(STAMP40_KEY, JSON.stringify({ v:1, stamps: data.stamps || {} })); }catch(e){} }
+function stamp40Count(data){ return Object.keys((data || stamp40Get()).stamps || {}).length; }
+function stamp40NextDay(data){
+  const st = (data || stamp40Get()).stamps || {};
+  for(let d = 1; d <= STAMP40_TOTAL; d++){ if(!st[d]) return d; }
+  return 0;
+}
+function stamp40ShortDate(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  return m ? (Number(m[2]) + '/' + Number(m[3])) : '';
+}
+function stamp40Streak(data){
+  const st = (data || stamp40Get()).stamps || {};
+  const days = {};
+  Object.keys(st).forEach(k=>{ if(st[k] && st[k].date) days[st[k].date] = 1; });
+  const t = todayStr();
+  let cur = days[t] ? t : (days[yesterdayStr()] ? yesterdayStr() : null);
+  let n = 0;
+  while(cur && days[cur]){ n++; cur = addDays(cur, -1); }
+  return n;
+}
+function stamp40HighestMilestone(count){
+  let hi = 0;
+  STAMP40_MILESTONES.forEach(m=>{ if(count >= m) hi = m; });
+  return hi;
+}
+function stamp40NextMilestone(count){
+  for(let i = 0; i < STAMP40_MILESTONES.length; i++){ if(count < STAMP40_MILESTONES[i]) return STAMP40_MILESTONES[i]; }
+  return 0;
+}
+function stamp40NewMilestone(before, after){
+  let hit = 0;
+  STAMP40_MILESTONES.forEach(m=>{ if(before < m && after >= m) hit = m; });
+  return hit;
+}
+function stamp40Summary(data){
+  data = data || stamp40Get();
+  const count = stamp40Count(data);
+  return {
+    count: count,
+    next: stamp40NextDay(data),
+    streak: stamp40Streak(data),
+    highest: stamp40HighestMilestone(count),
+    nextMilestone: stamp40NextMilestone(count),
+    pct: Math.round(count / STAMP40_TOTAL * 100),
+    full: count >= STAMP40_TOTAL
+  };
+}
+function stamp40EntrySub(sm){
+  sm = sm || stamp40Summary();
+  if(sm.full) return '40일 완주! 정말 대단해요 🏆';
+  let s = 'Day ' + sm.next + ' 차례';
+  if(sm.streak > 0) s += ' · 🔥 연속 ' + sm.streak + '일';
+  else s += ' · 도장 찍으러 가기';
+  return s;
+}
+function stamp40Toast(res){
+  if(!res || !res.stamped) return;
+  toast('🎫 Day ' + res.day + ' 도장 쾅!' + (res.milestone ? ' 🎉 ' + res.milestone + '일 달성!' : ''));
+}
+function stamp40Auto(src){
+  const data = stamp40Get();
+  const t = todayStr();
+  const keys = Object.keys(data.stamps);
+  for(let i = 0; i < keys.length; i++){
+    if(data.stamps[keys[i]] && data.stamps[keys[i]].date === t){
+      return { stamped:false, day:0, count: stamp40Count(data), milestone:0, reason:'today' };
+    }
+  }
+  const next = stamp40NextDay(data);
+  if(!next) return { stamped:false, day:0, count: STAMP40_TOTAL, milestone:0, reason:'full' };
+  const before = stamp40Count(data);
+  data.stamps[next] = { date: t, src: (src === 'manual') ? 'manual' : 'auto' };
+  stamp40Save(data);
+  const after = stamp40Count(data);
+  return { stamped:true, day: next, count: after, milestone: stamp40NewMilestone(before, after), reason: src || 'auto' };
+}
+function stamp40Clear(){
+  try{ localStorage.removeItem(STAMP40_KEY); }catch(e){}
+  STAMP_POP_DAY = 0; STAMP_JUST_MILESTONE = 0;
+}
+function stamp40Toggle(day){
+  day = Number(day);
+  if(!(day >= 1 && day <= STAMP40_TOTAL)) return null;
+  const data = stamp40Get();
+  if(data.stamps[day]){
+    delete data.stamps[day];
+    stamp40Save(data);
+    STAMP_POP_DAY = 0; STAMP_JUST_MILESTONE = 0;
+    renderStampBoard();
+    toast('Day ' + day + ' 도장을 지웠어요.');
+    refreshHome();
+    return { stamped:false, day: day, count: stamp40Count(data), milestone:0 };
+  }
+  const before = stamp40Count(data);
+  data.stamps[day] = { date: todayStr(), src: 'manual' };
+  stamp40Save(data);
+  const after = stamp40Count(data);
+  const milestone = stamp40NewMilestone(before, after);
+  STAMP_POP_DAY = day; STAMP_JUST_MILESTONE = milestone;
+  renderStampBoard();
+  stamp40Toast({ stamped:true, day: day, count: after, milestone: milestone });
+  if(milestone){ celebrate(3); SFX.fanfare(); }
+  refreshHome();
+  return { stamped:true, day: day, count: after, milestone: milestone };
+}
+function openStampBoard(origin){
+  STAMP_ORIGIN = (origin === 'map') ? 'map' : 'home';
+  S = null; stopSpeak(); hideFeedback(); SUBWAY_RUN = null;
+  renderStampBoard();
+  showOnly(viewStamp);
+}
+function renderStampBoard(){
+  const data = stamp40Get();
+  const sm = stamp40Summary(data);
+  const popDay = STAMP_POP_DAY; STAMP_POP_DAY = 0;
+  const justMile = STAMP_JUST_MILESTONE; STAMP_JUST_MILESTONE = 0;
+  const miles = STAMP40_MILESTONES.map(m=>{
+    const on = sm.count >= m;
+    const ico = m === 10 ? '🥉' : (m === 20 ? '🥈' : (m === 30 ? '🥇' : '🏆'));
+    return `<div class="milestone ${on ? 'on' : ''}" data-mile="${m}" aria-label="${m}일 마일스톤 ${on ? '달성' : '아직'}"><span class="ms-ico" aria-hidden="true">${ico}</span><span class="ms-lbl">${m}일</span></div>`;
+  }).join('');
+  let banner = '';
+  if(sm.full){
+    banner = `<div class="stamp-banner full${justMile === 40 ? ' just' : ''}" id="stampBanner">🏆 40일 완주! 도장판을 가득 채웠어요! 정말 대단해요!</div>`;
+  } else if(sm.highest){
+    banner = `<div class="stamp-banner${justMile === sm.highest ? ' just' : ''}" id="stampBanner">🎉 ${sm.highest}일 달성! 다음 ${sm.nextMilestone}일까지 ${sm.nextMilestone - sm.count}일 남았어요!</div>`;
+  }
+  const secs = LESSONS.map((L, li)=>{
+    const from = li * 10 + 1, to = from + 9;
+    let cells = '';
+    for(let d = from; d <= to; d++){
+      const st = data.stamps[d];
+      const isNext = !st && d === sm.next;
+      const cls = 'stamp-cell' + (st ? ' stamped' : '') + (isNext ? ' next' : '') + (popDay === d ? ' pop' : '');
+      const dateTxt = st ? stamp40ShortDate(st.date) : '';
+      const aria = 'Day ' + d + (st ? ' 도장 완료 ' + dateTxt : (isNext ? ' 오늘 차례 · 눌러서 도장 찍기' : ' 도장 없음 · 눌러서 도장 찍기'));
+      cells += `<button class="${cls}" data-day="${d}" type="button" aria-label="${aria}">` +
+        `<span class="sc-day">Day ${d}</span>` +
+        (st
+          ? `<span class="sc-stamp"><span class="sc-check">✓</span><span class="sc-done">완료</span><span class="sc-date">${dateTxt}</span></span>`
+          : (isNext ? `<span class="sc-now">오늘 차례</span>` : `<span class="sc-plus" aria-hidden="true">＋</span>`)) +
+        `</button>`;
+    }
+    return `<section class="stamp-sec" data-lesson="${L.lesson}" style="--sec:${L.color}">
+      <div class="stamp-sec-head"><span class="ss-badge">${L.lesson}역</span><b>${esc(L.title)}</b><span class="ss-range">Day ${from}–${to}</span></div>
+      <div class="stamp-grid">${cells}</div>
+    </section>`;
+  }).join('');
+  const backLabel = STAMP_ORIGIN === 'map' ? '← 전체 노선도' : '← 오늘 화면';
+  viewStamp.innerHTML = `
+    <div class="map-top">
+      <button class="map-back" id="stampBack">${backLabel}</button>
+      <div class="map-title">🎫 40일 도장판</div>
+    </div>
+    <div class="stamp-summary" id="stampSummary">
+      <div class="stamp-sum-row">
+        <div class="stamp-sum-big"><b id="stampCount">${sm.count}</b> / 40일 완주</div>
+        <div class="stamp-sum-streak" id="stampStreak">🔥 연속 ${sm.streak}일</div>
+      </div>
+      <div class="stamp-progress" role="progressbar" aria-valuemin="0" aria-valuemax="40" aria-valuenow="${sm.count}"><i id="stampBar" style="width:${sm.pct}%"></i></div>
+      <div class="stamp-miles" id="stampMiles">${miles}</div>
+      ${banner}
+    </div>
+    <div class="stamp-hint">칸을 누르면 도장을 <b>찍거나 지울 수 있어요</b><br>오늘의 학습을 끝내면 오늘 차례 칸에 <b>자동으로 도장</b>이 찍혀요!</div>
+    <div id="stampSections">${secs}</div>
+    <div class="stamp-reset-row"><button class="stamp-reset-link" id="stampReset" type="button">40일 도장 초기화</button></div>
+    <div class="foot-note">도장은 이 기기의 브라우저 저장소(yeojun_stamp40_v1)에 저장돼요 · 1~4과 10일씩 4구간</div>`;
+  const sb = document.getElementById('stampBack');
+  if(sb) sb.addEventListener('click', ()=>{ if(STAMP_ORIGIN === 'map') openMap(); else backHome(); });
+  viewStamp.querySelectorAll('.stamp-cell').forEach(b=> b.addEventListener('click', ()=> stamp40Toggle(b.dataset.day)));
+  const rs = document.getElementById('stampReset');
+  if(rs) rs.addEventListener('click', ()=>{
+    if(!confirm('40일 도장을 모두 지울까요? 단어 진도와 XP는 그대로 남아요.')) return;
+    stamp40Clear();
+    renderStampBoard();
+    refreshHome();
+    toast('40일 도장판을 처음 상태로 되돌렸어요.');
+  });
+}
+
 /* ================= 이벤트 연결 & 시작 ================= */
 document.getElementById('btnReview').addEventListener('click', startReviewMission);
 document.getElementById('btnNew').addEventListener('click', startNewMission);
 document.getElementById('btnPerf').addEventListener('click', openPerf);
 document.getElementById('btnMap').addEventListener('click', openMap);
+document.getElementById('btnStampHome').addEventListener('click', ()=> openStampBoard('home'));
 document.getElementById('btnReadHome').addEventListener('click', openReading);
 document.getElementById('btnRadioHome').addEventListener('click', ()=>openListen('all'));
 document.getElementById('btnGuide').addEventListener('click', ()=> document.getElementById('guideModal').classList.remove('hidden'));
