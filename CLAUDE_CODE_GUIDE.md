@@ -3,6 +3,7 @@
 이 문서는 혜경님이 **클로드코드(Claude Code)** 로 앱을 고칠 때 그대로 복사해 붙여넣는 지시문 모음이에요.
 (아이폰에서는 화면을 길게 눌러 복사 → 클로드코드에 붙여넣기)
 
+> **v10 (2026-12-30)**: **🎤 따라 읽기 정밀 피드백** — 통과 기준 45% → **70%**(`rdSpeechEval` · `ratio >= 0.7`, 짧은 1~2단어 문장은 모두 일치), 불일치 시 못 알아들은 단어만 문장에 **빨간 표시**(`.rd-w.miss` · `#C62828`/`#FDECEA`), 맞힌 단어는 은은한 초록(`.rd-w.hit`), **`🔊 다시 듣기`**(`#btnRdReplay` · 녹음 여부와 상관없이 `🎤` 옆에 항상 · `RS.speed1` 0.7x로 다시 듣기 + 단어별 노란 하이라이트), `sw.js` 캐시 v10.
 > **v9 (2026-12-24)**: **🎫 40일 도장판**(40일 기차표 스탬프 달력) 추가. 홈(오늘의 복습 아래 `#btnStampHome` · `N/40` · 진행 막대 · `Day N 차례`)과 전체 노선도 화면(`#btnStampMap`)에서 한 번에 열려요(`viewStamp`). Day 1~40칸을 1~4과 노선 색으로 10일씩 4구간 × 5열 × 2행, 칸 탭으로 수동 토글(`stamp40Toggle`), 미션 완료·수행평가 완료·본문 통읽기 완주 시 오늘 차례 칸에 자동 도장 1개(`stamp40Auto`, 같은 날 중복 없음 · `🎫 Day N 도장 쾅!`), 10·20·30·40일 마일스톤 배지·배너. 저장 키 `yeojun_stamp40_v1`(기존 `eng_*` 와 분리 · 백업/복원 `stamp40`), `sw.js` 캐시 v9.
 > **v8 (2026-12-24)**: 검증된 수도권 전철 18개 노선 데이터(`_build/subway_data.py` → `subway_data.json` → `subway_data.js` + `#subway-inline`)로 6가지 지하철 퀴즈를 추가. 시작 전 🎫 입장 티켓(1문제) · 미션 중간 🎁 보너스(세션 큐 `t:'subway'`, 3번째 단어쯤, 트랙 +1칸) · 도착 화면 🏆 종점 보스(+5 XP·스탬프) · 노선도 화면 🚇 지하철 퀴즈 도전(10문제 회전). 저장 키 `eng_subway_stats`(recent 48·스탬프·typeIdx), `sw.js` 캐시 v8 + `./subway_data.js`.
 
@@ -58,7 +59,7 @@ yeojun-english-1sem/
 - `mini-apps/yeojun-eng-l1/`(예전 피클 미니앱)은 **절대 건드리지 말 것**.
 - 게임형 업그레이드(2026-12-23) 검증: `python3 _build/smoke_game_test.py` (QuickJS + `_build/smoke_dom_stub.js` 미니 DOM). 전체 게임 세션 + 소문자 스펠링 + 수행평가 5개 미션 완주 + 201단어 전체 큐 감사를 돌려요.
 - 설정(`eng_settings`)에 `muted`(효과음 끄기, 기본 false)와 `readAllOpen`(본문 단계 전체 열어두기 엄마용, 기본 false)이 들어 있어요. 나머지 키(`eng_srs_{id}`, `eng_settings`, `eng_perf_{id}`, `eng_read_{id}`)는 예전과 그대로 호환. JSON 백업(`doBackup`)·복원(`doRestore`)·초기화(`eng_*` 키 삭제 + `yeojun_stamp40_v1`)에 `eng_perf_*`·`eng_read_*`·`eng_subway_stats`·`yeojun_stamp40_v1`도 포함돼요(백업 JSON의 `perf`·`read`·`subway`·`stamp40` 필드).
-- 캐시 버전: `sw.js`의 `CACHE = 'yeojun-eng-1sem-v9'` (배포 후 폰에서 새 버전 받게 하려면 v10·v11…으로 올리기).
+- 캐시 버전: `sw.js`의 `CACHE = 'yeojun-eng-1sem-v10'` (배포 후 폰에서 새 버전 받게 하려면 v11·v12…으로 올리기).
 
 ## 2. vocab_data.json 항목 형식
 
