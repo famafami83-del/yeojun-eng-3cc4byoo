@@ -3880,7 +3880,7 @@ function rdPaint(){
     const msgEl = document.getElementById('rdMicMsg');
     if(msgEl){
       if(st === 'success'){ msgEl.textContent = '잘 읽었어요! 🎤✨'; msgEl.className = 'rd-mic-msg ok'; }
-      else if(st === 'mismatch'){ msgEl.textContent = '조금만 더! 빨간 표시된 단어를 다시 크게 읽어 볼까요? 🙂 잘 모르겠으면 🔊 다시 듣기 눌러 보세요! (들린 말: ' + (m.heard || '아직 없어요') + ')'; msgEl.className = 'rd-mic-msg retry'; }
+      else if(st === 'mismatch'){ msgEl.textContent = '조금만 더! 빨간 표시된 단어를 다시 크게 읽어 볼까요? 🙂 잘 모르겠으면 🔊 다시 듣기 눌러 보세요!'; msgEl.className = 'rd-mic-msg retry'; }
       else if(st === 'listening'){ msgEl.textContent = '소리 내서 읽어 보세요!'; msgEl.className = 'rd-mic-msg listening'; }
       else { msgEl.textContent = ''; msgEl.className = 'rd-mic-msg'; }
     }

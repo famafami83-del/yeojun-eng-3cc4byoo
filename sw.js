@@ -1,6 +1,6 @@
 // 여준이 영어 1호선 — 오프라인 캐시용 서비스 워커 (GitHub Pages/Cloudflare Pages 같은 https 에서만 동작)
-// v10: 🎤 따라 읽기 통과 기준 70% + 틀린 단어 빨강 표시 + 🔊 다시 듣기 버튼 (sw.js 내용 변경으로 재설치 유도)
-const CACHE = 'yeojun-eng-1sem-v10';
+// v11: 🎤 따라 읽기 불일치 안내문에서 중복된 "(들린 말: ...)" 제거 (sw.js 내용 변경으로 재설치 유도)
+const CACHE = 'yeojun-eng-1sem-v11';
 const SHELL = ['./', './index.html', './data.js', './subway_data.js', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

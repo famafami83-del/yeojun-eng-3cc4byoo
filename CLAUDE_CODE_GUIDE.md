@@ -59,7 +59,7 @@ yeojun-english-1sem/
 - `mini-apps/yeojun-eng-l1/`(예전 피클 미니앱)은 **절대 건드리지 말 것**.
 - 게임형 업그레이드(2026-12-23) 검증: `python3 _build/smoke_game_test.py` (QuickJS + `_build/smoke_dom_stub.js` 미니 DOM). 전체 게임 세션 + 소문자 스펠링 + 수행평가 5개 미션 완주 + 201단어 전체 큐 감사를 돌려요.
 - 설정(`eng_settings`)에 `muted`(효과음 끄기, 기본 false)와 `readAllOpen`(본문 단계 전체 열어두기 엄마용, 기본 false)이 들어 있어요. 나머지 키(`eng_srs_{id}`, `eng_settings`, `eng_perf_{id}`, `eng_read_{id}`)는 예전과 그대로 호환. JSON 백업(`doBackup`)·복원(`doRestore`)·초기화(`eng_*` 키 삭제 + `yeojun_stamp40_v1`)에 `eng_perf_*`·`eng_read_*`·`eng_subway_stats`·`yeojun_stamp40_v1`도 포함돼요(백업 JSON의 `perf`·`read`·`subway`·`stamp40` 필드).
-- 캐시 버전: `sw.js`의 `CACHE = 'yeojun-eng-1sem-v10'` (배포 후 폰에서 새 버전 받게 하려면 v11·v12…으로 올리기).
+- 캐시 버전: `sw.js`의 `CACHE = 'yeojun-eng-1sem-v11'` (배포 후 폰에서 새 버전 받게 하려면 v12·v13…으로 올리기).
 
 ## 2. vocab_data.json 항목 형식
 
